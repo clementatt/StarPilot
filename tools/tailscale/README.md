@@ -65,7 +65,7 @@ Running the script again is safe: it updates Tailscale and refreshes the boot li
 | `TS_AUTHKEY`  | (none)                   | Log in with an auth key                    |
 | `TS_HOSTNAME` | `comma-<dongle id>`      | Name shown on your tailnet                 |
 | `TS_VERSION`  | latest stable            | Pin a Tailscale version, e.g. `1.76.1`     |
-| `TS_TUN`      | `userspace`              | `kernel` uses `/dev/net/tun` via sudo      |
+| `TS_TUN`      | `userspace`              | `kernel` uses `/dev/net/tun` via sudo; the choice is saved |
 
 ## Status and uninstall
 
@@ -75,6 +75,25 @@ curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse
 ```
 
 Uninstall stops Tailscale, removes the boot line and turns off the automatic install; `rm -rf /data/tailscale` also deletes the files and login.
+
+## Opening Galaxy at the tailnet address
+
+In the default userspace mode, connections from the tailnet reach Galaxy from
+`127.0.0.1`, so `http://<tailnet IP>:8082` answers `{"error": "Local access only"}`
+(Galaxy's host check). Either:
+
+- switch to kernel mode, if `/dev/net/tun` exists (it does on comma 4 / AGNOS 4.9 kernels).
+  Run it with `nohup`, because your SSH session over Tailscale drops while tailscaled restarts:
+
+  ```bash
+  curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh -o /tmp/ts.sh
+  TS_TUN=kernel nohup bash /tmp/ts.sh > /data/tailscale/switch.log 2>&1 &
+  ```
+
+  Reconnect after about 30 seconds. The login and tailnet IP stay the same. Galaxy then opens at
+  `http://<tailnet IP>:8082` and asks for the Galaxy password. If kernel mode does not come up, the
+  script falls back to userspace mode by itself (see `/data/tailscale/switch.log`).
+- or use an SSH tunnel: `ssh -L 8082:127.0.0.1:8082 comma@<tailnet IP>`, then open `http://localhost:8082`.
 
 ## Notes
 
