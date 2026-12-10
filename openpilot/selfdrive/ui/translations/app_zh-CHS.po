@@ -4336,7 +4336,7 @@ msgstr "清除已保存的驾驶员监控方向盘侧校准。"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
-msgstr "点击“add new device”，扫描右侧二维码"
+msgstr "点击“添加新设备”，扫描右侧二维码"
 
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "Click to update"
