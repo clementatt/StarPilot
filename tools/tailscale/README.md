@@ -3,7 +3,30 @@
 Reach the device (SSH, and the StarPilot web page on port 8082) from anywhere
 over your own Tailscale network. No openpilot code is changed.
 
-## Install
+## Automatic install (no SSH)
+
+On the `zh-chs-selfuse-stable` branch, `launch_openpilot.sh` runs
+`tools/tailscale/install.sh --boot` in the background at every boot. It never
+blocks or stops openpilot. It:
+
+1. downloads Tailscale into `/data/tailscale/` if it isn't there (retrying while the network comes up),
+2. starts it and adds the boot line to `/data/continue.sh` (see below),
+3. until the device is logged in, prints a login URL to the launcher console every 30 seconds:
+
+```
+[tailscale] Tailscale needs login. Open this URL and approve the device:
+[tailscale]   https://login.tailscale.com/a/...
+```
+
+So after updating to this branch through Galaxy (Software page) and rebooting, open
+Galaxy's live console, open that URL and approve the device. When it is done the console shows
+`[tailscale] Connected. Tailnet address: 100.x.y.z`.
+
+To log in without a URL, put an auth key in `/data/tailscale/authkey` (needs SSH once).
+To turn the automatic install off: `touch /data/tailscale/disabled` (or use `--uninstall`).
+Install details go to `/data/tailscale/boot.log`.
+
+## Manual install (SSH)
 
 SSH into the device, then run:
 
@@ -51,7 +74,7 @@ Running the script again is safe: it updates Tailscale and refreshes the boot li
 curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh | bash -s -- --uninstall
 ```
 
-Uninstall stops Tailscale and removes the boot line; `rm -rf /data/tailscale` also deletes the files and login.
+Uninstall stops Tailscale, removes the boot line and turns off the automatic install; `rm -rf /data/tailscale` also deletes the files and login.
 
 ## Notes
 

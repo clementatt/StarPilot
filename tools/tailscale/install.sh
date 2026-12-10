@@ -2,13 +2,18 @@
 # One-step Tailscale install for a comma device running AGNOS (StarPilot/openpilot).
 #
 # Everything lives in /data/tailscale and survives reboots and openpilot updates.
-# No openpilot code is changed: one marked line in /data/continue.sh starts
-# tailscaled at boot, in the background, before openpilot launches.
 #
 # Usage (on the device, over SSH):
 #   bash install.sh                   install, start, log in (prints a login URL)
 #   TS_AUTHKEY=tskey-... bash install.sh   log in with an auth key, no browser needed
-#   bash install.sh --uninstall       stop Tailscale and remove the boot hook
+#   bash install.sh --uninstall       stop Tailscale, remove the boot hook, turn off auto-install
+#   bash install.sh --boot            used by launch_openpilot.sh at every boot (see below)
+#
+# --boot runs in the background at every boot without SSH: it installs Tailscale if
+# needed, starts it, and until the device is logged in prints a login URL to the
+# launcher console every 30 s (visible in Galaxy's live console). It never blocks or
+# breaks openpilot. Create /data/tailscale/disabled to turn it off. An auth key can be
+# put in /data/tailscale/authkey to log in without a URL.
 #
 # Optional environment variables:
 #   TS_VERSION   Tailscale version to install (default: latest stable)
@@ -23,6 +28,9 @@ MARKER="# tailscale-autostart"
 HOOK_LINE="[ -x $TS_DIR/start.sh ] && $TS_DIR/start.sh || true $MARKER"
 SOCK="$TS_DIR/tailscaled.sock"
 TS_TUN="${TS_TUN:-userspace}"
+RAW_URL="https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh"
+MODE="${1:-install}"
+TS=("$TS_DIR/tailscale" --socket="$SOCK")
 
 log() { echo "[tailscale] $*"; }
 die() { echo "[tailscale] ERROR: $*" >&2; exit 1; }
@@ -31,17 +39,68 @@ remove_hook() {
   [ -f "$CONTINUE" ] && grep -qF "$MARKER" "$CONTINUE" || return 0
   local tmp
   tmp="$(mktemp)"
-  grep -vF "$MARKER" "$CONTINUE" > "$tmp"
+  grep -vF "$MARKER" "$CONTINUE" > "$tmp" || true
   cat "$tmp" > "$CONTINUE"   # keep the file's owner and mode
   rm -f "$tmp"
   log "Removed boot hook from $CONTINUE"
 }
 
-if [ "${1:-}" = "--uninstall" ]; then
-  [ -x "$TS_DIR/tailscale" ] && "$TS_DIR/tailscale" --socket="$SOCK" down 2>/dev/null || true
-  pkill -f "$TS_DIR/tailscaled" 2>/dev/null || sudo pkill -f "$TS_DIR/tailscaled" 2>/dev/null || true
+stop_daemon() {
+  pkill -f "$TS_DIR/tailscaled" 2>/dev/null || sudo -n pkill -f "$TS_DIR/tailscaled" 2>/dev/null || true
+}
+
+# --- uninstall ----------------------------------------------------------------
+if [ "$MODE" = "--uninstall" ]; then
+  [ -x "$TS_DIR/tailscale" ] && "${TS[@]}" down 2>/dev/null || true
+  stop_daemon
   remove_hook
-  log "Tailscale stopped. Files are kept in $TS_DIR (rm -rf $TS_DIR to delete them, including the login state)."
+  mkdir -p "$TS_DIR" && touch "$TS_DIR/disabled"
+  log "Tailscale stopped and auto-install turned off ($TS_DIR/disabled)."
+  log "Files are kept in $TS_DIR (rm -rf $TS_DIR deletes them and the login; then boot auto-install comes back)."
+  exit 0
+fi
+case "$MODE" in install|--boot) ;; *) die "Unknown option: $MODE";; esac
+
+# --- boot mode: quiet, never fails, runs in the background --------------------
+if [ "$MODE" = "--boot" ]; then
+  [ -f /AGNOS ] && [ -d /data ] || exit 0
+  [ -f "$TS_DIR/disabled" ] && exit 0
+  mkdir -p "$TS_DIR"
+  exec 9>"$TS_DIR/.boot.lock"
+  flock -n 9 || exit 0       # already running
+  BOOT_LOG="$TS_DIR/boot.log"
+  [ -f "$BOOT_LOG" ] && [ "$(stat -c %s "$BOOT_LOG")" -gt 1000000 ] && mv -f "$BOOT_LOG" "$BOOT_LOG.old"
+  # Install (retrying while the network comes up), quietly; output goes to boot.log.
+  for attempt in $(seq 1 30); do
+    if TS_BOOT=1 "$0" install >>"$BOOT_LOG" 2>&1 </dev/null 9>&-; then
+      break
+    fi
+    [ "$attempt" = 30 ] && { log "Install failed; see $BOOT_LOG. Will retry at next boot."; exit 0; }
+    sleep 20
+  done
+  # Until logged in, show the login URL in the launcher console.
+  for _ in $(seq 1 120); do
+    state="$("${TS[@]}" status --json 2>/dev/null | python3 -c 'import json,sys
+try:
+  d = json.load(sys.stdin)
+except Exception:
+  d = {}
+ips = [ip for ip in (d.get("TailscaleIPs") or []) if "." in ip]
+print(d.get("BackendState", ""), d.get("AuthURL", "") or "-", ips[0] if ips else "-")' 2>/dev/null || true)"
+    read -r backend url ip <<<"${state:-x - -}"
+    if [ "$backend" = "Running" ]; then
+      log "Connected. Tailnet address: $ip  (ssh comma@$ip, http://$ip:8082)"
+      exit 0
+    fi
+    if [ "$url" != "-" ]; then
+      log "=================================================================="
+      log "Tailscale needs login. Open this URL and approve the device:"
+      log "  $url"
+      log "=================================================================="
+    fi
+    sleep 30
+  done
+  log "Still not logged in; will show the login URL again at next boot."
   exit 0
 fi
 
@@ -54,24 +113,29 @@ case "$TS_TUN" in userspace|kernel) ;; *) die "TS_TUN must be userspace or kerne
 if [ "$TS_TUN" = "kernel" ] && [ ! -c /dev/net/tun ]; then
   die "/dev/net/tun is missing on this kernel; use TS_TUN=userspace."
 fi
+# A manual install turns boot auto-install back on.
+rm -f "$TS_DIR/disabled"
 
 # --- download -----------------------------------------------------------------
 mkdir -p "$TS_DIR/state"
+if [ -z "${TS_VERSION:-}" ] && [ -x "$TS_DIR/tailscaled" ] && [ -n "${TS_BOOT:-}" ]; then
+  TS_VERSION="$("$TS_DIR/tailscaled" --version 2>/dev/null | head -n1)"   # at boot, don't upgrade
+fi
 if [ -z "${TS_VERSION:-}" ]; then
-  TS_VERSION="$(curl -fsSL 'https://pkgs.tailscale.com/stable/?mode=json' \
+  TS_VERSION="$(curl -fsSL --max-time 30 'https://pkgs.tailscale.com/stable/?mode=json' \
     | python3 -c 'import json,sys; print(json.load(sys.stdin)["TarballsVersion"])')" \
     || die "Could not look up the latest Tailscale version; set TS_VERSION=1.xx.x and retry."
 fi
-if [ -x "$TS_DIR/tailscaled" ] && "$TS_DIR/tailscaled" --version 2>/dev/null | head -n1 | grep -qx "$TS_VERSION"; then
+if [ -x "$TS_DIR/tailscaled" ] && "$TS_DIR/tailscaled" --version 2>/dev/null | head -n1 | grep -qxF "$TS_VERSION"; then
   log "Tailscale $TS_VERSION already installed."
 else
   log "Downloading Tailscale $TS_VERSION (arm64)..."
   tmp="$(mktemp -d)"
   trap 'rm -rf "$tmp"' EXIT
-  curl -fSL --retry 3 -o "$tmp/ts.tgz" "https://pkgs.tailscale.com/stable/tailscale_${TS_VERSION}_arm64.tgz" \
+  curl -fSL --retry 3 --max-time 300 -o "$tmp/ts.tgz" "https://pkgs.tailscale.com/stable/tailscale_${TS_VERSION}_arm64.tgz" \
     || die "Download failed."
   tar -xzf "$tmp/ts.tgz" -C "$tmp"
-  pkill -f "$TS_DIR/tailscaled" 2>/dev/null || sudo pkill -f "$TS_DIR/tailscaled" 2>/dev/null || true
+  stop_daemon
   install -m 0755 "$tmp/tailscale_${TS_VERSION}_arm64/tailscale"  "$TS_DIR/tailscale"
   install -m 0755 "$tmp/tailscale_${TS_VERSION}_arm64/tailscaled" "$TS_DIR/tailscaled"
   log "Installed to $TS_DIR"
@@ -87,6 +151,7 @@ cat > "$TS_DIR/start.sh" <<START
 #!/usr/bin/env bash
 # Generated by tools/tailscale/install.sh. Starts tailscaled in the background.
 LOG=$TS_DIR/tailscaled.log
+[ -f $TS_DIR/disabled ] && exit 0
 pgrep -f "$TS_DIR/tailscaled" >/dev/null && exit 0
 # keep the log small
 [ -f "\$LOG" ] && [ "\$(stat -c %s "\$LOG")" -gt 5000000 ] && mv -f "\$LOG" "\$LOG.old"
@@ -95,10 +160,9 @@ exit 0
 START
 chmod 0755 "$TS_DIR/start.sh"
 
-# --- boot hook ----------------------------------------------------------------
+# --- boot hook in continue.sh (keeps Tailscale running even on other branches) -
 if grep -qF "$MARKER" "$CONTINUE"; then
-  # refresh the line in case it changed between versions of this script
-  remove_hook
+  remove_hook   # refresh the line in case it changed between versions of this script
 fi
 tmp_c="$(mktemp)"
 if grep -qE '^[[:space:]]*exec[[:space:]]' "$CONTINUE"; then
@@ -108,10 +172,10 @@ else
   # no exec: put it right after the shebang
   awk -v hook="$HOOK_LINE" 'NR==1 {print; print hook; next} {print}' "$CONTINUE" > "$tmp_c"
 fi
-cp -p "$CONTINUE" "$TS_DIR/continue.sh.bak"
+[ -f "$TS_DIR/continue.sh.bak" ] || cp -p "$CONTINUE" "$TS_DIR/continue.sh.bak"
 cat "$tmp_c" > "$CONTINUE"
 rm -f "$tmp_c"
-log "Added boot hook to $CONTINUE (backup: $TS_DIR/continue.sh.bak)"
+log "Boot hook is in $CONTINUE (original saved as $TS_DIR/continue.sh.bak)"
 
 # --- start now and log in -----------------------------------------------------
 "$TS_DIR/start.sh"
@@ -125,12 +189,19 @@ if [ -z "${TS_HOSTNAME:-}" ]; then
   dongle="$(cat /data/params/d/DongleId 2>/dev/null || true)"
   TS_HOSTNAME="comma${dongle:+-$dongle}"
 fi
+if [ -z "${TS_AUTHKEY:-}" ] && [ -s "$TS_DIR/authkey" ]; then
+  TS_AUTHKEY="$(tr -d '[:space:]' < "$TS_DIR/authkey")"
+fi
 UP_ARGS=(--hostname="$TS_HOSTNAME" --accept-dns=false)
 [ -n "${TS_AUTHKEY:-}" ] && UP_ARGS+=(--authkey="$TS_AUTHKEY")
 
-TS=("$TS_DIR/tailscale" --socket="$SOCK")
 if "${TS[@]}" status >/dev/null 2>&1; then
   log "Already logged in."
+elif [ -n "${TS_BOOT:-}" ] && [ -z "${TS_AUTHKEY:-}" ]; then
+  # At boot, start the login in the background; --boot prints the URL to the console.
+  nohup "${TS[@]}" up "${UP_ARGS[@]}" >>"$TS_DIR/boot.log" 2>&1 </dev/null &
+  log "Waiting for login."
+  exit 0
 else
   log "Logging in. If a URL is printed, open it in a browser and approve this device."
   "${TS[@]}" up "${UP_ARGS[@]}"
@@ -140,4 +211,4 @@ ip4="$("${TS[@]}" ip -4 2>/dev/null || true)"
 log "Done. Tailscale starts automatically at every boot."
 [ -n "$ip4" ] && log "Tailnet address: $ip4  (e.g. ssh comma@$ip4, http://$ip4:8082)"
 log "Status:    $TS_DIR/tailscale --socket=$SOCK status"
-log "Uninstall: curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh | bash -s -- --uninstall"
+log "Uninstall: curl -fsSL $RAW_URL | bash -s -- --uninstall"
