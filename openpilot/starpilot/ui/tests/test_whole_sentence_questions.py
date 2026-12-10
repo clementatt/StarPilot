@@ -6,7 +6,7 @@ import pytest
 
 from opendbc.car.gm.values import CAR
 from openpilot.starpilot.ui import lane_change_feature as lane
-from openpilot.starpilot.ui.conditional_feature import confirmation_question as conditional_question
+from openpilot.starpilot.ui.conditional_feature import MODE_QUESTIONS, MODES, confirmation_question as conditional_question
 from openpilot.starpilot.ui.feature_settings_state import FeatureSettingsRequest
 from openpilot.starpilot.ui.panda_wake_feature import LABELS as PANDA_LABELS
 from openpilot.starpilot.ui.replay_settings import routes_subtitle, segment_count_text
@@ -42,6 +42,9 @@ def test_lane_change_switches_are_whole_sentences_and_numbers_keep_only_the_valu
 def test_conditional_questions_keep_the_row_label_for_lookup():
   ask = lambda key, value, label="", unit="": conditional_question(FeatureSettingsRequest(key, None, value), label, unit)  # noqa: E731
   assert ask("conditional:mode", "Chill", "Driving Mode") == "Set driving mode to Chill?"
+  # Every selectable mode has its own whole question, so none falls through to the "Set {label} to {value}?" template.
+  assert set(MODE_QUESTIONS) == set(MODES)
+  assert ask("conditional:mode", "End to End", "Driving Mode") == "Set driving mode to End to End?"
   assert ask("conditional:cem:curves", "On", "Curves") == "Set Curves to On?"
   assert ask("conditional:cem:speed_mps", "25", "Speed threshold", "mph") == "Set Speed threshold to 25 mph?"
   messages = {"Set {label} to {value}?": "{label} = {value}?", "Speed threshold": "Umbral"}

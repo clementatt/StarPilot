@@ -1,6 +1,9 @@
 """Confirmation text for parked vehicle preferences."""
 
-VEHICLE_BOOL_KEYS = frozenset(("AlphaLongitudinalEnabled", "SubaruAvhStartup", "SubaruStopStartOff", "SubaruSNG", "SubaruRedneckCruise", "RedneckCruise",
+from openpilot.starpilot.car.volkswagen.preferences import MUTE_CLUSTER_TAKEOVER
+
+VEHICLE_BOOL_KEYS = frozenset((MUTE_CLUSTER_TAKEOVER, "KonaRadarTesting", "AlphaLongitudinalEnabled", "SubaruAvhStartup", "SubaruStopStartOff", "SubaruSNG",
+                              "SubaruRedneckCruise", "RedneckCruise", "SLCCruiseAdjustments", "ToyotaEnhancedBsm", "ToyotaDashDistanceSync",
                               "GMPedalLongitudinal", "DisableOpenpilotLongitudinal", "LongPitch", "VoltSNG", "SNGHack", "GMAutoHold", "VoltOnePedalMode",
                               "TeslaCoopSteering", "TeslaAOLDisengageOnBrake", "TeslaSpeedSync",
                               "RemoteStartBootsComma", "HKGRemoteStartBootsComma", "IgnoreIgnitionLine", "TeslaWakeOnCAN"))
@@ -12,6 +15,9 @@ QUESTIONS = {
      "Automatic Emergency Braking may be disabled; exact startup checks still apply."),
     ("Disable Alpha Longitudinal after the next startup? StarPilot will request speed control instead of factory ACC. " +
      "Automatic Emergency Braking may be disabled; exact startup checks still apply.")),
+  MUTE_CLUSTER_TAKEOVER: (
+    "Mute the cluster takeover chime and message after the next startup?",
+    "Restore the cluster takeover chime and message after the next startup?"),
   "GMPedalLongitudinal": (
     "Enable Pedal Speed Control after the next startup? A compatible connected interceptor must be detected before StarPilot can control it.",
     "Disable Pedal Speed Control after the next startup? A compatible connected interceptor must be detected before StarPilot can control it."),
@@ -27,12 +33,21 @@ QUESTIONS = {
   "SubaruSNG": (
     "Enable Subaru stop-and-go assistance after the next startup? Factory ACC retains speed control.",
     "Disable Subaru stop-and-go assistance after the next startup? Factory ACC retains speed control."),
+  "SLCCruiseAdjustments": (
+    "Enable SLC Cruise Adjustments after the next startup? Factory ACC keeps control of the pedals.",
+    "Disable SLC Cruise Adjustments after the next startup? Factory ACC keeps control of the pedals."),
   "RedneckCruise": (
     "Enable Redneck Cruise after the next startup? Factory cruise keeps control of the pedals.",
     "Disable Redneck Cruise after the next startup? Factory cruise keeps control of the pedals."),
   "SubaruRedneckCruise": (
     "Enable software cruise after the next startup? Stock ACC keeps pedal control.",
     "Disable software cruise after the next startup? Stock ACC keeps pedal control."),
+  "ToyotaDashDistanceSync": (
+    "Enable matching StarPilot personality to the Toyota dash distance after the next startup?",
+    "Disable matching StarPilot personality to the Toyota dash distance after the next startup?"),
+  "ToyotaEnhancedBsm": (
+    "Enable Enhanced Blind Spot Monitoring after the next startup?",
+    "Disable Enhanced Blind Spot Monitoring after the next startup?"),
   "SNGHack": (
     "Enable Toyota stop-and-go assistance after the next startup?",
     "Disable Toyota stop-and-go assistance after the next startup?"),
@@ -62,6 +77,13 @@ GM_AUTO_HOLD_QUESTIONS = {
   False: ("Enable Automatic Brake Hold after the next startup? Press the gas or regen paddle to release a hold.",
           "Disable Automatic Brake Hold after the next startup? Press the gas or regen paddle to release a hold."),
 }
+# Keyed by whether the car is a 2025 Kia EV6, which runs a parked Alpha Long startup test instead of a drive without StarPilot control.
+KONA_RADAR_TESTING_QUESTIONS = {
+  True: ("Enable the parked Alpha Long startup test? Keep the car in Park and out of READY until the test finishes.",
+         "Disable the parked Alpha Long startup test? Keep the car in Park and out of READY until the test finishes."),
+  False: ("Enable Radar Testing after restart? StarPilot steering and speed control will be off for the entire drive.",
+          "Disable Radar Testing after restart? StarPilot steering and speed control will be off for the entire drive."),
+}
 
 
 def confirmation_question(request):
@@ -77,6 +99,8 @@ def confirmation_question(request):
   if request.key == "GMAutoHold":
     from opendbc.car.gm.values import CAR
     questions = GM_AUTO_HOLD_QUESTIONS[request.vehicle_fingerprint == CAR.BUICK_LACROSSE]
+  elif request.key == "KonaRadarTesting":
+    questions = KONA_RADAR_TESTING_QUESTIONS[request.vehicle_fingerprint == "KIA_EV6_2025"]
   elif request.key in QUESTIONS:
     questions = QUESTIONS[request.key]
   else:

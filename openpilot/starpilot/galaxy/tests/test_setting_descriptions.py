@@ -184,7 +184,7 @@ def test_description_sentences_are_joined_by_a_segment_break_so_each_translates_
 
 
 def test_conditional_speed_requests_are_finished_sentences():
-  for section, mode, direction in (('cem', 'Experimental', 'below'), ('ccm', 'Chill', 'at or above')):
+  for section, mode, direction in (('cem', 'End to End', 'below'), ('ccm', 'Chill', 'at or above')):
     for field, lead in (('speed_mps', 'without a tracked lead'), ('speed_with_lead_mps', 'while following a lead')):
       row = FeatureRow(f'conditional:{section}:{field}', 'Speed', '0')
       assert purpose(row) == f'Requests {mode} {direction} this speed {lead}, when the remaining driving conditions qualify.'

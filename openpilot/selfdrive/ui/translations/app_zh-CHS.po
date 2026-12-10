@@ -84,6 +84,10 @@ msgstr "。它可能已在新标签页中打开。"
 msgid ". Then choose it below and turn on phone audio. On your phone, select the comma as the media audio output. No Spotify install or API key is needed."
 msgstr "。然后在下方选择该手机并开启手机音频。在手机上将 comma 选为媒体音频输出。无需安装 Spotify，也无需 API 密钥。"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "0% (Muted)"
+msgstr "0%（静音）"
+
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "0% hides the warning while the detector is muted."
 msgstr "设为 0% 时，测速仪静音期间将隐藏警告。"
@@ -201,6 +205,10 @@ msgstr "4. 您对驾驶车辆负全部责任。"
 msgid "5G"
 msgstr "5G"
 
+#: openpilot/selfdrive/ui/layouts/settings/developer.py
+msgid "<b>WARNING: openpilot longitudinal control is in alpha for this car and may disable Automatic Emergency Braking (AEB).</b><br><br>On this car, openpilot defaults to the car's built-in ACC instead of openpilot's longitudinal control. This saves a request for openpilot longitudinal control; an exact vehicle check and verified takeover are required at startup. Enabling End to End is recommended when enabling openpilot longitudinal control alpha. Changing this setting will restart openpilot if the car is powered on."
+msgstr "<b>警告：此车型的 openpilot 纵向控制处于 alpha 阶段，可能会禁用自动紧急制动（AEB）。</b><br><br>在此车型上，openpilot 默认使用车辆内置的 ACC，而不是 openpilot 的纵向控制。此设置会保存一项 openpilot 纵向控制请求；启动时需要通过精确的车辆检查并确认接管。启用 openpilot 纵向控制 alpha 时，建议同时启用端到端模式。若车辆通电，更改此设置将重启 openpilot。"
+
 #: openpilot/selfdrive/ui/layouts/settings/device.py
 msgid "<br><br>Steering lag calibration is complete."
 msgstr "<br><br>转向延迟校准完成。"
@@ -253,6 +261,10 @@ msgstr "每次启动时随机选择一个已验证的模型。将使用 GPU 大�
 msgid "A different verified model is chosen each start. Small on-device models are used. {} excluded. Favorites only mark your preferred models."
 msgstr "每次启动时随机选择一个已验证的模型。将使用本机小模型。{} 个已排除。收藏仅用于标记您偏好的模型。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "A driver assistance system is not a self-driving car."
+msgstr "驾驶辅助系统不是自动驾驶车辆。"
+
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "A fixed source becomes a lockout after you pass it on separate trips: three for X and K, five for Ka and Laser."
 msgstr "固定信号源在不同行程中被多次经过后会成为屏蔽点：X 和 K 为三次，Ka 和激光为五次。"
@@ -264,6 +276,10 @@ msgstr "暂时无法获取最新的设备报告。您的调校没有变化。请
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "A glow fading in from the edge. Deeper and brighter as the signal grows."
 msgstr "从边缘渐入的光晕。信号越强，光晕越深越亮。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "A green border shows combined control while cruising. An orange border can show why StarPilot is slowing."
+msgstr "巡航时，绿色边框表示同时控制转向和车速。橙色边框可显示 StarPilot 减速的原因。"
 
 #: openpilot/starpilot/galaxy/web/js/toyota-tools.js
 msgid "A key is saved for the next start."
@@ -336,6 +352,11 @@ msgstr "ACC - 安稳"
 
 #: openpilot/starpilot/galaxy/web/js/layout-preview.js
 #: openpilot/starpilot/ui/onroad.py
+msgid "ACC - End to End"
+msgstr "ACC - 端到端"
+
+#: openpilot/starpilot/galaxy/web/js/layout-preview.js
+#: openpilot/starpilot/ui/onroad.py
 msgid "ACC - Experimental"
 msgstr "ACC - 实验"
 
@@ -377,6 +398,10 @@ msgstr "AEB：碰撞风险"
 msgid "ALL TIME"
 msgstr "全部"
 
+#: openpilot/starpilot/ui/onroad.py
+msgid "AOL Armed"
+msgstr "AOL 待命"
+
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "AOL preference is unavailable in this context"
 msgstr "当前情况下 AOL 偏好不可用"
@@ -404,6 +429,10 @@ msgstr "APKPure 条款"
 #: openpilot/system/ui/widgets/network.py
 msgid "APN Setting"
 msgstr "APN 设置"
+
+#: openpilot/starpilot/ui/home.py
+msgid "AUTOMATIC END TO END"
+msgstr "自动端到端"
 
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "AVH On at Startup"
@@ -506,6 +535,10 @@ msgstr "已接受，用于下次行程"
 msgid "Accepted · Auto Learn on"
 msgstr "已接受 · 自动学习开启"
 
+#: openpilot/starpilot/galaxy/web/js/bluetooth-tabs.js
+msgid "Access & App"
+msgstr "访问与 App"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "Access the device remotely using your SSH keys."
 msgstr "使用您的 SSH 密钥远程访问设备。"
@@ -592,6 +625,10 @@ msgstr "进行中试验的参数"
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Active {}"
 msgstr "当前 {}"
+
+#: openpilot/starpilot/galaxy/web/js/networks.js
+msgid "Active · {} MB of the phone's mobile data today"
+msgstr "使用中 · 今日已用手机移动数据 {} MB"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "Activity"
@@ -687,6 +724,10 @@ msgstr "自适应巡航已关闭"
 msgid "Add"
 msgstr "添加"
 
+#: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "Add Extra Boost"
+msgstr "额外助推"
+
 #: openpilot/starpilot/galaxy/web/js/map-operations.js
 msgid "Add Offline Coverage?"
 msgstr "添加离线覆盖范围？"
@@ -722,6 +763,10 @@ msgstr "添加频率"
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Add key"
 msgstr "添加密钥"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Add remote access in the StarPilot phone app. Keep it private."
+msgstr "用于在 StarPilot 手机 App 中添加远程访问。请妥善保密。"
 
 #: openpilot/starpilot/galaxy/web/js/galaxy.js
 msgid "Add remote access to Galaxy"
@@ -957,9 +1002,17 @@ msgstr "使用 Resume 和 Set 调整原厂巡航速度。下次启动后生效�
 msgid "Adjust supported steering parameters."
 msgstr "调整受支持的转向参数。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Adjust the Max Speed"
+msgstr "调整最高速度"
+
 #: openpilot/starpilot/galaxy/web/data/catalog.json
 msgid "Adjust the camera crop with a live cabin preview."
 msgstr "通过实时车内预览调整摄像头裁剪。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Adjust the max speed using your cruise control buttons."
+msgstr "使用巡航按键调整最高速度。"
 
 #: openpilot/starpilot/galaxy/web/js/offline-road-maps.js
 msgid "Adjust the radius, name it, then save."
@@ -1041,6 +1094,10 @@ msgstr "高级网络设置"
 msgid "Advanced acceleration and braking parameters"
 msgstr "高级加速与制动参数"
 
+#: openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js
+msgid "Advanced control"
+msgstr "高级设置项"
+
 #: openpilot/starpilot/galaxy/settings.py
 msgid "Advanced driving and display settings"
 msgstr "高级驾驶与显示设置"
@@ -1116,6 +1173,10 @@ msgstr "车速不超过道路限速时，被安静行驶静音的警报。"
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "Alerts and borders"
 msgstr "警报与边框"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Alerts play from the comma’s speaker. With StarPort selected, turn on Comma alerts on car speakers to hear them over the music too. You can set their volume, lower the music during alerts, optionally mute the comma speaker while StarPort is connected, and play a test tone."
+msgstr "警报由 comma 的扬声器播放。选择 StarPort 后，开启“车载扬声器播放 comma 警报”，即可在播放音乐时也听到警报。您可以设置警报音量、在警报期间压低音乐、在 StarPort 连接时选择将 comma 扬声器静音，并播放测试提示音。"
 
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Alerts that match a saved lockout or an enabled frequency rule."
@@ -1261,6 +1322,14 @@ msgstr "允许模型预判已打灯的路口转弯。关闭时，转弯辅助将
 msgid "Almost done: your report is not posted yet"
 msgstr "即将完成：您的报告尚未发布"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Alongside this path, lane lines are displayed in white and road edges are displayed in red."
+msgstr "在此路径两侧，车道线以白色显示，道路边缘以红色显示。"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Alpha Long Startup Test"
+msgstr "Alpha 纵向启动测试"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Alpha Longitudinal"
 msgstr "Alpha 纵向控制"
@@ -1268,6 +1337,10 @@ msgstr "Alpha 纵向控制"
 #: openpilot/starpilot/uniden/service.py
 msgid "Already locked out here"
 msgstr "此处已屏蔽"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Also play driving alerts through the connected StarPort music output."
+msgstr "同时通过已连接的 StarPort 音乐输出播放驾驶警报。"
 
 #: openpilot/starpilot/galaxy/web/js/bluetooth.js
 msgid "Also remove the comma from the device's Bluetooth list, or it may keep trying to reconnect or fail to pair again later."
@@ -1314,6 +1387,10 @@ msgstr "下次启动前，此轻点仍为全时横向控制开/关"
 msgid "Always above other widgets"
 msgstr "始终位于其他组件之上"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Always be ready to brake yourself."
+msgstr "请随时准备自行刹车。"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Always keep hands on wheel and eyes on road"
 msgstr "请始终手扶方向盘、目视前方"
@@ -1321,6 +1398,10 @@ msgstr "请始终手扶方向盘、目视前方"
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Always-On Driver Monitoring"
 msgstr "始终启用驾驶员监控"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "An alpha version of openpilot longitudinal control can be tested, along with End to End, on non-release branches."
+msgstr "在非正式发布分支上，可以测试 alpha 版 openpilot 纵向控制以及端到端模式。"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "An analysis was reported, but it is missing information needed for a complete drive review. Waiting for the full report."
@@ -1422,6 +1503,10 @@ msgstr "Android 离线 App 版本："
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Android package opened"
 msgstr "Android 安装包已打开"
+
+#: openpilot/starpilot/galaxy/web/js/networks.js
+msgid "Android phone internet"
+msgstr "Android 手机网络"
 
 #: openpilot/starpilot/galaxy/web/js/galaxy.js
 msgid "Android users:"
@@ -1575,6 +1660,10 @@ msgstr "下次行驶生效。低于 2 m/s 时为最大值，到 8 m/s 时渐降�
 msgid "Applies next vehicle startup; Safe Mode must be off."
 msgstr "下次车辆启动时生效；必须关闭安全模式。"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Applies to both comma layouts. The border stays in place and keeps its status colors."
+msgstr "同时适用于两种 comma 布局。边框保持原位，并保留其状态颜色。"
+
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Applies to new routes and reroutes, and recalculates your current route."
 msgstr "适用于新路线和重新规划，并会重新计算当前路线。"
@@ -1727,6 +1816,10 @@ msgstr "指定收藏 {}"
 #: openpilot/starpilot/galaxy/web/js/controllers.js
 msgid "Assign USB or Bluetooth controller buttons to Quick Select and driving screen actions. This does not control steering, gas, or brakes. Turn off the vehicle to edit."
 msgstr "将 USB 或蓝牙控制器的按键分配给快捷选择和行驶界面的操作。这不会控制转向、油门或刹车。请关闭车辆后再编辑。"
+
+#: openpilot/starpilot/galaxy/web/data/catalog.json
+msgid "Assign USB or Bluetooth controller buttons to driving actions"
+msgstr "将 USB 或蓝牙控制器按键分配给驾驶操作"
 
 #: openpilot/starpilot/galaxy/web/js/controllers.js
 msgid "Assign buttons and test your connected controllers."
@@ -1949,6 +2042,11 @@ msgstr "自动条件"
 msgid "Automatic Connection"
 msgstr "自动连接"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout.js
+#: openpilot/starpilot/ui/runtime_app.py
+msgid "Automatic End to End"
+msgstr "自动端到端"
+
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Automatic Experimental"
 msgstr "自动实验"
@@ -1999,6 +2097,10 @@ msgid "Automatic steering tuning, measured corrections and live plots"
 msgstr "自动转向调校、实测修正与实时曲线"
 
 #: openpilot/starpilot/ui/conditional_feature.py
+msgid "Automatic switches between Chill and End to End using your saved conditions."
+msgstr "“自动”会根据已保存的条件在安稳和端到端模式之间切换。"
+
+#: openpilot/starpilot/ui/conditional_feature.py
 msgid "Automatic switches between Chill and Experimental using your saved conditions."
 msgstr "“自动”会根据已保存的条件在安稳和实验模式之间切换。"
 
@@ -2015,6 +2117,10 @@ msgstr "自动扭矩学习"
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "Automatic tune refusal reasons"
 msgstr "自动调校被拒原因"
+
+#: openpilot/starpilot/galaxy/web/js/driving.js
+msgid "Automatic, Chill and End to End"
+msgstr "自动、安稳与端到端模式"
 
 #: openpilot/starpilot/galaxy/web/js/driving.js
 msgid "Automatic, Chill and Experimental"
@@ -2072,6 +2178,10 @@ msgstr "可用模型"
 msgid "Available when its control is ready"
 msgstr "对应控制就绪后可用"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Avoid construction barriers, cones, or pedestrians."
+msgstr "避让施工围挡、锥桶或行人。"
+
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Avoid ferries"
 msgstr "避开渡轮"
@@ -2120,6 +2230,10 @@ msgstr "基础横向加速度"
 msgid "BIG"
 msgstr "大"
 
+#: openpilot/starpilot/ui/onroad_cem_gauge.py
+msgid "BOOST"
+msgstr "助推"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "BRAKE!"
 msgstr "刹车！"
@@ -2136,6 +2250,14 @@ msgstr "后退 10 秒"
 #: openpilot/starpilot/galaxy/web/js/route-workspace.js
 msgid "Back to Routes"
 msgstr "返回路线列表"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Back up conflicting files"
+msgstr "备份冲突文件"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "Back up conflicting local files, install the update and restart?"
+msgstr "备份冲突的本地文件，安装更新并重启？"
 
 #: openpilot/starpilot/galaxy/web/js/flm-backup.js
 msgid "Back up or restore your tune"
@@ -2249,6 +2371,14 @@ msgstr "之前"
 msgid "Before collecting fresh logs, park and update your comma to the latest testing build from StarPilotHQ/StarPilot. Try the connection again."
 msgstr "收集新日志前，请驻车并将您的 comma 更新到 StarPilotHQ/StarPilot 的最新测试版，然后再次尝试连接。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Before we continue, please confirm the following:"
+msgstr "继续之前，请确认以下内容："
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Begin Training"
+msgstr "开始训练"
+
 #: openpilot/starpilot/ui/preap_radar_feature.py
 msgid "Behind nosecone"
 msgstr "位于车鼻罩后"
@@ -2340,6 +2470,10 @@ msgid "Blank generates a password"
 msgstr "留空将自动生成密码"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Blends toward Aggressive as speed rises in Traffic mode."
+msgstr "在拥堵模式下，随车速升高逐渐向“激进”过渡。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Blends toward Relaxed as speed rises in Traffic mode."
 msgstr "在拥堵模式下，随车速升高逐渐向“从容”过渡。"
 
@@ -2364,6 +2498,10 @@ msgstr "盲区摄像头与预览已保存的设置"
 #: openpilot/starpilot/galaxy/web/js/pip.js
 msgid "Blind Spot Camera crop editor"
 msgstr "盲区摄像头裁剪编辑器"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Blind-Spot Lane Shading"
+msgstr "盲区车道着色"
 
 #: openpilot/starpilot/ui/sounds_owner.py
 msgid "Blindspot Alert While Lateral Is Off"
@@ -2532,6 +2670,10 @@ msgstr "请收藏此本地地址，以便在无网络时通过热点或 Wi-Fi �
 msgid "Bookmark this local address for hotspot or Wi-Fi access without Internet. To install Galaxy as a web app (PWA), open your device-specific https://galaxy.firestar.link link from Galaxy Access & Install; this remote link needs Internet."
 msgstr "请收藏此本地地址，以便在无网络时通过热点或 Wi-Fi 访问。如需将 Galaxy 安装为网页应用（PWA），请通过“Galaxy 访问与安装”打开您设备专属的 https://galaxy.firestar.link 链接；该远程链接需要联网。"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Border"
+msgstr "边框"
+
 #: openpilot/starpilot/galaxy/settings.py
 msgid "Borrowed authority requires a message source"
 msgstr "借用权限需要消息来源"
@@ -2593,6 +2735,10 @@ msgstr "将线条断开为虚线，避免被误认为 openpilot 边框。"
 msgid "Briefly mutes incoming audio after pause or skip. Increase if the old song lingers; decrease if the next song starts clipped. Changes apply immediately."
 msgstr "暂停或跳过后短暂静音传入的音频。若旧歌曲拖尾请调高，若下一首开头被截断请调低。更改立即生效。"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Briefly mutes incoming audio after pause or skip. Increase if the old song lingers; decrease if the next song starts clipped. Changes apply immediately. Music only; calls and microphone audio are not forwarded."
+msgstr "暂停或跳过后短暂静音传入的音频。若旧歌曲拖尾请调高，若下一首开头被截断请调低。更改立即生效。仅转发音乐，不转发通话和麦克风音频。"
+
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Brightness and screen timing"
 msgstr "亮度与屏幕时间"
@@ -2608,6 +2754,10 @@ msgstr "调出仪表盘"
 #: openpilot/starpilot/galaxy/web/js/model-laboratory.js
 msgid "Browse Small and Big models here. Combining models requires compatible Chestnut downloads and support for running them together."
 msgstr "在此浏览小模型和大模型。组合模型需要兼容的 Chestnut 下载内容，并支持同时运行。"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Browser link"
+msgstr "浏览器链接"
 
 #: openpilot/starpilot/galaxy/web/js/app-reminder.js
 #: openpilot/starpilot/galaxy/web/js/settings.js
@@ -2679,12 +2829,12 @@ msgid "By 1 mph"
 msgstr "每次 1 mph"
 
 #: openpilot/starpilot/ui/appearance_owner.py
-msgid "C4 amber signal border"
-msgstr "C4 琥珀色转向灯边框"
-
-#: openpilot/starpilot/ui/appearance_owner.py
 msgid "C4 red blind-spot border"
 msgstr "C4 红色盲区边框"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "C4 turn signal animation"
+msgstr "C4 转向灯动画"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "CAN Bus Disconnected"
@@ -3112,9 +3262,17 @@ msgstr "车辆未就绪"
 msgid "Car PIN"
 msgstr "车辆 PIN"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Car Speaker Alerts"
+msgstr "车载扬声器警报"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Car Unrecognized"
 msgstr "无法识别车辆"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Car alert volume"
+msgstr "车载警报音量"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Car in Blindspot"
@@ -3163,6 +3321,10 @@ msgstr "蜂窝计量"
 #: openpilot/starpilot/ui/temperature.py
 msgid "Celsius"
 msgstr "摄氏度"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Center speed display"
+msgstr "车速居中显示"
 
 #: openpilot/starpilot/galaxy/web/js/flm-backup.js
 #: openpilot/starpilot/galaxy/web/js/flm.js
@@ -3217,6 +3379,10 @@ msgstr "更改于下次启动生效"
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Change how your car connects"
 msgstr "更改车辆连接方式"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Change lanes with driver assistance."
+msgstr "在驾驶员配合下变道。"
 
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Change saved place category"
@@ -3338,6 +3504,10 @@ msgstr "请检查 USB 和 12V 连接，然后重新启动车辆。"
 msgid "Check alignment on the device."
 msgstr "请在设备上检查对齐。"
 
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Check for a device software update, then try again. Your saved map selection is retained."
+msgstr "请检查设备软件更新，然后重试。已保存的地图选择会保留。"
+
 #: openpilot/starpilot/galaxy/web/js/models.js
 msgid "Check for new models"
 msgstr "检查新模型"
@@ -3390,6 +3560,10 @@ msgstr "请检查 USB 线缆。"
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "Check the USB cable. The current speed is {}."
 msgstr "请检查 USB 线缆。当前速度为 {}。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Check the lane is clear. Once started, openpilot won't stop for other cars."
+msgstr "请确认车道畅通。变道开始后，openpilot 不会因其他车辆而停止。"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Check tires, pressure, or alignment (Factor:"
@@ -3642,6 +3816,10 @@ msgid "Choose Auto to repair"
 msgstr "选择“自动”以修复"
 
 #: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "Choose Automatic, Chill or End to End"
+msgstr "选择自动、安稳或端到端模式"
+
+#: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Choose Automatic, Chill or Experimental"
 msgstr "选择自动、安稳或实验模式"
 
@@ -3678,6 +3856,10 @@ msgstr "选择其他文件"
 #: openpilot/starpilot/galaxy/web/js/toggle-backup.js
 msgid "Choose a Galaxy toggle backup."
 msgstr "请选择 Galaxy 功能开关备份文件。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Choose a Russian district or the Moscow area below."
+msgstr "请在下方选择俄罗斯的联邦管区或莫斯科地区。"
 
 #: openpilot/starpilot/galaxy/web/js/vehicle-controls.js
 msgid "Choose a Vehicle"
@@ -3902,6 +4084,10 @@ msgstr "选择何时显示摄像头，并通过实时预览调整裁剪。分辨
 msgid "Choose when to show the camera and adjust its saved crop. Use the crop editor for a live preview."
 msgstr "选择何时显示摄像头并调整其已保存的裁剪。裁剪编辑器提供实时预览。"
 
+#: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Choose when to switch between Chill and End to End. Applies on supported vehicles when StarPilot controls acceleration and braking."
+msgstr "选择何时在安稳与端到端模式之间切换。在支持的车辆上，StarPilot 控制加速和制动时生效。"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Choose when to switch between Chill and Experimental"
 msgstr "选择何时在安稳模式与实验模式间切换"
@@ -3983,6 +4169,10 @@ msgid "Chooses BluePilot Curvature, BluePilot Angle or StarPilot Controller. Mac
 msgstr "可选 BluePilot 曲率、BluePilot 转向角或 StarPilot 控制器。Mach-E 和经典款 Explorer 默认使用 StarPilot；其他受支持的 Ford 默认使用 BluePilot 曲率。车道居中与偏移使用全局 StarPilot 设置。请在驻车时更改。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Chooses Chill, End to End or automatic switching based on the configured driving conditions."
+msgstr "根据已配置的驾驶条件，选择安稳模式、端到端模式或自动切换。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Chooses Chill, Experimental or automatic switching based on the configured driving conditions."
 msgstr "根据已配置的驾驶条件，选择安稳模式、实验模式或自动切换。"
 
@@ -4043,6 +4233,10 @@ msgid "Chooses vehicle learning or a manual override. Force off takes priority; 
 msgstr "选择车辆学习或手动覆盖。“强制关闭”优先；“强制自动”会暂时忽略已存的系数、摩擦和比例。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Chooses what opens from the nav icon when a turn is coming up: the full card or a compact arrow and distance."
+msgstr "选择即将转弯时从导航图标弹出的内容：完整卡片，或紧凑的箭头与距离。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Chooses where SLC gets speed limits. SLC always uses the newest limit from any source. If two arrive at the same time, this one wins."
 msgstr "选择 SLC 获取限速的来源。SLC 始终采用任一来源的最新限速。若两者同时到达，则以此来源为准。"
 
@@ -4053,6 +4247,10 @@ msgstr "选择使用还是覆盖兼容的转向几何与扭矩学习。"
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Choose…"
 msgstr "选择…"
+
+#: openpilot/starpilot/galaxy/web/js/models.js
+msgid "Chubbs Custom"
+msgstr "Chubbs 自定义"
 
 #: openpilot/starpilot/galaxy/drive_stats.py
 msgid "Clean drive streak"
@@ -4138,7 +4336,7 @@ msgstr "清除已保存的驾驶员监控方向盘侧校准。"
 
 #: openpilot/selfdrive/ui/widgets/pairing_dialog.py
 msgid "Click \"add new device\" and scan the QR code on the right"
-msgstr "点击“添加新设备”，扫描右侧二维码"
+msgstr "点击“add new device”，扫描右侧二维码"
 
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "Click to update"
@@ -4316,6 +4514,10 @@ msgstr "舒适/普通/运动 (m/s²)：全局 0.6/1.2/2.4；指定驾驶风格 0
 msgid "Comma GPS"
 msgstr "Comma GPS"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Comma alerts on car speakers"
+msgstr "车载扬声器播放 comma 警报"
+
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Comma and car GPS only"
 msgstr "仅 comma 和车辆 GPS"
@@ -4387,6 +4589,15 @@ msgstr "社区收藏"
 #: openpilot/starpilot/galaxy/web/js/models.js
 msgid "Community favorites only"
 msgstr "仅社区收藏"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Compact"
+msgstr "紧凑"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Compact grows the Nav indicator into an arrow and distance; Full card opens the Turn-by-turn card at its own spot."
+msgstr "“紧凑”会将导航指示展开为箭头和距离；“完整卡片”会在其自身位置打开逐向导航卡片。"
 
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "Comparable driving showed a steering regression, so the prior tune was restored."
@@ -4503,6 +4714,10 @@ msgid "Configure a push relay to deliver phone alerts."
 msgstr "请配置推送中继以发送手机提醒。"
 
 #: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "Configure automatic Chill and End to End switching."
+msgstr "配置安稳模式与端到端模式的自动切换。"
+
+#: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Configure automatic Chill and Experimental switching."
 msgstr "配置安稳模式与实验模式的自动切换。"
 
@@ -4613,6 +4828,10 @@ msgstr "已确认的修正已获控制器认可"
 msgid "Conflicting findings"
 msgstr "相互矛盾的发现"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Congratulations! You have completed StarPilot training."
+msgstr "恭喜！您已完成 StarPilot 训练。"
+
 #: openpilot/starpilot/ui/translation_strings.py
 msgid "Connect"
 msgstr "连接"
@@ -4636,6 +4855,10 @@ msgstr "连接 Spotify"
 #: openpilot/starpilot/galaxy/web/data/catalog.json
 msgid "Connect StarPilot directly to your car screen, customize its layout, save offline maps, and set up Spotify or phone audio"
 msgstr "将 StarPilot 直接连接到车机屏幕，自定义布局，保存离线地图，并设置 Spotify 或手机音频"
+
+#: openpilot/starpilot/galaxy/spotify_setup.py
+msgid "Connect StarPort and select its music output, then try again"
+msgstr "请连接 StarPort 并选择其音乐输出，然后重试"
 
 #: openpilot/starpilot/galaxy/web/js/model-laboratory.js
 msgid "Connect a firmware-ready Chestnut to enable a pair"
@@ -4668,6 +4891,10 @@ msgstr "请用支持数据传输的数据线，将车辆的 Android Auto USB 数
 #: openpilot/starpilot/galaxy/flm_backup.py
 msgid "Connect the vehicle before backing up its tune."
 msgstr "请先连接车辆，再备份其调校。"
+
+#: openpilot/starpilot/galaxy/web/js/galaxy.js
+msgid "Connect through your Firestar Link, nearby Wi-Fi, or Bluetooth."
+msgstr "可通过 Firestar Link、附近的 Wi-Fi 或蓝牙连接。"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Connect to"
@@ -4864,6 +5091,10 @@ msgstr "正在连接到 {}…"
 msgid "Connecting…"
 msgstr "正在连接…"
 
+#: openpilot/starpilot/galaxy/web/js/networks.js
+msgid "Connection"
+msgstr "连接"
+
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Connection Logs"
 msgstr "连接日志"
@@ -5039,6 +5270,10 @@ msgstr "此浏览器不支持复制。请选中可见文本进行复制。"
 msgid "Copy it."
 msgstr "复制令牌。"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Copy link"
+msgstr "复制链接"
+
 #: openpilot/starpilot/galaxy/web/js/driving-help.js
 msgid "Copy route details"
 msgstr "复制路线详情"
@@ -5193,6 +5428,10 @@ msgstr "国家或美国州"
 msgid "Country, province, territory or US state"
 msgstr "国家、省、地区或美国州"
 
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Country, state, province or district"
+msgstr "国家、州、省或联邦管区"
+
 #: openpilot/starpilot/galaxy/web/js/navigation-setup.js
 msgid "Counts cover this comma only. Mapbox and Google bill everything that uses your key, including other apps."
 msgstr "计数仅涵盖这台 comma。Mapbox 和 Google 会对使用您密钥的所有用量计费，包括其他 App。"
@@ -5273,6 +5512,10 @@ msgid "Crop size"
 msgstr "裁剪大小"
 
 #: openpilot/selfdrive/selfdrived/events.py
+msgid "Cruise Canceled"
+msgstr "巡航已取消"
+
+#: openpilot/selfdrive/selfdrived/events.py
 msgid "Cruise Fault: Restart the Car"
 msgstr "巡航故障：请重启车辆"
 
@@ -5304,6 +5547,10 @@ msgstr "松开加速踏板后，巡航以此为目标。保持的速度不超过
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Cruise uses this target when you lift off the accelerator. Holding your speed uses the highest speed you reached, up to SET."
 msgstr "松开加速踏板后，巡航使用此目标。保持车速则使用您达到的最高速度，上限为 SET。"
+
+#: openpilot/selfdrive/selfdrived/events.py
+msgid "Cruise was on at startup"
+msgstr "启动时巡航已开启"
 
 #: openpilot/starpilot/galaxy/web/js/device-picker.js
 msgid "Current"
@@ -5384,6 +5631,11 @@ msgstr "当前："
 #: openpilot/starpilot/galaxy/web/js/plots.js
 msgid "Curvature × speed² estimate"
 msgstr "曲率 × 速度² 估算"
+
+#: openpilot/starpilot/galaxy/web/js/layout-preview.js
+#: openpilot/starpilot/ui/runtime_snapshot.py
+msgid "Curve"
+msgstr "弯道"
 
 #: openpilot/starpilot/ui/translation_strings.py
 msgid "Curve Speed Controller"
@@ -5886,6 +6138,10 @@ msgstr "测速仪已断开"
 msgid "Detector preferences and custom frequency rules."
 msgstr "测速仪偏好与自定义频率规则。"
 
+#: openpilot/starpilot/galaxy/web/data/catalog.json
+msgid "Detector preferences, alert colors, frequency rules, and lockouts"
+msgstr "测速仪偏好、警报颜色、频率规则与屏蔽点"
+
 #: openpilot/starpilot/ui/onroad_uniden.py
 msgid "Detector ready"
 msgstr "测速仪已就绪"
@@ -5897,6 +6153,10 @@ msgstr "测速仪不可用"
 #: openpilot/starpilot/galaxy/web/js/bluetooth.js
 msgid "Detector, controller or audio device"
 msgstr "测速仪、控制器或音频设备"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Determine a path to drive."
+msgstr "确定行驶路径。"
 
 #: openpilot/selfdrive/ui/layouts/settings/settings.py
 msgid "Developer"
@@ -6069,12 +6329,24 @@ msgid "Disable Comma can set speed on Tesla dashboard? While it is on, StarPilot
 msgstr "停用“comma 可设置 Tesla 仪表盘速度”？开启时，StarPilot 会保持自己的设定速度，并滚动调整 Tesla 的设定速度与之一致。"
 
 #: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Disable Enhanced Blind Spot Monitoring after the next startup?"
+msgstr "停用增强盲区监测？下次启动后生效。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
 msgid "Disable Pedal Speed Control after the next startup? A compatible connected interceptor must be detected before StarPilot can control it."
 msgstr "停用踏板速度控制？下次启动后生效。必须先检测到兼容的已连接拦截器，StarPilot 才能控制它。"
 
 #: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Disable Radar Testing after restart? StarPilot steering and speed control will be off for the entire drive."
+msgstr "停用雷达测试？重启后生效。整个行程中 StarPilot 的转向和速度控制都将关闭。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
 msgid "Disable Redneck Cruise after the next startup? Factory cruise keeps control of the pedals."
 msgstr "停用 Redneck Cruise？下次启动后生效。踏板仍由原厂巡航控制。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Disable SLC Cruise Adjustments after the next startup? Factory ACC keeps control of the pedals."
+msgstr "停用 SLC 巡航调整？下次启动后生效。踏板仍由原厂 ACC 控制。"
 
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Disable StarPilot Speed Control"
@@ -6112,6 +6384,10 @@ msgstr "停用坡度补偿？此设置将在行驶中刷新。"
 msgid "Disable disarming Always On Lateral with the brake after the next startup? This applies with either Tesla harness."
 msgstr "停用踩刹车解除全时横向控制待命？下次启动后生效。两种 Tesla 线束均适用。"
 
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Disable matching StarPilot personality to the Toyota dash distance after the next startup?"
+msgstr "停用 StarPilot 驾驶风格匹配 Toyota 仪表跟车距离？下次启动后生效。"
+
 #: openpilot/starpilot/galaxy/web/js/sentry-notifications.js
 msgid "Disable phone alerts"
 msgstr "停用手机提醒"
@@ -6123,6 +6399,10 @@ msgstr "停用反向代理访问？仍可通过 IP 直接访问。"
 #: openpilot/starpilot/ui/vehicle_bool.py
 msgid "Disable software cruise after the next startup? Stock ACC keeps pedal control."
 msgstr "停用软件巡航？下次启动后生效。踏板控制仍由原厂 ACC 负责。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Disable the parked Alpha Long startup test? Keep the car in Park and out of READY until the test finishes."
+msgstr "停用驻车 Alpha 纵向启动测试？测试完成前，请保持 P 挡且不要进入 READY 状态。"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Disable your car's stock LKAS to engage"
@@ -6191,6 +6471,10 @@ msgstr "已断开"
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Disconnecting"
 msgstr "正在断开"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Disconnecting…"
+msgstr "正在断开…"
 
 #: openpilot/starpilot/galaxy/web/js/log-help.js
 msgid "Discord community support"
@@ -6344,6 +6628,10 @@ msgid "Distinguish a turn from a lane change using the space beside your car. Wi
 msgstr "通过车旁空间区分转弯与变道。开启后，转向灯会请求"
 
 #: openpilot/starpilot/ui/conditional_feature.py
+msgid "Distinguish a turn from a lane change using the space beside your car. With this on, a turn signal requests End to End only when there is no adjacent lane."
+msgstr "通过车旁空间区分转弯与变道。开启后，转向灯仅在没有相邻车道时请求端到端模式。"
+
+#: openpilot/starpilot/ui/conditional_feature.py
 msgid "Distinguish a turn from a lane change using the space beside your car. With this on, a turn signal requests Experimental only when there is no adjacent lane."
 msgstr "通过车旁空间区分转弯与变道。开启后，转向灯仅在没有相邻车道时请求实验模式。"
 
@@ -6352,12 +6640,20 @@ msgid "Distinguishes a turn from a lane change using the space beside the car. A
 msgstr "利用车旁空间区分转弯与变道。转向灯信号"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Distinguishes a turn from a lane change using the space beside the car. A signal requests End to End only when no adjacent lane is detected."
+msgstr "利用车旁空间区分转弯与变道。转向灯信号仅在未检测到相邻车道时才请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Distinguishes a turn from a lane change using the space beside the car. A signal requests Experimental only when no adjacent lane is detected."
 msgstr "利用车旁空间区分转弯与变道。转向灯信号仅在未检测到相邻车道时才请求实验模式。"
 
 #: openpilot/starpilot/audio/alert_volume.py
 msgid "Distracted Driver"
 msgstr "驾驶员分心"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Distracted Driving"
+msgstr "分心驾驶"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "Do all of my segments get pulled in Firehose Mode?"
@@ -6803,6 +7099,10 @@ msgstr "行程回顾"
 msgid "Drive review could not finish"
 msgstr "行程回顾未能完成"
 
+#: openpilot/starpilot/galaxy/web/js/flm-training-results.js
+msgid "Drive reviewed, ending missing"
+msgstr "已评估行程，结尾缺失"
+
 #: openpilot/starpilot/galaxy/web/js/drive-state.js
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Drive state unavailable"
@@ -6835,6 +7135,10 @@ msgstr "倒车时显示驾驶员摄像头"
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Driver Distracted"
 msgstr "驾驶员分心"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Driver Monitoring"
+msgstr "驾驶员监控"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Driver Unresponsive"
@@ -7007,6 +7311,10 @@ msgstr "驾驶设置 · 拥堵模式"
 msgid "Driving support on Discord"
 msgstr "Discord 驾驶支持"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Duck music during alerts"
+msgstr "警报时压低音乐"
+
 #: openpilot/starpilot/galaxy/web/js/system-monitor-data.js
 msgid "Duplicate CPU core in sample"
 msgstr "采样中存在重复的 CPU 核心"
@@ -7023,9 +7331,37 @@ msgstr "采样中存在重复的进程 PID"
 msgid "Duration is approximate from saved one-minute segments. Older footage may have been removed to free space."
 msgstr "时长根据已保存的一分钟片段估算。较早的录像可能已被删除以释放空间。"
 
+#: openpilot/starpilot/ui/onroad.py
+msgid "E2E"
+msgstr "端到端"
+
+#: openpilot/starpilot/ui/onroad.py
+msgid "E2E · Boost"
+msgstr "端到端 · 助推"
+
+#: openpilot/starpilot/ui/onroad.py
+msgid "E2E · Curve"
+msgstr "端到端 · 弯道"
+
+#: openpilot/starpilot/ui/onroad.py
+msgid "E2E · Lead vehicle"
+msgstr "端到端 · 前车"
+
+#: openpilot/starpilot/ui/onroad.py
+msgid "E2E · Slowing"
+msgstr "端到端 · 减速中"
+
+#: openpilot/starpilot/ui/onroad.py
+msgid "E2E · Stopping"
+msgstr "端到端 · 停车中"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "EDIT"
 msgstr "编辑"
+
+#: openpilot/selfdrive/ui/widgets/exp_mode_button.py
+msgid "END TO END ON"
+msgstr "端到端模式已开启"
 
 #: openpilot/selfdrive/ui/layouts/sidebar.py
 msgid "ERROR"
@@ -7122,6 +7458,10 @@ msgstr "在您自己转动方向盘过弯时，减弱转向辅助。"
 msgid "Eco"
 msgstr "经济"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Eco ACC Speed Cap"
+msgstr "经济 ACC 速度上限"
+
 #: openpilot/starpilot/ui/drive_mode_notice.py
 msgid "Eco Mode"
 msgstr "经济模式"
@@ -7137,6 +7477,10 @@ msgstr "编辑"
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "Edit Lead Indicator"
 msgstr "编辑前车指示"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Edit Screen Border"
+msgstr "编辑屏幕边框"
 
 #: openpilot/starpilot/ui/pip_owner.py
 msgid "Edit in Galaxy"
@@ -7243,6 +7587,10 @@ msgstr "启用蓝牙？"
 msgid "Enable Comma can set speed on Tesla dashboard? While it is on, StarPilot keeps its own set speed and scrolls the Tesla's set speed to match it."
 msgstr "启用“comma 可设置 Tesla 仪表盘速度”？开启时，StarPilot 会保持自己的设定速度，并滚动调整 Tesla 的设定速度与之一致。"
 
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Enable Enhanced Blind Spot Monitoring after the next startup?"
+msgstr "启用增强盲区监测？下次启动后生效。"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Enable Lane Centering"
 msgstr "启用车道居中"
@@ -7260,12 +7608,20 @@ msgid "Enable Pedal Speed Control after the next startup? A compatible connected
 msgstr "启用踏板速度控制？下次启动后生效。必须先检测到兼容的已连接拦截器，StarPilot 才能控制它。"
 
 #: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Enable Radar Testing after restart? StarPilot steering and speed control will be off for the entire drive."
+msgstr "启用雷达测试？重启后生效。整个行程中 StarPilot 的转向和速度控制都将关闭。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
 msgid "Enable Redneck Cruise after the next startup? Factory cruise keeps control of the pedals."
 msgstr "启用 Redneck Cruise？下次启动后生效。踏板仍由原厂巡航控制。"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Enable Roaming"
 msgstr "启用漫游"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Enable SLC Cruise Adjustments after the next startup? Factory ACC keeps control of the pedals."
+msgstr "启用 SLC 巡航调整？下次启动后生效。踏板仍由原厂 ACC 控制。"
 
 #: openpilot/selfdrive/ui/layouts/settings/developer.py
 msgid "Enable SSH"
@@ -7319,6 +7675,10 @@ msgstr "录制路线并在 StarPilot Discord 提交调校请求前，请先启�
 msgid "Enable before recording a route for a tuning request on the StarPilot Discord. Turn off to restore your previous tune."
 msgstr "录制路线并在 StarPilot Discord 提交调校请求前，请先启用。关闭可恢复您之前的调校。"
 
+#: openpilot/starpilot/galaxy/spotify_setup.py
+msgid "Enable car speaker alerts and raise the alert volume first"
+msgstr "请先开启车载扬声器警报并调高警报音量"
+
 #: openpilot/starpilot/ui/vehicle_bool.py
 msgid "Enable compensation for road grade? This refreshes during the drive."
 msgstr "启用坡度补偿？此设置将在行驶中刷新。"
@@ -7334,6 +7694,10 @@ msgstr "即使未启用 openpilot 也启用驾驶员监控。"
 #: openpilot/starpilot/galaxy/web/js/favorites.js
 msgid "Enable favorite"
 msgstr "启用收藏"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Enable matching StarPilot personality to the Toyota dash distance after the next startup?"
+msgstr "启用 StarPilot 驾驶风格匹配 Toyota 仪表跟车距离？下次启动后生效。"
 
 #: openpilot/starpilot/galaxy/web/js/model-laboratory.js
 msgid "Enable model pair"
@@ -7368,8 +7732,16 @@ msgid "Enable the integration below to receive alerts."
 msgstr "请在下方启用集成以接收警报。"
 
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "Enable the openpilot longitudinal control (alpha) toggle to allow End to End."
+msgstr "启用 openpilot 纵向控制（alpha）开关，以使用端到端模式。"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "Enable the openpilot longitudinal control (alpha) toggle to allow Experimental mode."
 msgstr "启用 openpilot 纵向控制（alpha）开关，以使用实验模式。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Enable the parked Alpha Long startup test? Keep the car in Park and out of READY until the test finishes."
+msgstr "启用驻车 Alpha 纵向启动测试？测试完成前，请保持 P 挡且不要进入 READY 状态。"
 
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Enable three APIs."
@@ -7428,6 +7800,23 @@ msgstr "结束导航"
 msgid "End route"
 msgstr "结束路线"
 
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+#: openpilot/starpilot/galaxy/web/js/layout-preview.js
+msgid "End to End"
+msgstr "端到端"
+
+#: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "End to End Boost Strength"
+msgstr "端到端助推强度"
+
+#: openpilot/selfdrive/ui/layouts/settings/toggles.py
+msgid "End to End is currently unavailable on this car since the car's stock ACC is used for longitudinal control."
+msgstr "此车型当前无法使用端到端模式，因为纵向控制使用的是原厂 ACC。"
+
+#: openpilot/starpilot/ui/runtime_app.py
+msgid "End to End owner"
+msgstr "端到端模式所有者"
+
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "End · {}s"
 msgstr "结束 · {} 秒"
@@ -7435,6 +7824,10 @@ msgstr "结束 · {} 秒"
 #: openpilot/starpilot/ui/tesla_controls_feature.py
 msgid "Engage StarPilot"
 msgstr "启用 StarPilot"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Engage openpilot with your cruise control buttons."
+msgstr "使用巡航按键启用 openpilot。"
 
 #: openpilot/starpilot/galaxy/web/js/layout-preview.js
 msgid "Engaged"
@@ -7451,6 +7844,10 @@ msgstr "拒绝启用"
 #: openpilot/starpilot/galaxy/localization_settings.py
 msgid "English"
 msgstr "English"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Enhanced Blind Spot Monitoring"
+msgstr "增强盲区监测"
 
 #: openpilot/selfdrive/selfdrived/selfdrived.py
 msgid "Enhanced Stop"
@@ -7742,6 +8139,10 @@ msgid "Experimental. A Mavlou dongle never sends its Wi-Fi start request to the 
 msgstr "实验性。Mavlou 转接器从不向 comma 发送其 Wi-Fi 启动请求。手机会在其版本回复之后每秒 ping 它一次。 下次 StarPort 连接时生效。"
 
 #: openpilot/starpilot/galaxy/device_settings.py
+msgid "Experimental. For a car that sees the comma over USB but never starts Android Auto. Presents the comma to the car as an Android phone until the car asks for Android Auto, as a phone plugged into its port does. Applies from the next StarPort connection."
+msgstr "实验性。适用于能通过 USB 识别 comma、却从不启动 Android Auto 的车辆。在车辆请求 Android Auto 之前，将 comma 模拟为 Android 手机，与插在车辆 USB 接口上的手机做法一致。下次 StarPort 连接时生效。"
+
+#: openpilot/starpilot/galaxy/device_settings.py
 msgid "Experimental. For a car that shows video but never acknowledges it, so the picture freezes and reconnects every few seconds. Sends video without waiting for acknowledgments, on H.264 or H.265. Applies from the next StarPort connection."
 msgstr "实验性。适用于显示视频却从不确认的车辆，其画面会冻结并每隔几秒重新连接。发送视频时不等待确认，适用于 H.264 或 H.265。 下次 StarPort 连接时生效。"
 
@@ -7901,6 +8302,10 @@ msgstr "摩擦"
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Factory camera not detected. Turn this setting off and restart to restore StarPilot speed control."
 msgstr "未检测到原厂摄像头。关闭此设置并重启，以恢复 StarPilot 速度控制。"
+
+#: openpilot/starpilot/ui/wheel_feature.py
+msgid "Factory cancel"
+msgstr "原厂取消"
 
 #: openpilot/starpilot/ui/wheel_feature.py
 msgid "Factory cruise"
@@ -8093,6 +8498,10 @@ msgstr "完成蓝牙配对"
 msgid "Finish Setup"
 msgstr "完成设置"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Finish Training"
+msgstr "完成训练"
+
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Finish any device search or pairing. Connection will resume automatically."
 msgstr "请先完成设备搜索或配对，连接将自动恢复。"
@@ -8137,6 +8546,10 @@ msgstr "Firehose"
 #: openpilot/selfdrive/ui/widgets/setup.py
 msgid "Firehose Mode"
 msgstr "Firehose 模式"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Firestar Link active when away from your comma."
+msgstr "Firestar Link 已启用，可在远离 comma 时使用。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "First activation of a manual tuning owner requires a driving-process restart. An"
@@ -8265,6 +8678,10 @@ msgid "Following time above 70 mph; higher values leave more space. A selected f
 msgstr "70 mph 以上的跟车时距；数值越大间距越大。所选跟车曲线优先。"
 
 #: openpilot/starpilot/ui/traffic_feature.py
+msgid "Following time at low speeds; blends toward Aggressive as speed rises."
+msgstr "低速时的跟车时距；随车速升高逐渐向“激进”过渡。"
+
+#: openpilot/starpilot/ui/traffic_feature.py
 msgid "Following time at low speeds; blends toward Relaxed as speed rises."
 msgstr "低速时的跟车时距；随车速升高逐渐向“从容”过渡。"
 
@@ -8375,6 +8792,10 @@ msgstr "强制滑行"
 #: openpilot/starpilot/ui/torque_feature.py
 msgid "Force off"
 msgstr "强制关闭"
+
+#: openpilot/starpilot/ui/runtime_app.py
+msgid "Forced End to End"
+msgstr "强制端到端"
 
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Forced Experimental"
@@ -8513,6 +8934,11 @@ msgstr "来自较早一次相同配置的行程。"
 msgid "Front"
 msgstr "前"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Full card"
+msgstr "完整卡片"
+
 #: openpilot/starpilot/ui/torque_feature.py
 msgid "Full delay includes the vehicle actuator delay plus 0.2 seconds; estimator continues independently."
 msgstr "完整延迟 = 车辆执行器延迟 + 0.2 秒；估算器独立持续运行。"
@@ -8600,6 +9026,10 @@ msgstr "Galaxy 访问与安装"
 msgid "Galaxy Home"
 msgstr "Galaxy 主页"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Galaxy QR code"
+msgstr "Galaxy 二维码"
+
 #: openpilot/starpilot/galaxy/web/js/hotspot.js
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Galaxy Wi-Fi Hotspot"
@@ -8650,6 +9080,10 @@ msgstr "Galaxy 无法访问蓝牙，请刷新以重新连接。"
 #: openpilot/starpilot/galaxy/web/js/update-restart.js
 msgid "Galaxy could not verify the update after five minutes. Your device may still be updating. Check its connection and refresh to read its status before trying another update."
 msgstr "Galaxy 在五分钟内未能确认更新。您的设备可能仍在更新。请检查其连接并刷新以读取状态，然后再尝试其他更新。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Galaxy couldn't confirm whether the map software is ready."
+msgstr "Galaxy 无法确认地图软件是否已就绪。"
 
 #: openpilot/starpilot/galaxy/web/js/install-app.js
 msgid "Galaxy is installed."
@@ -8711,6 +9145,10 @@ msgstr "Galaxy 响应过大"
 msgid "Galaxy search results"
 msgstr "Galaxy 搜索结果"
 
+#: openpilot/starpilot/galaxy/web/js/bluetooth-tabs.js
+msgid "Galaxy sections"
+msgstr "Galaxy 分区"
+
 #: openpilot/starpilot/galaxy/server.py
 #: openpilot/starpilot/galaxy/spotify_setup.py
 #: openpilot/starpilot/galaxy/starport_setup.py
@@ -8765,6 +9203,10 @@ msgstr "“通用编辑”会同时显示所有已启用组件的示例。驾驶
 msgid "General webhook"
 msgstr "通用 Webhook"
 
+#: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "Gentle Curve Slowdown"
+msgstr "弯道柔和减速"
+
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Gently recovers toward set speed when Experimental mode hesitates on a clear road."
@@ -8774,6 +9216,14 @@ msgstr "实验模式在道路畅通时犹豫不前，将平缓恢复至设定速
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Gently recovers toward set speed when Experimental mode hesitates on a clear road. Leads, stops, curve limits and driver overrides retain priority."
 msgstr "实验模式在道路畅通时犹豫不前，将平缓恢复至设定速度。前车、停车、弯道限速和驾驶员干预仍优先。"
+
+#: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "Gently slows for curves in End to End when Curve Speed Controller has no speed target"
+msgstr "弯道速度控制器没有目标速度时，端到端模式会在弯道平缓减速"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Gently slows for curves in End to End when Curve Speed Controller has no speed target."
+msgstr "弯道速度控制器没有目标速度时，端到端模式会在弯道平缓减速。"
 
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Get a Mapbox access token"
@@ -8887,6 +9337,10 @@ msgstr "接近较慢或正在刹车的前车时，逐渐增加跟车距离"
 msgid "Gradually adds following distance when approaching a slower or braking lead vehicle."
 msgstr "接近较慢或正在刹车的前车时，逐渐增加跟车距离。"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Gradually paces stock ACC set speed ahead of current speed to avoid engine kick-on. Applies after the next startup."
+msgstr "逐步让原厂 ACC 设定速度略高于当前车速，以避免发动机介入。下次启动后生效。"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "Grant SSH access to all public keys in your GitHub settings. Only enter your own username."
 msgstr "向您 GitHub 设置中的所有公钥授予 SSH 访问权限。请只输入您自己的用户名。"
@@ -8987,6 +9441,14 @@ msgstr "帮助"
 msgid "Help & Community"
 msgstr "帮助与社区"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Help improve driver monitoring by including your driving data in the training data set."
+msgstr "将您的驾驶数据纳入训练数据集，帮助改进驾驶员监控。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Helps End to End reach set speed when the road is clear, even when normal boost would do little or nothing. Adjust the amount with your driving personality’s Boost Strength. Lead spacing, stops, speed limits, curves and driver overrides still take priority."
+msgstr "道路畅通时，帮助端到端模式达到设定速度，即使常规助推作用甚微或不起作用。可通过驾驶风格的“助推强度”调整幅度。前车间距、停车、限速、弯道和驾驶员干预仍优先。"
+
 #: openpilot/system/ui/widgets/network.py
 msgid "Hidden Network"
 msgstr "隐藏网络"
@@ -9003,6 +9465,10 @@ msgstr "“模型置信度”使用原厂置信度圆点时隐藏。"
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Hide"
 msgstr "隐藏"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Hide Current speed"
+msgstr "隐藏当前车速"
 
 #: openpilot/starpilot/ui/appearance_owner.py
 msgid "Hide Personality Alerts"
@@ -9044,6 +9510,14 @@ msgstr "隐藏无警报及未连接时的卡片。关闭后会显示测速仪就
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "Hide when no alert"
 msgstr "无警报时隐藏"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Hides StarPilot’s takeover message and chime in the instrument cluster. StarPilot’s device alerts stay active."
+msgstr "隐藏仪表中 StarPilot 的接管消息和提示音。StarPilot 的设备警报保持启用。"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Hides StarPilot’s takeover message and chime in the instrument cluster. StarPilot’s device alerts stay active. Applies after the next startup."
+msgstr "隐藏仪表中 StarPilot 的接管消息和提示音。StarPilot 的设备警报保持启用。下次启动后生效。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Hides the alert shown when the driving personality changes on the comma and Android Auto."
@@ -9184,6 +9658,10 @@ msgstr "巡航主开关开启并停车时保持制动。踩加速踏板或受支
 msgid "Holds the brakes at a stop with cruise main on. Press the gas or regen paddle to release. Requires StarPilot speed control and applies after the next startup"
 msgstr "巡航主开关开启并停车时保持制动。踩油门或使用动能回收拨片即可释放。需要 StarPilot 速度控制，下次启动后生效"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Holds the brakes at a stop with cruise main on. Press the gas to release. Requires StarPilot speed control and applies after the next startup"
+msgstr "巡航主开关开启并停车时保持制动。踩油门即可释放。需要 StarPilot 速度控制，下次启动后生效"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Holds the brakes at a stop with cruise main on. Press the {} to release."
 msgstr "巡航主开关开启时在停车状态保持刹车。按 {} 解除。"
@@ -9264,6 +9742,18 @@ msgstr "Google 用量限制说明"
 msgid "How the widget list works"
 msgstr "组件列表的使用方法"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "How to change lanes with StarPilot"
+msgstr "如何使用 StarPilot 变道"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "How to disengage StarPilot"
+msgstr "如何脱离 StarPilot"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "How to engage and control StarPilot"
+msgstr "如何启用和控制 StarPilot"
+
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "How to read these values"
 msgstr "如何理解这些值"
@@ -9287,6 +9777,22 @@ msgstr "车辆如何跟随转向请求"
 #: openpilot/starpilot/ui/ford_bluepilot_feature.py
 msgid "Human Turn Detection"
 msgstr "人工转弯检测"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Hybrid Eco Mode"
+msgstr "混动经济模式"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "I will be ready to take over at any time."
+msgstr "我会随时准备接管。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "I will keep control of my vehicle."
+msgstr "我会始终控制好我的车辆。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "I will keep my eyes on the road."
+msgstr "我会始终注视路面。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid "INACTIVE: connect to an unmetered network"
@@ -9321,17 +9827,45 @@ msgstr "身份未验证"
 msgid "Idle"
 msgstr "空闲"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If Always-On Lateral is armed, steering assist can continue after braking. Use the steering assist control to turn it off."
+msgstr "如果全时横向控制已待命，踩刹车后转向辅助仍可能继续。请使用转向辅助开关将其关闭。"
+
 #: openpilot/starpilot/galaxy/web/js/log-help.js
 msgid "If Discord asks, sign in and tap"
 msgstr "如果 Discord 提示，请登录并点按"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If StarPilot senses that your eyes aren't on the road, the system will go through a series of alerts and actions."
+msgstr "如果 StarPilot 察觉您的视线不在路面上，系统会依次发出一系列警报并采取相应行动。"
 
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "If it does not have a clear view of the driver, unplug and remount before continuing."
 msgstr "如果无法清楚看到驾驶员，请拔下设备重新安装后再继续。"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "If it does not have a clear view of the driver, unplug and remount."
+msgstr "如果无法清楚看到驾驶员，请拔下设备重新安装。"
+
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "If it still does not appear, turn Spotify off and back on here. This reconnects using your saved account; you do not need to clear the account or cache."
 msgstr "如果仍未出现，请在此关闭 Spotify 再重新开启。这会使用已保存的账号重新连接，无需清除账号或缓存。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If no triangle is present, your car may be using its stock ACC system, and some StarPilot features may not be available."
+msgstr "如果没有出现三角形，您的车辆可能正在使用原厂 ACC 系统，部分 StarPilot 功能可能不可用。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "If this keeps happening, send a screenshot of this message to support."
+msgstr "如果问题持续出现，请将此消息的截图发送给支持人员。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If you are distracted, StarPilot will show alerts of increasing severity, and you will be locked out from engaging."
+msgstr "如果您分心，StarPilot 会显示逐级加重的警报，并禁止您启用。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "If you are traveling above 20 mph (32 km/h), StarPilot can perform a lane change."
+msgstr "车速高于 20 mph（32 km/h）时，StarPilot 可以执行变道。"
 
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "If you do not connect to the internet, openpilot won't engage in {} hour."
@@ -9417,6 +9951,10 @@ msgstr "导入"
 #: openpilot/starpilot/galaxy/web/js/flm-backup.js
 msgid "Import tune"
 msgstr "导入调校"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Improve Driver Monitoring"
+msgstr "改进驾驶员监控"
 
 #: openpilot/starpilot/galaxy/web/js/navigation-map.js
 msgid "Improve this map"
@@ -9537,6 +10075,10 @@ msgstr "个别驾驶风格和自定义曲线保持所选设置。"
 #: openpilot/starpilot/galaxy/web/js/log-help.js
 msgid "Individual session files"
 msgstr "单个会话文件"
+
+#: openpilot/starpilot/ui/traffic_feature.py
+msgid "Inherited from Aggressive follow and jerk settings"
+msgstr "继承“激进”的跟车和急动度设置"
 
 #: openpilot/starpilot/ui/traffic_feature.py
 msgid "Inherited from Relaxed follow and jerk settings"
@@ -9715,6 +10257,10 @@ msgstr "交互式导航地图"
 msgid "Internal storage: {label}"
 msgstr "内部存储：{label}"
 
+#: openpilot/starpilot/galaxy/web/js/networks.js
+msgid "Internet from Android app"
+msgstr "通过 Android App 上网"
+
 #: openpilot/starpilot/galaxy/web/js/map-operations.js
 msgid "Interrupted."
 msgstr "已中断。"
@@ -9830,6 +10376,14 @@ msgstr "位图字体无效"
 msgid "Invalid bitmap font {}: {}"
 msgstr "位图字体 {} 无效：{}"
 
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Invalid blind-spot lane shading preference"
+msgstr "盲区车道着色偏好无效"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Invalid border width"
+msgstr "边框宽度无效"
+
 #: openpilot/starpilot/galaxy/software_operations.py
 msgid "Invalid branch"
 msgstr "分支无效"
@@ -9845,6 +10399,10 @@ msgstr "摄像头裁剪无效"
 #: openpilot/starpilot/galaxy/settings.py
 msgid "Invalid camera regions"
 msgstr "摄像头区域无效"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Invalid center speed display preference"
+msgstr "车速居中显示偏好无效"
 
 #: openpilot/starpilot/ui/onroad_customization.py
 msgid "Invalid clock format preference"
@@ -9885,6 +10443,10 @@ msgstr "诊断采集数据无效"
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Invalid document"
 msgstr "无效文档"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Invalid hide current speed preference"
+msgstr "隐藏当前车速偏好无效"
 
 #: openpilot/starpilot/galaxy/web/js/hotspot.js
 msgid "Invalid hotspot status"
@@ -10191,6 +10753,14 @@ msgstr "车速来源抽屉偏好无效"
 msgid "Invalid speed-limit shape atlas"
 msgstr "限速图形图集无效"
 
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Invalid turn-by-turn auto-hide preference"
+msgstr "逐向导航自动隐藏偏好无效"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Invalid turn-by-turn pop-out preference"
+msgstr "逐向导航弹出方式偏好无效"
+
 #: openpilot/starpilot/galaxy/software_operations.py
 msgid "Invalid updater command"
 msgstr "更新程序命令无效"
@@ -10260,6 +10830,10 @@ msgstr "组件坐标无效"
 msgid "Invalid widget size"
 msgstr "组件尺寸无效"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "It can assist with steering, accelerating, and braking."
+msgstr "它可以辅助转向、加速和制动。"
+
 #: openpilot/starpilot/galaxy/web/js/starport-guided.js
 msgid "It hung up once before sending anything, so we stopped calling it."
 msgstr "它在发送任何数据前就挂断了一次，因此我们停止了呼叫。"
@@ -10276,6 +10850,10 @@ msgstr "已在 {}% 处中断。"
 msgid "It will not connect or upload to comma.ai servers, and receives no support from comma.ai. If this is a device purchased at comma.ai/shop, open a ticket at https://comma.ai/support."
 msgstr "设备将不会连接或上传到 comma.ai 服务器，也不会获得 comma.ai 的支持。如果这是在 comma.ai/shop 购买的设备，请在 https://comma.ai/support 提交工单。"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "It works with an attentive driver, not without one. You must be ready to take over at all times."
+msgstr "它需要专注的驾驶员配合，不能脱离驾驶员工作。您必须随时准备接管。"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Jeep Brake Hold"
 msgstr "Jeep 刹车保持"
@@ -10283,6 +10861,10 @@ msgstr "Jeep 刹车保持"
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Jerk"
 msgstr "急动度"
+
+#: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Jerk settings"
+msgstr "急动度设置"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "JetLink is using the USB-C port. Turn off JetLink, then return here."
@@ -10382,6 +10964,10 @@ msgid "K in Chill mode"
 msgstr "安稳模式下的 K"
 
 #: openpilot/starpilot/galaxy/web/js/uniden-preview.js
+msgid "K in End to End"
+msgstr "端到端模式下的 K"
+
+#: openpilot/starpilot/galaxy/web/js/uniden-preview.js
 msgid "K in Experimental mode"
 msgstr "实验模式下的 K"
 
@@ -10454,6 +11040,14 @@ msgstr "请至少让一个完整的裁剪保持在图像内。"
 msgid "Keep editing"
 msgstr "继续编辑"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Keep in mind that StarPilot will not recognize certain scenarios including construction zones, close cut-ins, or pedestrians."
+msgstr "请注意，StarPilot 无法识别某些场景，包括施工区域、近距离切入或行人。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Keep in mind that it is not capable of checking if a lane change is safe. This is your job."
+msgstr "请注意，它无法判断变道是否安全。这需要由您负责。"
+
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Keep it off"
 msgstr "保持关闭"
@@ -10501,6 +11095,10 @@ msgstr "eGPU 模型加载期间保持驾驶屏幕常亮。手动关闭屏幕仍�
 #: openpilot/starpilot/galaxy/web/js/log-help.js
 msgid "Keep the note to {} characters."
 msgstr "说明请勿超过 {} 个字符。"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout.js
+msgid "Keep the speed widgets separate and clear of the torque bar."
+msgstr "请让速度组件彼此分开，并避开扭矩条。"
 
 #: openpilot/starpilot/galaxy/web/js/toggle-backup.js
 msgid "Keep the vehicle parked."
@@ -10565,6 +11163,10 @@ msgstr "保留针对车型的调校配置中现有的转向调整。"
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Keeps trying for up to a minute when a wireless adapter hands over its Wi-Fi but refuses the connection."
 msgstr "当无线转接器交出其 Wi-Fi 却拒绝连接时，最多持续重试一分钟。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Keeps turn-by-turn as a small nav icon on the comma screen until a turn, maneuver or lane change is coming up."
+msgstr "在 comma 屏幕上将逐向导航保持为导航小图标，直到即将转弯、操作或变道。"
 
 #: openpilot/starpilot/ui/conditional_feature.py
 msgid "Keeps your manual choice across drives. Changing this setting first resets the choice to Automatic."
@@ -11270,6 +11872,14 @@ msgstr ""
 "这些是 Alpha 功能，可能会出错。\n"
 "路径颜色表示加速和刹车。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Let's review the functionality and limitations of StarPilot before getting started."
+msgstr "开始之前，我们先来了解 StarPilot 的功能与局限。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Let's review. StarPilot can:"
+msgstr "回顾一下。StarPilot 可以："
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Lets StarPilot SET at your current speed down to the vehicle’s minimum engagement speed. Factory cruise still uses the car’s minimum speed."
 msgstr "允许 StarPilot 以当前车速设定巡航，最低可至车辆的最低启用速度。原厂巡航仍使用车辆的最低速度。"
@@ -11305,6 +11915,10 @@ msgstr "限速已接受"
 #: openpilot/starpilot/ui/slc_action_dispatch.py
 msgid "Limit adopted"
 msgstr "限速已采用"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Limited Features"
+msgstr "功能局限"
 
 #: openpilot/starpilot/ui/long_profile_feature.py
 msgid "Limits acceleration by speed. Comfort is gentler; Sport and Sport+ allow stronger acceleration."
@@ -11723,6 +12337,10 @@ msgstr "日志与文件"
 msgid "Logs are already being prepared."
 msgstr "日志已在准备中。"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Logs radar and cruise traffic after restart. Keep the vehicle parked. StarPilot steering and speed control stay off."
+msgstr "重启后记录雷达和巡航通信。请保持车辆驻车。StarPilot 转向和速度控制保持关闭。"
+
 #: openpilot/starpilot/galaxy/log_relay_stage.py
 msgid "Logs uploaded. Your report is not posted until you finish on Discord."
 msgstr "日志已上传。在 Discord 上完成操作前，您的报告不会发布。"
@@ -11869,6 +12487,10 @@ msgstr "低速跟车"
 msgid "Low-speed friction threshold"
 msgstr "低速摩擦阈值"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Lower music to {}% while a comma alert plays."
+msgstr "comma 警报播放时将音乐降至 {}%。"
+
 #: openpilot/starpilot/speed_limits/runtime_settings.py
 msgid "Lower only"
 msgstr "仅更低"
@@ -11942,6 +12564,14 @@ msgstr "主要"
 #: openpilot/starpilot/ui/wheel_feature.py
 msgid "Main cruise press"
 msgstr "主巡航键按下"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Maintain a maximum speed."
+msgstr "将车速保持在最高速度以内。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Maintain a safe distance from a lead car."
+msgstr "与前车保持安全距离。"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "Make sense of your tune"
@@ -12188,6 +12818,14 @@ msgid "Map setup status is unavailable."
 msgstr "地图设置状态不可用。"
 
 #: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Map software passed its checks, but Galaxy couldn't load the list of regions."
+msgstr "地图软件已通过检查，但 Galaxy 无法加载区域列表。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Map software passed its checks."
+msgstr "地图软件已通过检查。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
 msgid "Map start status is unavailable. Refresh status."
 msgstr "地图启动状态不可用，请刷新状态。"
 
@@ -12295,6 +12933,10 @@ msgstr "匹配驾驶模式"
 msgid "Match Speed Limit on Engage"
 msgstr "启用时匹配限速"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Match Toyota Dash Distance"
+msgstr "匹配 Toyota 仪表跟车距离"
+
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Matches Spotify’s official download"
 msgstr "与 Spotify 官方下载一致"
@@ -12356,6 +12998,10 @@ msgstr "超出设定速度上限"
 #: openpilot/starpilot/flm/training_report.py
 msgid "Maximum block samples"
 msgstr "数据块样本上限"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Maximum mph stock ACC set speed stays ahead of current speed. Applies after the next startup."
+msgstr "原厂 ACC 设定速度高出当前车速的最大 mph 数。下次启动后生效。"
 
 #: openpilot/starpilot/galaxy/web/js/plots.js
 msgid "Measured"
@@ -12723,6 +13369,10 @@ msgid "Music cache"
 msgstr "音乐缓存"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Music level during alerts"
+msgstr "警报时的音乐音量"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Music only. Calls and microphone audio are not forwarded."
 msgstr "仅限音乐，不转发通话和麦克风音频。"
 
@@ -12733,6 +13383,10 @@ msgstr "音乐通过车辆播放，当"
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Music plays through your car or speaker; alerts keep playing from the comma’s own speaker. Keep the music at a level where you can still hear the comma."
 msgstr "音乐通过您的车辆或音箱播放；警报仍由 comma 自身的扬声器播放。请将音乐音量保持在仍能听到 comma 的水平。"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Music volume while an alert plays. 0% mutes music during alerts; 100% leaves it unchanged."
+msgstr "警报播放时的音乐音量。0% 会在警报期间将音乐静音；100% 则保持不变。"
 
 #: openpilot/starpilot/galaxy/web/js/bluetooth.js
 msgid "Music: {label}"
@@ -12746,6 +13400,10 @@ msgstr "静音"
 msgid "Mute Blindspot Alert at Standstill"
 msgstr "静止时静音盲区警报"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Mute Cluster Takeover Chime"
+msgstr "静音仪表接管提示音"
+
 #: openpilot/starpilot/ui/onroad_uniden.py
 msgid "Mute Memory"
 msgstr "静音记忆"
@@ -12754,9 +13412,17 @@ msgstr "静音记忆"
 msgid "Mute after a few seconds"
 msgstr "数秒后静音"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Mute comma speaker"
+msgstr "静音 comma 扬声器"
+
 #: openpilot/starpilot/uniden/protocol.py
 msgid "Mute delay must be 1–60 seconds"
 msgstr "静音延迟必须为 1–60 秒"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Mute music while a comma alert plays."
+msgstr "comma 警报播放时将音乐静音。"
 
 #: openpilot/starpilot/ui/onroad_uniden.py
 msgid "Mute sent"
@@ -12765,6 +13431,10 @@ msgstr "已发送静音"
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Mute the beep, keep the alert on screen, while you are at or under the posted limit plus the margin. Sudden strong signals are never quieted. Needs a known limit and a GPS fix."
 msgstr "车速不超过道路限速加余量时，静音提示音，警报仍留在屏幕上。突然出现的强信号始终不会被静音。需要已知限速和 GPS 定位。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Mute the cluster takeover chime and message after the next startup?"
+msgstr "静音仪表接管提示音并隐藏接管消息？下次启动后生效。"
 
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Mute when every active signal matches an enabled rule. A brief initial beep may occur."
@@ -12821,6 +13491,10 @@ msgstr "Spotify 中的名称"
 #: openpilot/starpilot/flm/offroad_daemon.py
 msgid "Native delivery is not asserted by this status"
 msgstr "此状态不保证已传送到原生控制器"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Nav indicator"
+msgstr "导航指示"
 
 #: openpilot/starpilot/galaxy/web/js/onroad-layout.js
 #: openpilot/starpilot/ui/onroad_navigation_favorites.py
@@ -13003,6 +13677,10 @@ msgstr "下一片段"
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "Next, we'll check if comma four can detect the driver properly."
 msgstr "接下来，我们将检查 comma four 能否正确识别驾驶员。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Next, we'll confirm comma four can see you."
+msgstr "接下来，我们将确认 comma four 能看到您。"
 
 #: openpilot/starpilot/flm/offroad_daemon.py
 msgid "Next-drive trial is reversible"
@@ -13502,6 +14180,10 @@ msgstr "未检测到"
 msgid "Not downloaded"
 msgstr "未下载"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout.js
+msgid "Not enough room here for that size — move the widget clear of obstacles first."
+msgstr "此处空间不足以放下该尺寸——请先将组件移离障碍物。"
+
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Not installed"
 msgstr "未安装"
@@ -13678,6 +14360,10 @@ msgstr "默认关闭。在控制和 panda 安全中使用转向小齿轮曲率�
 msgid "Off by default. Uses steering-pinion curvature instead of RCM yaw in control and Panda safety. Applies next vehicle startup; Safe Mode must be off."
 msgstr "默认关闭。在控制和 panda 安全中使用转向小齿轮曲率代替 RCM 横摆。下次车辆启动时生效；必须关闭安全模式。"
 
+#: openpilot/starpilot/ui/wheel_feature.py
+msgid "Off clears the LKAS assignment. Axis pause and AOL assignments apply after restarting. Other actions can apply this drive. Long actions fire while held."
+msgstr "关闭时，清除 LKAS 键的分配。纵向/转向暂停和 AOL 分配需重启后生效。其他操作可在本次行驶中生效。长按操作在按住时触发。"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Off uses the upstream planner. Supported longitudinal control stays active. Changes apply on the next drive."
 msgstr "关闭则使用上游规划器。受支持的纵向控制保持启用。更改在下次行驶生效。"
@@ -13825,6 +14511,10 @@ msgstr "开启：将巡航速度调整到已接受的限速；关闭：保持速
 msgid "On adopts new limits immediately; Off asks for confirmation within 10 seconds"
 msgstr "开启：立即采用新限速；关闭：在 10 秒内请求确认"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "On certain supported cars, openpilot controls your speed."
+msgstr "在部分受支持的车型上，openpilot 会控制车速。"
+
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "On displays speed and distance in kilometers; Off uses miles. Saved speed-limit offsets keep their physical values."
 msgstr "开启时速度和距离以公里显示，关闭则使用英里。已保存的限速偏移保持其实际数值。"
@@ -13901,6 +14591,10 @@ msgstr "板载 GPU 温度"
 msgid "Once connected, customize your dashboard setup."
 msgstr "连接后，可自定义您的仪表盘设置。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Once initiated, StarPilot will change lanes regardless if another vehicle is present."
+msgstr "变道开始后，无论是否有其他车辆，StarPilot 都会执行变道。"
+
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "Once the device reports steering measurements, the request and the car response will appear here."
 msgstr "设备上报转向测量值后，请求与车辆响应将显示在此处。"
@@ -13976,6 +14670,10 @@ msgstr "只有大屏软件视图支持受保护截图"
 #: openpilot/starpilot/ui/toggles.py
 msgid "Only the large Toggles viewport is captured"
 msgstr "仅截取大屏功能开关视图"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Only when needed"
+msgstr "按需显示"
 
 #: openpilot/starpilot/galaxy/web/js/offline-road-maps.js
 msgid "Only {} tiles are left in this comma's allowance this month. The area resumes after the 1st."
@@ -14067,6 +14765,10 @@ msgstr "打开 Galaxy 路线"
 msgid "Open Galaxy in Safari, tap Share, then Add to Home Screen. Turn on Open as Web App if shown."
 msgstr "在 Safari 中打开 Galaxy，点按“分享”，再选择“添加到主屏幕”。如有提示，请开启“作为网页 App 打开”。"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Open Galaxy link"
+msgstr "打开 Galaxy 链接"
+
 #: openpilot/starpilot/ui/maps_state.py
 msgid "Open Galaxy when the parked map manager is available"
 msgstr "驻车地图管理器可用时打开 Galaxy"
@@ -14119,6 +14821,10 @@ msgstr "打开 comma connect"
 msgid "Open in connect"
 msgstr "在 connect 中打开"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Open link"
+msgstr "打开链接"
+
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Open navigation setup"
 msgstr "打开导航设置"
@@ -14158,6 +14864,10 @@ msgstr "打开 StarPilot iPhone 配套 App，通过蓝牙或 Wi-Fi 连接您的 
 #: openpilot/starpilot/galaxy/web/js/logs.js
 msgid "Open the Wiki"
 msgstr "打开 Wiki"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Open the link to copy it."
+msgstr "请打开链接后再复制。"
 
 #: openpilot/starpilot/ui/pip_owner.py
 msgid "Open the live crop preview while parked to check the camera."
@@ -14315,6 +15025,10 @@ msgstr "存储空间不足"
 msgid "Outer lane lines"
 msgstr "外侧车道线"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Output:"
+msgstr "输出："
+
 #: openpilot/starpilot/galaxy/web/js/weather.js
 msgid "Outside temperature:"
 msgstr "室外温度："
@@ -14326,6 +15040,10 @@ msgstr "通过 USB 时，先以免提方式连接车辆并发送蓝牙配对请�
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Over USB, connects hands-free to the car and sends the Bluetooth pairing request before asking for the screen, as a phone does. Applies from the next StarPort connection."
 msgstr "通过 USB 时，先以免提方式连接车辆并发送蓝牙配对请求，再请求屏幕，与手机的做法一致。下次 StarPort 连接时生效。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Over USB, presents the comma as an Android phone until the car asks for Android Auto, for cars that never start it otherwise."
+msgstr "通过 USB 时，将 comma 模拟为 Android 手机，直到车辆请求 Android Auto；适用于其他情况下从不启动 Android Auto 的车辆。"
 
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Overridden Chill"
@@ -14370,6 +15088,10 @@ msgstr "过去一周"
 #: openpilot/starpilot/ui/translation_strings.py
 msgid "PAUSE"
 msgstr "暂停"
+
+#: openpilot/selfdrive/selfdrived/events.py
+msgid "PAY ATTENTION"
+msgstr "请集中注意力"
 
 #: openpilot/starpilot/ui/translation_strings.py
 msgid "PERSONAL RECORDS"
@@ -14434,6 +15156,10 @@ msgstr "模型对已启用"
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Pair again here."
 msgstr "请在此重新配对。"
+
+#: openpilot/starpilot/galaxy/web/js/bluetooth.js
+msgid "Pair and manage devices here."
+msgstr "在此配对和管理设备。"
 
 #: openpilot/starpilot/galaxy/web/js/bluetooth.js
 msgid "Pair and manage devices here. Use the tabs for integration settings."
@@ -14512,6 +15238,10 @@ msgid "Pair the detector in Bluetooth, then select it here."
 msgstr "请先在蓝牙中配对测速仪，然后在此选择它。"
 
 #: openpilot/starpilot/galaxy/web/js/uniden.js
+msgid "Pair the selected detector again on the Bluetooth tab."
+msgstr "请在“蓝牙”标签页中重新配对所选测速仪。"
+
+#: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Pair the selected detector again on the Devices tab."
 msgstr "请在“设备”标签页中重新配对所选测速仪。"
 
@@ -14575,6 +15305,10 @@ msgstr "将设备与 comma connect 配对，即可查看最近的行程和已加
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Pair your phone in the companion app, or choose"
 msgstr "请在配套 App 中配对手机，或选择"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Pair your phone in the companion app, or choose “Add a device → Pair phone” on the Bluetooth page. On your phone, select the comma as the media audio output."
+msgstr "请在配套 App 中配对手机，或在蓝牙页面选择“添加设备 → 配对手机”。在手机上将 comma 选为媒体音频输出。"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Pair your phone in the companion app, or choose “Add a device → Pair phone” on the Bluetooth page. Then choose it below and turn on phone audio. On your phone, select the comma as the media audio output. No Spotify install or API key is needed."
@@ -14741,6 +15475,10 @@ msgid "Park the vehicle and close driver camera preview before resetting driver 
 msgstr "请先驻车并关闭驾驶员摄像头预览，再重置驾驶员监控。"
 
 #: openpilot/starpilot/galaxy/web/js/drive-state.js
+msgid "Park the vehicle and disengage controls before forcing Offroad. Onroad starts driving services. Return to Auto restores normal operation."
+msgstr "强制进入停车状态前，请先驻车并脱离控制。“行驶状态”会启动驾驶服务。“恢复自动”即恢复正常运行。"
+
+#: openpilot/starpilot/galaxy/web/js/drive-state.js
 msgid "Park the vehicle and disengage controls to enable. Turn off to restore automatic drive state."
 msgstr "请驻车并脱离控制后启用。关闭后将恢复自动行驶状态。"
 
@@ -14787,6 +15525,10 @@ msgstr "请驻车后再更改更新偏好设置"
 #: openpilot/starpilot/galaxy/web/js/sound-packs.js
 msgid "Park the vehicle to download sound packs."
 msgstr "请驻车后再下载音效包。"
+
+#: openpilot/starpilot/galaxy/web/js/sound-packs.js
+msgid "Park the vehicle to manage sound packs."
+msgstr "请驻车后再管理音效包。"
 
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Park to change detector settings."
@@ -15099,6 +15841,10 @@ msgstr "踏板被踩下"
 msgid "Pedal Speed Control"
 msgstr "踏板速度控制"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Perform Lane Change"
+msgstr "执行变道"
+
 #: openpilot/starpilot/flm/training_report.py
 msgid "Persisted history is prior only"
 msgstr "已保存的记录仅作先验参考"
@@ -15159,6 +15905,10 @@ msgstr "手机 GPS 作备用"
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Phone GPS: {label} · {}s ago"
 msgstr "手机 GPS：{label} · {} 秒前"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Phone app key"
+msgstr "手机 App 密钥"
 
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Phone first"
@@ -15274,6 +16024,10 @@ msgstr "播放 Spotify，或通过 comma 将手机音乐转发到车上"
 msgid "Play a chime and show a brief message when a radar fault clears. You must re-engage manually."
 msgstr "雷达故障解除时播放提示音并短暂提示，需手动重新启用。"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Play a sample alert through StarPort to check the alert volume and ducking level."
+msgstr "通过 StarPort 播放示例警报，以检查警报音量和音乐压低程度。"
+
 #: openpilot/starpilot/ui/replay_settings.py
 msgid "Play from beginning"
 msgstr "从头播放"
@@ -15294,6 +16048,10 @@ msgstr "播放到"
 #: openpilot/starpilot/galaxy/web/js/route-workspace.js
 msgid "Play replay"
 msgstr "播放回放"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Play test alert"
+msgstr "播放测试警报"
 
 #: openpilot/starpilot/ui/replay_settings.py
 msgid "Play the route from the beginning, or choose a segment to start partway through."
@@ -15366,6 +16124,10 @@ msgstr "较差"
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "Poor visibility detected for driver monitoring"
 msgstr "驾驶员监控视野不佳"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Pop-out"
+msgstr "弹出方式"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Posenet Speed Invalid"
@@ -15494,6 +16256,10 @@ msgstr "正在准备更新"
 msgid "Preparing your dashboard"
 msgstr "正在准备您的仪表盘"
 
+#: openpilot/starpilot/galaxy/device_settings.py
+msgid "Present as a phone over USB"
+msgstr "通过 USB 模拟手机"
+
 #: openpilot/starpilot/galaxy/web/js/recording-actions.js
 msgid "Preserve"
 msgstr "保留"
@@ -15526,6 +16292,10 @@ msgstr "已保留 · {}"
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Preset"
 msgstr "预设"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Press + or - on your cruise control inputs to adjust the max speed shown in the upper left corner."
+msgstr "按巡航按键上的 + 或 -，调整左上角显示的最高速度。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 #: openpilot/starpilot/ui/feature_settings_owner.py
@@ -15563,6 +16333,14 @@ msgstr "请为"
 #: openpilot/starpilot/galaxy/web/js/controllers.js
 msgid "Press a button for {} within {} seconds."
 msgstr "请为 {} 按下按键，限时 {} 秒。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "Press the brake or Cancel to stop cruise control. If Always-on Lateral is active, steering assistance may continue."
+msgstr "踩刹车或按取消键可停止巡航控制。若全时横向控制处于启用状态，转向辅助可能会继续。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Press the brake pedal to disengage speed control. Take over steering as needed."
+msgstr "踩下刹车踏板即可脱离速度控制。请根据需要接管转向。"
 
 #: openpilot/system/ui/widgets/network.py
 msgid "Prevent large data uploads when on a metered Wi-Fi connection"
@@ -16004,6 +16782,10 @@ msgstr "雷达恢复警报"
 msgid "Radar Temporarily Unavailable"
 msgstr "雷达暂时不可用"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Radar Testing"
+msgstr "雷达测试"
+
 #: openpilot/starpilot/car/gm/radar_recovery.py
 msgid "Radar available again"
 msgstr "雷达已恢复可用"
@@ -16028,6 +16810,10 @@ msgstr "Rainbow Road"
 msgid "Raise"
 msgstr "提高"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Raise Car alert volume above 0% to play a test alert."
+msgstr "请将“车载警报音量”调到 0% 以上以播放测试警报。"
+
 #: openpilot/starpilot/ui/models_state.py
 msgid "Randomizer selects at the next start"
 msgstr "随机器将在下次启动时选择"
@@ -16044,6 +16830,14 @@ msgstr "通过蓝牙连接车辆"
 msgid "Reaches your comma over Bluetooth or local Wi-Fi, never the remote tunnel."
 msgstr "通过蓝牙或本地 Wi-Fi 传到您的 comma，不经过远程隧道。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "React to unsafe situations like close vehicle cut-ins or road hazards."
+msgstr "应对近距离切入或道路危险等不安全情况。"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Read compatible Prius blind-spot sensors while driving. Applies after the next startup."
+msgstr "行驶时读取兼容的 Prius 盲区传感器。下次启动后生效。"
+
 #: openpilot/starpilot/galaxy/web/data/catalog.json
 msgid "Read device and vehicle diagnostics"
 msgstr "读取设备与车辆诊断信息"
@@ -16051,6 +16845,10 @@ msgstr "读取设备与车辆诊断信息"
 #: openpilot/starpilot/galaxy/web/data/catalog.json
 msgid "Read local reports"
 msgstr "查看本地报告"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Read more at docs.comma.ai/limitations."
+msgstr "更多信息请参阅 docs.comma.ai/limitations。"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Read the Android Auto troubleshooting guide"
@@ -16182,6 +16980,10 @@ msgstr "就绪 · 有效期至 {}"
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Ready. Pick this device in Spotify to play."
 msgstr "已就绪。请在 Spotify 中选择此设备进行播放。"
+
+#: openpilot/starpilot/galaxy/web/js/networks.js
+msgid "Ready. The comma uses it only when it has no Wi-Fi or cellular internet of its own."
+msgstr "已就绪。仅当 comma 自身没有 Wi-Fi 或蜂窝网络时才会使用。"
 
 #: openpilot/starpilot/galaxy/settings.py
 #: openpilot/starpilot/ui/runtime_app.py
@@ -16646,6 +17448,14 @@ msgstr "远程启动唤醒 comma"
 msgid "Remote access"
 msgstr "远程访问"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Remote access is not ready on this comma yet."
+msgstr "这台 comma 上的远程访问尚未就绪。"
+
+#: openpilot/starpilot/galaxy/web/js/galaxy.js
+msgid "Remote access, app setup, networks, Bluetooth, and peripherals."
+msgstr "远程访问、App 设置、网络、蓝牙与外设。"
+
 #: openpilot/starpilot/galaxy/web/data/catalog.json
 msgid "Remote access, app setup, networks, Bluetooth, and support"
 msgstr "远程访问、App 设置、网络、蓝牙与支持"
@@ -16669,6 +17479,10 @@ msgstr "远程配对"
 #: openpilot/selfdrive/ui/widgets/prime.py
 msgid "Remote snapshots"
 msgstr "远程快照"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Remote tunnel"
+msgstr "远程隧道"
 
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Remount Detected: Recalibrating"
@@ -16778,6 +17592,11 @@ msgstr "将此组件从 {} 布局中移除？您可以随时从“未启用的�
 msgid "Remove widget"
 msgstr "移除组件"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+#: openpilot/starpilot/galaxy/web/js/sound-packs.js
+msgid "Remove {label}"
+msgstr "移除 {label}"
+
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Remove {name} from recent places"
 msgstr "从最近地点中移除 {name}"
@@ -16785,6 +17604,10 @@ msgstr "从最近地点中移除 {name}"
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Remove {name} from saved places"
 msgstr "从已保存的地点中移除 {name}"
+
+#: openpilot/starpilot/galaxy/web/js/sound-packs.js
+msgid "Remove {}"
+msgstr "移除 {}"
 
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "Remove {}?"
@@ -16897,6 +17720,10 @@ msgstr "用安稳模式默认值替换无效的条件模式设置？"
 #: openpilot/starpilot/galaxy/settings.py
 msgid "Replace the saved side-camera crop with the default? Prior crop alignment will be lost."
 msgstr "将已保存的侧方摄像头裁剪替换为默认值？之前的裁剪对齐将丢失。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Replace your attention or readiness to take over."
+msgstr "代替您保持专注或随时准备接管。"
 
 #: openpilot/starpilot/galaxy/web/js/toggle-backup.js
 msgid "Replace your saved layout and colors?"
@@ -17051,6 +17878,10 @@ msgid "Replay the scenario"
 msgstr "回放场景"
 
 #: openpilot/starpilot/ui/replay_settings.py
+msgid "Replay timeline: green Chill; cyan AOL; orange End to End; red alerts; yellow bookmarks."
+msgstr "回放时间线：绿色安稳；青色 AOL；橙色端到端；红色警报；黄色书签。"
+
+#: openpilot/starpilot/ui/replay_settings.py
 msgid "Replay timeline: green Chill; cyan AOL; orange Experimental; red alerts; yellow bookmarks."
 msgstr "回放时间线：绿色安稳；青色 AOL；橙色实验；红色警报；黄色书签。"
 
@@ -17162,6 +17993,46 @@ msgstr "其余驾驶条件满足时，跟随前车且车速达到或高于此值
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Requests Chill at or above this speed without a tracked lead, when the remaining driving conditions qualify."
 msgstr "其余驾驶条件满足时，车速达到或高于此值且没有被跟踪的前车，则请求安稳模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End below this speed while following a lead, when the remaining driving conditions qualify."
+msgstr "其余驾驶条件满足时，跟随前车且车速低于此值，则请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End below this speed while signaling, subject to the configured adjacent-lane check."
+msgstr "转向灯开启时，低于此速度请求端到端模式，并受已配置的相邻车道检查约束。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End below this speed without a tracked lead, when the remaining driving conditions qualify."
+msgstr "其余驾驶条件满足时，车速低于此值且没有被跟踪的前车，则请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End for a detected stopped lead vehicle."
+msgstr "检测到前方有静止前车时，请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End for curves while tracking a lead vehicle."
+msgstr "跟踪前车时遇到弯道，请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End for curves without a tracked lead vehicle."
+msgstr "无跟踪前车时遇到弯道，请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End for detected traffic lights and stop scenes."
+msgstr "检测到红绿灯和停车场景时，请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End on an open road without a tracked lead vehicle."
+msgstr "在开阔道路且无跟踪前车时，请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End when a qualified slower lead is detected."
+msgstr "检测到合格的较慢前车时，请求端到端模式。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Requests End to End when approaching a slower lead vehicle."
+msgstr "接近较慢的前车时，请求端到端模式。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Requests Experimental below this speed while following a lead, when the remaining driving conditions qualify."
@@ -17468,6 +18339,10 @@ msgstr "功能开关恢复默认"
 msgid "Reset toggles to default?"
 msgstr "将功能开关恢复为默认值？"
 
+#: openpilot/starpilot/galaxy/web/js/starport.js
+msgid "Reset touch"
+msgstr "重置触控"
+
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "Reset widget colors"
 msgstr "重置组件颜色"
@@ -17667,6 +18542,10 @@ msgstr "恢复在 {} 项更改后中止：{label}。重试前请检查功能开�
 #: openpilot/starpilot/galaxy/web/js/flm-backup.js
 msgid "Restore stopped. Refresh your tune before retrying."
 msgstr "恢复已中止。请先刷新您的调校，再重试。"
+
+#: openpilot/starpilot/ui/vehicle_bool.py
+msgid "Restore the cluster takeover chime and message after the next startup?"
+msgstr "恢复仪表接管提示音和消息？下次启动后生效。"
 
 #: openpilot/starpilot/ui/lane_change_feature.py
 msgid "Restore the default lane-change assistance, signal timing, pace and gap settings?"
@@ -18290,6 +19169,10 @@ msgstr "在您的 comma 上运行 Spotify。关闭即停止播放；您的设置
 msgid "Runs on this comma"
 msgstr "在此 comma 上运行"
 
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Runs once in Park before READY. StarPilot steering and speed control stay off for this startup."
+msgstr "在 P 挡且进入 READY 前运行一次。本次启动期间 StarPilot 转向和速度控制保持关闭。"
+
 #: openpilot/starpilot/ui/feature_defaults.py
 msgid "Runs the fan sooner and harder to keep the comma 10-16 °C (18-29 °F) cooler on hot days, at the cost of more fan noise. Applies next drive."
 msgstr "让风扇更早、更强劲地运转，在炎热天气下使 comma 温度降低 10-16 °C（18-29 °F），代价是风扇噪音更大。下次行驶生效。"
@@ -18298,6 +19181,10 @@ msgstr "让风扇更早、更强劲地运转，在炎热天气下使 comma 温�
 #: openpilot/starpilot/ui/models_state.py
 msgid "Runtime"
 msgstr "运行时"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Russia: Districts and Moscow"
+msgstr "俄罗斯：联邦管区与莫斯科"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "SELECT"
@@ -18322,6 +19209,10 @@ msgstr "SLC 关"
 #: openpilot/starpilot/ui/onroad_cem_gauge.py
 msgid "SLOW"
 msgstr "慢速"
+
+#: openpilot/starpilot/ui/onroad_cem_gauge.py
+msgid "SLOWING"
+msgstr "减速中"
 
 #: openpilot/starpilot/ui/translation_strings.py
 msgid "SPEED"
@@ -18362,6 +19253,10 @@ msgstr "红绿灯"
 #: openpilot/starpilot/ui/onroad_cem_gauge.py
 msgid "STOPPED"
 msgstr "已停车"
+
+#: openpilot/starpilot/ui/onroad_cem_gauge.py
+msgid "STOPPING"
+msgstr "停车中"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "SUGGESTIONS FROM RECENT DRIVING"
@@ -18751,6 +19646,10 @@ msgid "Saved follow and jerk settings apply when Traffic mode is selected"
 msgstr "选择拥堵模式时应用已存的跟车和急动度设置"
 
 #: openpilot/starpilot/ui/traffic_feature.py
+msgid "Saved follow and jerk settings apply when Traffic mode is selected. Following time at low speeds; blends toward Aggressive as speed rises."
+msgstr "选择拥堵模式时应用已存的跟车和急动度设置。低速时的跟车时距；随车速升高逐渐向“激进”过渡。"
+
+#: openpilot/starpilot/ui/traffic_feature.py
 msgid "Saved follow and jerk settings apply when Traffic mode is selected. Following time at low speeds; blends toward Relaxed as speed rises."
 msgstr "选择拥堵模式时应用已存的跟车和急动度设置。低速时的跟车时距；随车速升高逐渐向“从容”过渡。"
 
@@ -18899,6 +19798,10 @@ msgstr "已保存的配置"
 #: openpilot/starpilot/ui/traffic_feature.py
 msgid "Saved profiles switch needs repair"
 msgstr "已存配置切换需要修复"
+
+#: openpilot/starpilot/ui/traffic_feature.py
+msgid "Saved profiles switch needs repair. Following time at low speeds; blends toward Aggressive as speed rises."
+msgstr "已存配置切换需要修复。低速时的跟车时距；随车速升高逐渐向“激进”过渡。"
 
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "Saved report only. Current learning and application are unknown."
@@ -19059,6 +19962,10 @@ msgid "Saved values are inactive while Custom Driving Profiles is Off"
 msgstr "“自定义驾驶配置”关闭时，已存值不生效"
 
 #: openpilot/starpilot/ui/traffic_feature.py
+msgid "Saved values are inactive while Custom Driving Profiles is Off. Following time at low speeds; blends toward Aggressive as speed rises."
+msgstr "“自定义驾驶配置”关闭时，已存值不生效。低速时的跟车时距；随车速升高逐渐向“激进”过渡。"
+
+#: openpilot/starpilot/ui/traffic_feature.py
 msgid "Saved values are inactive while Custom Driving Profiles is Off. Following time at low speeds; blends toward Relaxed as speed rises."
 msgstr "“自定义驾驶配置”关闭时，已存值不生效。低速时的跟车时距；随车速升高逐渐向“从容”过渡。"
 
@@ -19174,6 +20081,10 @@ msgid "Saving…"
 msgstr "正在保存…"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Scales clear-road End to End assistance in Traffic Mode. 200% is the default and 0% is off."
+msgstr "在拥堵模式下缩放端到端模式在畅通道路上的辅助力度。默认为 200%，0% 为关闭。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Scales steering during a lane change in angle mode. Values over 1.0 strengthen it."
 msgstr "缩放角度模式下变道时的转向。大于 1.0 的值会增强转向。"
 
@@ -19193,6 +20104,10 @@ msgstr "缩放角度模式下的低速转向响应。1.0 为默认手感。"
 msgid "Scan"
 msgstr "扫描"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Scan or open on another device with your Galaxy password."
+msgstr "可在其他设备上扫码或打开，需使用您的 Galaxy 密码。"
+
 #: openpilot/starpilot/ui/galaxy_access.py
 msgid "Scan the code to open your Galaxy."
 msgstr "扫描二维码打开 Galaxy。"
@@ -19204,6 +20119,10 @@ msgstr "正在扫描 Wi‑Fi 网络…"
 #: openpilot/starpilot/galaxy/web/js/software-status.js
 msgid "Schedule timezone"
 msgstr "计划时区"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Screen Border"
+msgstr "屏幕边框"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Scroll down to “Available downloads”. Under “Variant”, click the 17.x.xxxx‑release or 18.x.xxxx‑release entry."
@@ -19370,6 +20289,18 @@ msgstr "查看全部 {} 项发现"
 #: openpilot/starpilot/ui/sentry_owner.py
 msgid "See monitor status above"
 msgstr "见上方监控状态"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "See other cars during a lane change."
+msgstr "变道时看见其他车辆。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "See the StarPilot wiki for features and supported vehicles."
+msgstr "请查看 StarPilot Wiki，了解功能和支持的车型。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "See your car's manual for info and limits that may apply."
+msgstr "请查阅车辆手册，了解相关信息及可能适用的限制。"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "See {} finding"
@@ -19929,6 +20860,10 @@ msgid "Set driving mode to Chill?"
 msgstr "将驾驶模式设为安稳模式？"
 
 #: openpilot/starpilot/ui/conditional_feature.py
+msgid "Set driving mode to End to End?"
+msgstr "将驾驶模式设为端到端模式？"
+
+#: openpilot/starpilot/ui/conditional_feature.py
 msgid "Set driving mode to Experimental?"
 msgstr "将驾驶模式设为实验模式？"
 
@@ -20041,6 +20976,10 @@ msgstr "请先设置导航以显示地图。"
 msgid "Set up parked with a USB 3 data cable and separate power. Keep the computer awake; keep the iPhone app open and unlocked."
 msgstr "请在驻车时设置，使用 USB 3 数据线并单独供电。保持电脑唤醒，保持 iPhone App 打开且已解锁。"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Set up remote access"
+msgstr "设置远程访问"
+
 #: openpilot/starpilot/galaxy/web/js/starport-guided.js
 msgid "Set up your car"
 msgstr "设置您的车辆"
@@ -20083,6 +21022,10 @@ msgstr "设定值未应用"
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Sets braking response at this speed. Higher values allow stronger braking."
 msgstr "设置此速度下的刹车响应。数值越高，刹车越有力。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Sets following time at low speeds in Traffic mode, blending toward Aggressive as speed rises."
+msgstr "设置拥堵模式低速时的跟车时距，随车速升高逐渐向“激进”过渡。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Sets following time at low speeds in Traffic mode, blending toward Relaxed as speed rises."
@@ -20146,6 +21089,14 @@ msgid "Sets how slowly visual spot-monitor warnings change."
 msgstr "设置视觉盲区监测警告的变化速度，数值越低变化越慢。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Sets how strongly End to End accelerates on clear roads. 0% leaves normal boost off. Add Extra Boost can still help return to set speed."
+msgstr "设置端到端模式在畅通道路上的加速力度。0% 表示关闭常规助推。“额外助推”仍可帮助恢复到设定速度。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Sets how strongly End to End accelerates on clear roads. 100% matches the Aggressive default."
+msgstr "设置端到端模式在畅通道路上的加速力度。100% 与“激进”的默认值一致。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Sets how strongly the steering controller responds to tracking error."
 msgstr "设置转向控制器对跟踪误差的响应强度。"
 
@@ -20172,6 +21123,14 @@ msgstr "设置此速度下的加速度限制。数值越高，加速越强。"
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Sets the braking target for the shared stopping ramp."
 msgstr "设置共用停车渐变过程的制动目标。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Sets the chime volume when Always On Lateral turns on or off."
+msgstr "设置全时横向控制开启或关闭时的提示音音量。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Sets the chime volume when adaptive cruise control is set or canceled."
+msgstr "设置自适应巡航设定或取消时的提示音音量。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Sets the disengagement-alert volume."
@@ -20340,6 +21299,10 @@ msgstr "无法重置该设置"
 msgid "Setting time…"
 msgstr "正在设置时间…"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Setting up…"
+msgstr "正在设置…"
+
 #: openpilot/starpilot/ui/translation_strings.py
 msgid "Settings"
 msgstr "设置"
@@ -20372,6 +21335,14 @@ msgstr "设置图像与已审核清单不符："
 #: openpilot/starpilot/ui/settings_assets.py
 msgid "Settings image differs from the reviewed manifest: {}"
 msgstr "设置图像与已审核清单不符：{}"
+
+#: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Settings mode"
+msgstr "设置模式"
+
+#: openpilot/starpilot/galaxy/web/js/settings-levels.js
+msgid "Settings mode could not be confirmed"
+msgstr "无法确认设置模式"
 
 #: openpilot/starpilot/galaxy/web/js/hotspot.js
 msgid "Settings saved. Join the network once its status is active."
@@ -20421,6 +21392,10 @@ msgstr "设置您的 Google 密钥"
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Setup your mapbox key"
 msgstr "设置您的 Mapbox 密钥"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Shade the adjacent lane red when a vehicle is detected in your blind spot. Applies to both comma layouts."
+msgstr "盲区检测到车辆时，将相邻车道标为红色。同时适用于两种 comma 布局。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Shapes small steering corrections at crawling speeds."
@@ -20506,6 +21481,10 @@ msgstr "护盾就绪"
 msgid "Shift"
 msgstr "Shift"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Shift into Park to see the comma screen preview."
+msgstr "请挂入 P 挡以查看 comma 屏幕预览。"
+
 #: openpilot/selfdrive/selfdrived/selfdrived.py
 msgid "Shift to L for speed control"
 msgstr "请挂入 L 挡以控制车速"
@@ -20536,6 +21515,10 @@ msgstr "显示弯道状态"
 msgid "Show Favorite tap areas"
 msgstr "显示收藏点按区域"
 
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Show MAX speed"
+msgstr "显示最高速度"
+
 #: openpilot/starpilot/galaxy/web/js/diagnostic-tools.js
 #: openpilot/starpilot/galaxy/web/js/settings-recovery.js
 msgid "Show Non-Default Values"
@@ -20557,9 +21540,17 @@ msgstr "显示全部上报的动态"
 msgid "Show all {} models"
 msgstr "显示全部 {} 个模型"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Show app key"
+msgstr "显示 App 密钥"
+
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "Show as"
 msgstr "显示为"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Show as Separate Card"
+msgstr "显示为独立卡片"
 
 #: openpilot/starpilot/galaxy/web/js/plots.js
 msgid "Show controller terms"
@@ -20592,6 +21583,10 @@ msgstr "盲区警告时显示"
 #: openpilot/starpilot/ui/pip_owner.py
 msgid "Show on turn signal"
 msgstr "打转向灯时显示"
+
+#: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
+msgid "Show only the Nav indicator between turns, and pop out when a turn, maneuver or lane change is coming up."
+msgstr "两次转弯之间仅显示导航指示，即将转弯、操作或变道时再弹出。"
 
 #: openpilot/starpilot/galaxy/web/js/favorites.js
 msgid "Show onroad · Big & Small UI"
@@ -20669,6 +21664,10 @@ msgstr "显示的是上次收到的样本"
 msgid "Showing unsaved changes"
 msgstr "正在显示未保存的更改"
 
+#: openpilot/starpilot/galaxy/web/js/record-history.js
+msgid "Showing your newest drives. This list holds up to 100 drives or 512 minutes of driving, so older drives on the device aren't shown."
+msgstr "仅显示最新的行程。此列表最多容纳 100 个行程或 512 分钟的驾驶记录，因此设备上较早的行程不会显示。"
+
 #: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Shown alerts that are muted stay on screen: the widget names the reason, and the warning dims to the muted brightness on the Colors page."
 msgstr "未隐藏的已静音警报仍会留在屏幕上：组件会注明原因，警告会降至“颜色”页面中设置的静音亮度。"
@@ -20706,12 +21705,20 @@ msgid "Shows fresh Ford rear-fog status only. Move or hide the widget per displa
 msgstr "仅显示 Ford 最新的后雾灯状态。可在 Galaxy 中按显示屏移动或隐藏该组件。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Shows lines on the driving path for the lead vehicle and for planned stops."
+msgstr "在行驶路径上用线条标出前车和规划的停车点。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Shows live developer metrics on the right of the Big driving screen. Off gives that space back to the road view."
 msgstr "在大号驾驶界面右侧显示实时开发者指标。关闭则把这块空间还给道路视图。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Shows recognized speed-limit signs on the driving screen."
 msgstr "在驾驶界面显示识别到的限速标志。"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Shows that navigation is active while Turn-by-turn is set to Only when needed. Turn it off to show nothing between turns."
+msgstr "逐向导航设为“按需显示”时，用于表明导航正在进行。关闭后，两次转弯之间不显示任何内容。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Shows the Adj Spot Camera preview during a blind-spot warning."
@@ -20742,6 +21749,10 @@ msgid "Shows the driver camera while reversing."
 msgstr "倒车时显示驾驶员摄像头。"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
+msgid "Shows the lead vehicle distance or speed below its line."
+msgstr "在前车线下方显示前车距离或速度。"
+
+#: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Shows the lead vehicle distance or speed beside its indicator."
 msgstr "在前车指示标志旁显示前车距离或速度。"
 
@@ -20756,6 +21767,10 @@ msgstr "在 comma 屏幕上显示下一个操作，不改变 StarPort 布局。"
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Shows when Curve Speed Controller is adjusting speed on the driving screen."
 msgstr "在驾驶界面显示弯道速度控制器正在调整速度。"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Shrinks to a small nav icon until a turn, maneuver or lane change is coming up"
+msgstr "缩小为导航小图标，直到即将转弯、操作或变道"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Sign Out"
@@ -20832,12 +21847,20 @@ msgid "Signing in to Spotify…"
 msgstr "正在登录 Spotify…"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Silence the comma speaker while alerts play through StarPort to avoid echo. Alerts fall back to the comma speaker if StarPort disconnects or car alert volume is 0%."
+msgstr "警报通过 StarPort 播放时将 comma 扬声器静音，以避免回声。如果 StarPort 断开或车载警报音量为 0%，警报将改回由 comma 扬声器播放。"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Silent test (no speaker)"
 msgstr "静音测试（无扬声器）"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Silent test output"
 msgstr "静音测试输出"
+
+#: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Simple"
+msgstr "简易"
 
 #: openpilot/starpilot/galaxy/web/js/sentry-notifications.js
 msgid "Simulate event"
@@ -20872,6 +21895,10 @@ msgstr "跳过后平滑 · {label}"
 msgid "Skipped recorded drives"
 msgstr "已跳过的已记录行程"
 
+#: openpilot/selfdrive/selfdrived/events.py
+msgid "Sleep Detected"
+msgstr "检测到瞌睡"
+
 #: openpilot/starpilot/galaxy/web/js/system-monitor-data.js
 msgid "Sleeping"
 msgstr "休眠"
@@ -20883,6 +21910,10 @@ msgstr "请减速后再启用"
 #: openpilot/starpilot/ui/conditional_feature.py
 msgid "Slower lead"
 msgstr "较慢的前车"
+
+#: openpilot/starpilot/ui/runtime_snapshot.py
+msgid "Slowing"
+msgstr "减速中"
 
 #: openpilot/starpilot/galaxy/setting_descriptions.py
 msgid "Slows and holds a Volt when you lift off the accelerator in Low or single-pedal mode, with cruise main on and cruise disengaged."
@@ -21079,6 +22110,14 @@ msgstr "软件与更新"
 msgid "Software Cruise Control"
 msgstr "软件巡航控制"
 
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Software branch"
+msgstr "软件分支"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Software commit"
+msgstr "软件提交"
+
 #: openpilot/starpilot/galaxy/web/js/software-status.js
 msgid "Software request failed. Refresh to try again."
 msgstr "软件请求失败，请刷新后重试。"
@@ -21118,6 +22157,10 @@ msgstr "Soloist 已安装"
 #: openpilot/starpilot/galaxy/spotify_setup.py
 msgid "Soloist upload ended early"
 msgstr "Soloist 上传提前结束"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Soloist, API key, audio output, name in Spotify, and storage."
+msgstr "Soloist、API 密钥、音频输出、Spotify 中的名称及存储。"
 
 #: openpilot/starpilot/galaxy/web/js/route-workspace.js
 msgid "Some route files could not be inspected."
@@ -21245,9 +22288,17 @@ msgstr "限速控制器未运行"
 msgid "Speed Limit Maps"
 msgstr "限速地图"
 
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Speed Limit Maps error"
+msgstr "限速地图错误"
+
 #: openpilot/selfdrive/selfdrived/events.py
 msgid "Speed Too High"
 msgstr "车速过高"
+
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "Speed and MAX"
+msgstr "车速与最高速度"
 
 #: openpilot/starpilot/galaxy/web/js/driving.js
 msgid "Speed and longitudinal"
@@ -21395,6 +22446,10 @@ msgid "Spotify setup response changed"
 msgstr "Spotify 设置响应已变化"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Spotify streams on the comma. Your phone controls playback in Spotify."
+msgstr "Spotify 在 comma 上串流播放。您在手机上的 Spotify 中控制播放。"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Spotify streams on the comma. Your phone controls playback in Spotify; the comma sends the music to the audio output you choose below."
 msgstr "Spotify 在 comma 上串流播放。您在手机上的 Spotify 中控制播放，comma 会将音乐发送到您在下方选择的音频输出。"
 
@@ -21512,6 +22567,18 @@ msgstr "StarPilot 故障排查"
 msgid "StarPilot app + Bluetooth music"
 msgstr "StarPilot App + 蓝牙音乐"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "StarPilot can detect 2 cars simultaneously. The second triangle will appear when a cut-in is detected."
+msgstr "StarPilot 可同时检测 2 辆车。检测到有车切入时，会出现第二个三角形。"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "StarPilot can't start"
+msgstr "StarPilot 无法启动"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "StarPilot cannot:"
+msgstr "StarPilot 无法："
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "StarPilot does not control speed in this mode. Steering remains available after the next startup"
 msgstr "此模式下 StarPilot 不控制速度。下次启动后转向仍可使用"
@@ -21519,6 +22586,14 @@ msgstr "此模式下 StarPilot 不控制速度。下次启动后转向仍可使�
 #: openpilot/starpilot/ui/lane_change_feature.py
 msgid "StarPilot driver-nudged behavior"
 msgstr "StarPilot 驾驶员轻推行为"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "StarPilot is an advanced driver assistance system."
+msgstr "StarPilot 是一套高级驾驶辅助系统。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "StarPilot is controlled using your car's cruise control inputs."
+msgstr "StarPilot 通过车辆的巡航按键进行操作。"
 
 #: openpilot/starpilot/galaxy/web/js/update-restart.js
 msgid "StarPilot is restarting after an update. Galaxy is waiting for your device to come online and will reconnect automatically."
@@ -21532,6 +22607,10 @@ msgstr "StarPilot 已显示在您的屏幕上，可以出发了。"
 msgid "StarPilot keeps its own set speed and scrolls the Tesla's set speed to match, so the dashboard shows the same speed. The Tesla's can lag a second or two behind. The comma and the Tesla must use the same units. Experimental."
 msgstr "StarPilot 保持自己的设定速度，并滚动调整 Tesla 的设定速度与之一致，使仪表盘显示相同速度。Tesla 的显示可能滞后一两秒。comma 与 Tesla 必须使用相同单位。实验性功能。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "StarPilot monitors your awareness through the device's driver-facing camera."
+msgstr "StarPilot 通过设备的车内摄像头监测您的注意力。"
+
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "StarPilot speed control is off in this configuration"
 msgstr "此配置下 StarPilot 速度控制已关闭"
@@ -21539,6 +22618,14 @@ msgstr "此配置下 StarPilot 速度控制已关闭"
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "StarPilot speed control is unavailable; check the vehicle and longitudinal settings"
 msgstr "StarPilot 速度控制不可用；请检查车辆和纵向设置"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "StarPilot starting"
+msgstr "StarPilot 启动中"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "StarPilot uses the road-facing camera to plan the best path to drive."
+msgstr "StarPilot 通过道路摄像头规划最佳行驶路径。"
 
 #: openpilot/starpilot/ui/controller_feature.py
 msgid "StarPilot's torque controller can provide higher low-speed steering accuracy, but may require additional tuning."
@@ -21668,6 +22755,10 @@ msgstr "开始"
 #: openpilot/starpilot/longitudinal/developer_tuning.py
 msgid "Start Acceleration"
 msgstr "起步加速度"
+
+#: openpilot/starpilot/ui/feature_settings_owner.py
+msgid "Start SET at the speed limit plus offset on a new Redneck Cruise SET"
+msgstr "Redneck Cruise 新设定 SET 时，以限速加偏移作为起始值"
 
 #: openpilot/starpilot/longitudinal/developer_tuning.py
 msgid "Start Speed"
@@ -22129,6 +23220,11 @@ msgstr "静止的前车"
 msgid "Stopped timer"
 msgstr "停车计时"
 
+#: openpilot/starpilot/galaxy/web/js/layout-preview.js
+#: openpilot/starpilot/ui/runtime_snapshot.py
+msgid "Stopping"
+msgstr "停车中"
+
 #: openpilot/starpilot/longitudinal/developer_tuning.py
 msgid "Stopping Rate"
 msgstr "停车速率"
@@ -22152,6 +23248,10 @@ msgstr "存储与账号"
 #: openpilot/starpilot/galaxy/web/js/offline-road-maps.js
 msgid "Storage full"
 msgstr "存储空间已满"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Storage reserved on this comma for recently played tracks."
+msgstr "此 comma 上为最近播放的曲目预留的存储空间。"
 
 #: openpilot/starpilot/galaxy/web/js/home.js
 msgid "Storage: {label}"
@@ -22296,6 +23396,10 @@ msgstr "切换软件分支"
 msgid "Switch the device Offroad and confirm the vehicle is parked before updating"
 msgstr "请先将设备切换为停车状态并确认车辆已驻车，再进行更新"
 
+#: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Switch to Advanced"
+msgstr "切换到高级模式"
+
 #: openpilot/starpilot/ui/runtime_app.py
 msgid "Switch to Offroad and stop driving services?"
 msgstr "切换到停车状态并停止驾驶服务？"
@@ -22303,6 +23407,10 @@ msgstr "切换到停车状态并停止驾驶服务？"
 #: openpilot/starpilot/ui/bluetooth_large.py
 msgid "Switch to Offroad to change Bluetooth power."
 msgstr "请切换到停车状态以更改蓝牙电源。"
+
+#: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Switch to Simple"
+msgstr "切换到简易模式"
 
 #: openpilot/starpilot/galaxy/web/js/software-status.js
 msgid "Switch to Stable"
@@ -22525,9 +23633,37 @@ msgstr "再次点按"
 msgid "Tap areas"
 msgstr "点按区域"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the alert to continue"
+msgstr "点按警报以继续"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the brake pedal to continue"
+msgstr "点按刹车踏板以继续"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the driver to continue"
+msgstr "点按驾驶员以继续"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the driving path to continue"
+msgstr "点按行驶路径以继续"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the lead car indicator"
+msgstr "点按前车指示"
+
 #: openpilot/starpilot/galaxy/web/js/offline-road-maps.js
 msgid "Tap the map to center a new area."
 msgstr "点按地图以设置新区域的中心。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the max speed to continue"
+msgstr "点按最高速度以继续"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap the steering wheel to continue"
+msgstr "点按方向盘以继续"
 
 #: openpilot/selfdrive/ui/layouts/arabesque/tools/rebecca.py
 msgid "Tap to Float. Dodge everything."
@@ -22540,6 +23676,14 @@ msgstr "点按更改"
 #: openpilot/starpilot/ui/speed_limit_widget.py
 msgid "Tap to review"
 msgstr "点按查看"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Tap “SET” in the image to continue"
+msgstr "点按图中的“SET”以继续"
+
+#: openpilot/starpilot/galaxy/web/js/starport.js
+msgid "Taps land in the wrong place? Tap the dot on your car's screen to set touch up again."
+msgstr "点按位置不准？请点按车机屏幕上的圆点，重新设置触控。"
 
 #: openpilot/starpilot/galaxy/web/js/plots.js
 msgid "Target"
@@ -22702,9 +23846,17 @@ msgstr "无法读取蓝牙电源设置。请重启设备后重试。"
 msgid "The Default public token is the one you need. It starts with pk. Find it under"
 msgstr "您需要的是 Default public token（默认公共令牌），它以 pk. 开头，位于："
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The Driving Path"
+msgstr "行驶路径"
+
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "The GPS source you choose is used for navigation and for map-based speed limits and curves. The phone must reach the comma over Bluetooth or local Wi-Fi; the remote tunnel doesn't carry GPS."
 msgstr "您选择的 GPS 来源将用于导航，以及基于地图的限速和弯道。手机必须通过蓝牙或本地 Wi-Fi 连接到 comma；远程隧道不传输 GPS。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The Lead Car Indicator"
+msgstr "前车指示"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "The StarPort display and encoder must be installed before uploading."
@@ -22814,6 +23966,10 @@ msgstr "控制器已回到先前的基线。"
 msgid "The default position follows the driver’s side. A moved position stays where you place it."
 msgstr "默认位置跟随驾驶员一侧。移动过的位置会保持在您放置的地方。"
 
+#: openpilot/starpilot/ui/onroad_customization.py
+msgid "The default position stays on the left for either driving side."
+msgstr "无论驾驶位在左侧还是右侧，默认位置均在左侧。"
+
 #: openpilot/starpilot/galaxy/web/js/bluetooth.js
 msgid "The device could not be forgotten. Try again."
 msgstr "无法忽略该设备，请重试。"
@@ -22838,6 +23994,10 @@ msgstr "设备无法读取摄像头区域或盲区监测偏好，正在自动重
 msgid "The device could not read these preferences. Reconnecting automatically…"
 msgstr "设备无法读取这些偏好设置，正在自动重新连接…"
 
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The device couldn't start the software that lists map regions."
+msgstr "设备无法启动用于列出地图区域的软件。"
+
 #: openpilot/starpilot/galaxy/web/js/bluetooth.js
 msgid "The device didn't respond. Make sure it's on, nearby and not connected to another phone or app (like the Uniden app), then try again."
 msgstr "设备无响应。请确认它已开机、就在附近，且未连接到其他手机或 App（如 Uniden App），然后重试。"
@@ -22845,6 +24005,14 @@ msgstr "设备无响应。请确认它已开机、就在附近，且未连接到
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "The device has not identified a current vehicle and Auto Learn setting."
 msgstr "设备尚未识别当前车辆及自动学习设置。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The device is missing the software that prepares offline maps."
+msgstr "设备缺少用于准备离线地图的软件。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The device is missing the verification file for its map software."
+msgstr "设备缺少地图软件的校验文件。"
 
 #: openpilot/starpilot/galaxy/web/js/onroad-layout.js
 msgid "The device returned an unsupported colors and layout document. Reload to try again."
@@ -22927,6 +24095,10 @@ msgstr "文件无法选取或被拒绝："
 msgid "The file you just downloaded"
 msgstr "您刚下载的文件"
 
+#: openpilot/starpilot/galaxy/web/js/local-access.js
+msgid "The first comma on a network is galaxy.local; the next ones become galaxy-2.local, galaxy-3.local, and so on."
+msgstr "同一网络中的第一台 comma 为 galaxy.local；之后的依次为 galaxy-2.local、galaxy-3.local，以此类推。"
+
 #: openpilot/starpilot/galaxy/web/js/starport-guided.js
 msgid "The first connection can take a few minutes, and sometimes more than one drive, while we find what your car accepts. Keep the car on and its screen awake. Later connections are much faster because we remember what worked."
 msgstr "首次连接可能需要几分钟，有时需要不止一次行程，以便我们找出您的车辆接受的方式。请保持车辆开启、屏幕常亮。之后的连接会快得多，因为我们会记住有效的方式。"
@@ -22934,6 +24106,10 @@ msgstr "首次连接可能需要几分钟，有时需要不止一次行程，以
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "The independent parts of this drive did not support the same adjustment. The saved tune was kept."
 msgstr "此行程中相互独立的部分并未支持同一项调整，已保留已保存的调校。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The installed map software did not pass verification."
+msgstr "已安装的地图软件未通过校验。"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "The key stays on your comma and is never shown again. On your home network Galaxy isn’t encrypted, so save it from a network you trust."
@@ -22955,6 +24131,10 @@ msgstr "上次更新无效。"
 msgid "The latest compatible local setup was rolled back. Review that outcome before manual recovery."
 msgstr "本机最新的兼容配置已被回滚。进行手动恢复前，请先查看该结果。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The lead car indicator is displayed as a triangle under the lead car."
+msgstr "前车指示以三角形显示在前车下方。"
+
 #: openpilot/starpilot/galaxy/web/js/flm-review.js
 msgid "The learned values are saved. The controller reports their use separately during driving."
 msgstr "学习到的数值已保存。控制器会在行驶期间单独上报它们的使用情况。"
@@ -22974,6 +24154,18 @@ msgstr "地图叠加层现已在"
 #: openpilot/starpilot/galaxy/web/js/map-operations.js
 msgid "The map package is unavailable."
 msgstr "地图包不可用。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The map software returned a region list that Galaxy couldn't verify."
+msgstr "地图软件返回的区域列表未能通过 Galaxy 校验。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The map software stopped with an error before it could list regions."
+msgstr "地图软件在列出区域前因错误而停止。"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "The map software took too long to return the region list. Reload this page to try again."
+msgstr "地图软件返回区域列表超时。请重新加载此页面后重试。"
 
 #: openpilot/starpilot/galaxy/web/js/model-laboratory.js
 msgid "The model catalog is unavailable. Refresh to retry."
@@ -23153,6 +24345,10 @@ msgstr "所选的转向控制器不可用。"
 msgid "The separate drive did not support the same adjustment. Your saved tune was kept."
 msgstr "另一次独立行程并未支持同一项调整，已保留您已保存的调校。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "The sequence of turn signal and wheel nudge will prompt StarPilot to change lanes."
+msgstr "先打转向灯再轻推方向盘，StarPilot 即会开始变道。"
+
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "The snapshot could not be prepared"
 msgstr "无法准备快照"
@@ -23192,6 +24388,10 @@ msgstr "试验使转向误差或振荡增大，因此已回滚。"
 #: openpilot/starpilot/galaxy/web/js/flm-review.js
 msgid "The trial was rolled back. Any other ideas below are separate from the restored tune."
 msgstr "试验已回滚。下方的其他想法与已恢复的调校无关。"
+
+#: openpilot/starpilot/galaxy/software_operations.py
+msgid "The update warning expired. Check for updates again."
+msgstr "更新警告已过期，请重新检查更新。"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "The uploaded file is deleted after import. Maximum size"
@@ -23240,6 +24440,10 @@ msgstr "这些是基于这些片段得出的临时建议。此部分评估不会
 #: openpilot/starpilot/galaxy/web/js/flm-review.js
 msgid "These are the last reported saved values. The controller checks that they match your setup before using them."
 msgstr "这是最近一次上报的已保存数值。控制器在使用前会检查它们是否与您的配置相符。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "These are usually located on the steering wheel or on a control lever near the steering column."
+msgstr "这些按键通常位于方向盘上，或转向柱附近的操纵杆上。"
 
 #: openpilot/starpilot/galaxy/web/js/onroad-layout-template.js
 msgid "These colors apply to this layout only. The preview uses a sample road."
@@ -23329,6 +24533,10 @@ msgstr "此浏览器不支持此回放的 H.264 视频。请更新浏览器或�
 msgid "This build is missing the Android Auto display or encoder."
 msgstr "此版本缺少 Android Auto 显示或编码组件。"
 
+#: openpilot/starpilot/ui/wheel_feature.py
+msgid "This button still controls factory cruise. Choose another button to adopt a speed limit."
+msgstr "此按键仍控制原厂巡航。请选择其他按键来采用限速。"
+
 #: openpilot/starpilot/galaxy/web/js/camera-viewer.js
 msgid "This camera is not saved for this segment. Choose another camera or segment."
 msgstr "此片段未保存该摄像头的画面。请选择其他摄像头或片段。"
@@ -23352,6 +24560,10 @@ msgstr "此更改未通过转向指令检查，自动学习已保留您现有的
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "This change did not pass the steering-limit checks."
 msgstr "此更改未通过转向限幅检查。"
+
+#: openpilot/starpilot/galaxy/web/js/local-access.js
+msgid "This comma · {}"
+msgstr "这台 comma · {}"
 
 #: openpilot/starpilot/galaxy/web/js/offline-road-maps.js
 msgid "This comma's Mapbox road tile allowance is used up, so downloads pause until the 1st."
@@ -23441,6 +24653,10 @@ msgstr "此发现的录像与其行程回顾不再匹配。请刷新发现。"
 msgid "This folder is empty."
 msgstr "此文件夹为空。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "This guide can be replayed at any time from the device settings."
+msgstr "您可以随时在设备设置中重新查看本指南。"
+
 #: openpilot/starpilot/galaxy/web/js/snapshot-feed.js
 msgid "This information is unavailable."
 msgstr "此信息不可用。"
@@ -23452,6 +24668,10 @@ msgstr "这是 Google Play 服务，不是 Android Auto。请返回并下载 Goo
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "This is an analysis problem, not a report that your saved tune was erased. Download FLM logs in Activity for details."
 msgstr "这是分析出现的问题，并不表示您已保存的调校被清除。可在“动态”中下载 FLM 日志查看详情。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "This is only a maximum, not a set speed. StarPilot may drive slower for curves, the road scene, red lights, and stop signs."
+msgstr "这只是最高速度，而非目标车速。StarPilot 可能会因弯道、道路场景、红灯和停车标志而以更低速度行驶。"
 
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "This is the APKMirror Installer app, not Android Auto. Go back and tap Download APK on the StarPort page itself."
@@ -23472,6 +24692,10 @@ msgstr "草稿中已重置此布局。保存后生效。"
 #: openpilot/starpilot/galaxy/web/js/map-operations.js
 msgid "This map download changed. Refresh its status before trying again."
 msgstr "此地图下载已变化，请刷新状态后重试。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "This means StarPilot is designed to work with you, not without you."
+msgstr "这意味着 StarPilot 旨在与您协同工作，而不是脱离您独自运行。"
 
 #: openpilot/selfdrive/ui/layouts/arabesque/tools/files.py
 msgid "This name already exists. Choose another name or folder."
@@ -23697,6 +24921,10 @@ msgstr "如需更换手机，请先在旧 App 中停止 GPS 共享，再在另�
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "To stop, open Connections and select"
 msgstr "如需停止，请打开“连接”并选择"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "To take over steering, hold the wheel and steer yourself."
+msgstr "如需接管转向，请握住方向盘自行转向。"
 
 #: openpilot/starpilot/ui/tesla_controls_feature.py
 msgid "To the next 5 km/h"
@@ -24008,6 +25236,10 @@ msgid "Tune how StarPilot applies steering torque."
 msgstr "调校 StarPilot 施加转向扭矩的方式。"
 
 #: openpilot/starpilot/galaxy/web/js/settings.js
+msgid "Tune low-speed following and jerk, blending toward Aggressive at higher speeds."
+msgstr "调校低速跟车和急动度，随车速升高逐渐趋向“激进”。"
+
+#: openpilot/starpilot/galaxy/web/js/settings.js
 msgid "Tune low-speed following and jerk, blending toward Relaxed at higher speeds."
 msgstr "调校低速跟车和急动度，随车速升高逐渐趋向从容。"
 
@@ -24101,6 +25333,10 @@ msgstr "关闭自动变道？偏好刷新后将不再新触发自动变道。"
 msgid "Turn off lane-change assistance? The current assistance cancels after the preference refresh."
 msgstr "关闭变道辅助？偏好刷新后将取消当前辅助。"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Turn off remote access"
+msgstr "关闭远程访问"
+
 #: openpilot/starpilot/galaxy/web/js/model-laboratory.js
 msgid "Turn off the vehicle before changing the model pair"
 msgstr "更改模型对前请先关闭点火开关"
@@ -24175,6 +25411,10 @@ msgid "Turn on Bluetooth on the Bluetooth page."
 msgstr "请在蓝牙页面开启蓝牙。"
 
 #: openpilot/starpilot/galaxy/web/js/uniden.js
+msgid "Turn on Bluetooth on the Bluetooth tab."
+msgstr "请在“蓝牙”标签页中开启蓝牙。"
+
+#: openpilot/starpilot/galaxy/web/js/uniden.js
 msgid "Turn on Bluetooth on the Devices tab."
 msgstr "请在“设备”标签页中开启蓝牙。"
 
@@ -24191,9 +25431,17 @@ msgstr "请先开启前车指示"
 msgid "Turn on Learn lockouts automatically in Preferences to lock out sources you pass again and again."
 msgstr "在“偏好”中开启“自动学习屏蔽点”，即可屏蔽您反复经过的信号源。"
 
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Turn on Phone Audio to play a test alert."
+msgstr "请开启“手机音频”以播放测试警报。"
+
 #: openpilot/starpilot/galaxy/web/js/offline-road-maps.js
 msgid "Turn on Save roads as you drive to retain road lines along your drives."
 msgstr "开启“边开边存道路”，即可保留行驶沿途的道路线。"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Turn on Spotify to play a test alert."
+msgstr "请开启 Spotify 以播放测试警报。"
 
 #: openpilot/starpilot/ui/vehicle_bool.py
 msgid "Turn on StarPilot speed control after the next startup? Steering stays unchanged."
@@ -24214,6 +25462,14 @@ msgstr "请在第 1 步开启 StarPort。"
 #: openpilot/starpilot/galaxy/web/js/settings.js
 msgid "Turn on StarPort to manage connection options."
 msgstr "开启 StarPort 以管理连接选项。"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Turn on Turn-by-turn first"
+msgstr "请先开启逐向导航"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Turn on Turn-by-turn only when needed first"
+msgstr "请先开启“逐向导航按需显示”"
 
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Turn on billing"
@@ -24271,6 +25527,14 @@ msgstr "在您的 comma 上提供逐向导航。适用于所有驾驶模型，�
 #: openpilot/selfdrive/ui/mici/layouts/settings/developer.py
 msgid "Turn-by-turn navigation with a route map. Set a destination from comma connect."
 msgstr "带路线地图的逐向导航。请在 comma connect 中设置目的地。"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Turn-by-turn only when needed"
+msgstr "逐向导航按需显示"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "Turn-by-turn pop-out"
+msgstr "逐向导航弹出方式"
 
 #: openpilot/starpilot/galaxy/web/js/navigation.js
 msgid "Turn-by-turn with lane arrows."
@@ -24359,6 +25623,10 @@ msgstr "未验证"
 #: openpilot/selfdrive/ui/layouts/home.py
 msgid "UPDATE"
 msgstr "更新"
+
+#: openpilot/selfdrive/ui/layouts/settings/software.py
+msgid "UPDATE ANYWAY"
+msgstr "仍然更新"
 
 #: openpilot/starpilot/galaxy/web/js/log-help.js
 msgid "USB & Bluetooth input interface report (bluetooth-log.json, device names masked)."
@@ -24497,6 +25765,10 @@ msgstr "不可用"
 msgid "Unavailable Saved Pack"
 msgstr "已存音效包不可用"
 
+#: openpilot/selfdrive/selfdrived/events.py
+msgid "Unavailable Until Restart"
+msgstr "重启前不可用"
+
 #: openpilot/starpilot/galaxy/settings.py
 msgid "Unavailable choice"
 msgstr "选项不可用"
@@ -24541,6 +25813,18 @@ msgstr "所选值不可用"
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "Unavailable with the current vehicle or feature settings"
 msgstr "当前车辆或功能设置下不可用"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Unavailable: date line bounds"
+msgstr "不可用：范围跨越国际日期变更线"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Unavailable: invalid bounds"
+msgstr "不可用：范围无效"
+
+#: openpilot/starpilot/galaxy/web/js/map-operations.js
+msgid "Unavailable: too large"
+msgstr "不可用：区域过大"
 
 #: openpilot/starpilot/galaxy/web/js/map-operations.js
 #: openpilot/starpilot/ui/runtime_app.py
@@ -24668,6 +25952,10 @@ msgstr "取消与 Galaxy 的配对？取消后远程访问将停止，直到您�
 #: openpilot/starpilot/ui/galaxy_access.py
 msgid "Unpair remote Galaxy"
 msgstr "取消远程 Galaxy 配对"
+
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Unpairing stops remote access until you set it up again."
+msgstr "取消配对后，远程访问将停止，直到您重新设置。"
 
 #: openpilot/starpilot/galaxy/web/js/galaxy.js
 msgid "Unpairing…"
@@ -24800,6 +26088,10 @@ msgstr "有可用更新"
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Update Soloist"
 msgstr "更新 Soloist"
+
+#: openpilot/starpilot/galaxy/web/js/software-status.js
+msgid "Update anyway"
+msgstr "仍然更新"
 
 #: openpilot/starpilot/galaxy/web/js/galaxy.js
 msgid "Update app"
@@ -25167,6 +26459,10 @@ msgstr "请使用 12–63 个字符且不含空格的密码，或留空以自动
 msgid "Use a Different Spotify Account"
 msgstr "使用其他 Spotify 账号"
 
+#: openpilot/starpilot/galaxy/web/js/remote-access.js
+msgid "Use a Firestar Link in the app or browser when you are away from your comma. Both devices need Internet."
+msgstr "远离 comma 时，可在 App 或浏览器中使用 Firestar Link。两台设备都需要联网。"
+
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Use a data cable from the car to your comma."
 msgstr "请使用数据线连接车辆和您的 comma。"
@@ -25246,6 +26542,10 @@ msgstr "恢复前，请改用与备份一致的公制或英制单位。"
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Use the car’s Android Auto data port, then tap Connect below."
 msgstr "请使用车辆的 Android Auto 数据口，然后点按下方的“连接”。"
+
+#: openpilot/starpilot/ui/vehicle_feature_rows.py
+msgid "Use the factory distance button to select your StarPilot driving personality. Applies after the next startup."
+msgstr "使用原厂距离键选择 StarPilot 驾驶风格。下次启动后生效。"
 
 #: openpilot/starpilot/galaxy/web/js/local-access.js
 msgid "Use the full http:// address and bookmark it. Allow local-network access if prompted. Your Firestar Link uses Internet instead."
@@ -26154,6 +27454,10 @@ msgstr "星期（0–7）"
 msgid "Weights the planner's penalty for entering a lead vehicle's buffer. Higher values discourage smaller gaps; not a safety limit."
 msgstr "为规划器进入前车缓冲区的惩罚加权。数值越大越不倾向缩小间距；不是安全限值。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Welcome to StarPilot"
+msgstr "欢迎使用 StarPilot"
+
 #: openpilot/selfdrive/ui/layouts/onboarding.py
 msgid "Welcome to openpilot"
 msgstr "欢迎使用 openpilot"
@@ -26177,6 +27481,14 @@ msgstr "发生了什么？"
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "What happens next"
 msgstr "接下来会怎样"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "What is StarPilot?"
+msgstr "什么是 StarPilot？"
+
+#: openpilot/starpilot/ui/appearance_owner.py
+msgid "What opens from the nav icon when a turn is coming up"
+msgstr "即将转弯时，从导航图标弹出的内容"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "What the car did"
@@ -26226,9 +27538,21 @@ msgstr "方向盘按键"
 msgid "Wheel brake and acceleration colors"
 msgstr "方向盘制动与加速颜色"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "When StarPilot controls speed, it can slow the car as alerts escalate."
+msgstr "StarPilot 控制车速时，可能会随警报升级而降低车速。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "When available, signal and nudge the wheel to initiate. Availability depends on your vehicle and settings."
+msgstr "可用时，打转向灯并轻推方向盘即可开始变道。是否可用取决于您的车辆和设置。"
+
 #: openpilot/selfdrive/ui/layouts/settings/toggles.py
 msgid "When enabled, pressing the accelerator pedal will disengage openpilot."
 msgstr "启用后，踩下加速踏板将会脱离 openpilot。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "When it's safe, gently nudge the steering wheel towards your desired lane."
+msgstr "确认安全后，朝目标车道方向轻推方向盘。"
 
 #: openpilot/starpilot/galaxy/web/js/navigation-setup.js
 msgid "When the allowance runs out"
@@ -26245,6 +27569,10 @@ msgstr "测速仪静音时，警告以 {} 亮度显示"
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "When these lines are close, the car is following the steering request closely in this sample."
 msgstr "两条曲线越接近，表示此样本中车辆越紧密地跟随转向请求。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "When you are ready to engage StarPilot at a comfortable speed, engage the cruise control system and press “SET” to begin."
+msgstr "当您准备好以舒适的车速启用 StarPilot 时，请开启巡航控制系统并按下“SET”开始。"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Where Music Plays"
@@ -26274,6 +27602,10 @@ msgstr "显示哪些警报，在 Uniden 的“偏好”页“屏幕显示”中�
 msgid "Which app?"
 msgstr "哪个 App？"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "While StarPilot is engaged, you may keep your hands on the wheel to override steering controls."
+msgstr "StarPilot 启用期间，您可以将双手放在方向盘上以超控转向。"
+
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "While driving, takes Spotify over from your phone or another speaker whenever it is playing somewhere else."
 msgstr "行驶时，只要 Spotify 正在其他地方播放，就会从您的手机或其他扬声器接管播放。"
@@ -26293,6 +27625,10 @@ msgstr "驶出右弯时，转向力比请求的撤得更快。"
 #: openpilot/starpilot/galaxy/web/js/flm-training-results.js
 msgid "While easing out of right curves, steering stayed stronger than requested."
 msgstr "驶出右弯时，转向力比请求的更强。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "While engaged, you can override the accelerator and steering at any time."
+msgstr "启用期间，您可以随时通过加速踏板和方向盘进行超控。"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Why do I download Soloist myself?"
@@ -26426,13 +27762,29 @@ msgstr "有线 StarPort 未启用"
 msgid "Wired hands-free"
 msgstr "有线免提"
 
+#: openpilot/starpilot/galaxy/web/js/bluetooth.js
+msgid "Wireless Android Auto car screen pairing."
+msgstr "无线 Android Auto 车机屏幕配对。"
+
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Wireless adapter"
 msgstr "无线适配器"
 
 #: openpilot/starpilot/ui/traffic_feature.py
+msgid "With Custom Driving Profiles On, blends toward saved Aggressive values; otherwise defaults apply"
+msgstr "“自定义驾驶配置”开启时，逐渐向已存的“激进”值过渡；否则使用默认值"
+
+#: openpilot/starpilot/ui/traffic_feature.py
 msgid "With Custom Driving Profiles On, blends toward saved Relaxed values; otherwise defaults apply"
 msgstr "“自定义驾驶配置”开启时，逐渐向已存的“从容”值过渡；否则使用默认值"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "With End to End and a supported setup, it may slow for curves, stop signs, and red lights."
+msgstr "在端到端模式且配置受支持时，它可能会因弯道、停车标志和红灯而减速。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "With StarPilot engaged, turn on your signal and check your surroundings."
+msgstr "在 StarPilot 已启用时，打开转向灯并观察周围环境。"
 
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "With cruise main on and cruise disengaged, slows and holds when you lift off the accelerator in Low or single-pedal mode."
@@ -26545,6 +27897,14 @@ msgstr "您必须接受条款与条件才能使用 openpilot。"
 msgid "You must accept the Terms and Conditions to use openpilot. Read the latest terms at https://comma.ai/terms before continuing."
 msgstr "您必须接受条款与条件才能使用 openpilot。继续前请阅读 https://comma.ai/terms 上的最新条款。"
 
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "You must pay attention at all times."
+msgstr "您必须始终保持专注。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "You must stay alert and be ready to retake control of the vehicle at all times."
+msgstr "您必须时刻保持警觉，随时准备重新接管车辆。"
+
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 msgid "Your API Key"
 msgstr "您的 API 密钥"
@@ -26560,6 +27920,10 @@ msgstr "您的 Galaxy 链接仍可在下方使用。"
 #: openpilot/starpilot/galaxy/web/js/auth-client.js
 msgid "Your Galaxy session expired. Sign in again."
 msgstr "您的 Galaxy 会话已过期，请重新登录。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Your attention is required at all times to drive with StarPilot."
+msgstr "使用 StarPilot 驾驶时，您必须始终保持专注。"
 
 #: openpilot/starpilot/galaxy/web/js/app-reminder.js
 msgid "Your browser could not save this preference. Check its storage settings and try again."
@@ -26584,6 +27948,10 @@ msgstr "需要先在蓝牙中连接您的车辆"
 #: openpilot/starpilot/galaxy/web/js/starport-guided.js
 msgid "Your car only talks to devices that present Google’s Android Auto certificate. Follow the support step above, then come back here."
 msgstr "您的车辆只与出示 Google Android Auto 证书的设备通信。请先完成上方的支持步骤，再回到这里。"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Your car speakers through StarPort, or a paired Bluetooth car stereo or speaker that supports music."
+msgstr "经由 StarPort 的车载扬声器，或支持音乐的已配对蓝牙车载音响或扬声器。"
 
 #: openpilot/starpilot/galaxy/web/js/flm.js
 msgid "Your changes"
@@ -26672,6 +28040,14 @@ msgstr "您的下一次行程将从这里开始"
 #: openpilot/starpilot/galaxy/web/js/starport.js
 msgid "Your paired car and settings stay as they are."
 msgstr "您已配对的车辆和设置保持不变。"
+
+#: openpilot/starpilot/galaxy/web/js/spotify.js
+msgid "Your phone sends music to the comma over Bluetooth. No Spotify install or API key is needed."
+msgstr "您的手机通过蓝牙将音乐发送到 comma。无需安装 Spotify，也无需 API 密钥。"
+
+#: openpilot/selfdrive/ui/layouts/training_guide.py
+msgid "Your preference can be changed at any time in Settings. Would you like to share your data?"
+msgstr "您可以随时在设置中更改此偏好。要分享您的数据吗？"
 
 #: openpilot/starpilot/galaxy/web/js/flm-review.js
 msgid "Your previous tune was restored"
@@ -27557,6 +28933,14 @@ msgstr "已更改"
 msgid "changes"
 msgstr "更改"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"changing\n"
+"lanes"
+msgstr ""
+"变更\n"
+"车道"
+
 #: openpilot/starpilot/ui/galaxy_access.py
 msgid "characters"
 msgstr "个字符"
@@ -27564,6 +28948,10 @@ msgstr "个字符"
 #: openpilot/starpilot/galaxy/web/js/software-status.js
 msgid "check"
 msgstr "检查"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "check alerts"
+msgstr "请查看警报"
 
 #: openpilot/starpilot/ui/models_compact.py
 msgid "check for model downloads"
@@ -28368,6 +29756,10 @@ msgstr ""
 msgid "driver camera unavailable"
 msgstr "驾驶员摄像头不可用"
 
+#: openpilot/selfdrive/ui/mici/onroad/cabin_camera_dialog.py
+msgid "driver detected"
+msgstr "已检测到驾驶员"
+
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid ""
 "driver monitoring\n"
@@ -28558,6 +29950,14 @@ msgstr "已结束"
 #: openpilot/starpilot/ui/layout_preview_transport.py
 msgid "engaged"
 msgstr "已启用"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid ""
+"engaging\n"
+"openpilot"
+msgstr ""
+"启用\n"
+"openpilot"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/network_layout.py
 msgid "enter APN..."
@@ -30126,6 +31526,10 @@ msgstr "常规"
 msgid "nosecone"
 msgstr "车鼻罩"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "not a self-driving car"
+msgstr "不是自动驾驶车辆"
+
 #: openpilot/selfdrive/ui/mici/layouts/settings/network/esim_ui.py
 msgid "not an LPA code"
 msgstr "不是 LPA 码"
@@ -30421,6 +31825,14 @@ msgstr "openpilot 纵向控制（Alpha）"
 msgid "openpilot Unavailable"
 msgstr "openpilot 无法使用"
 
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "openpilot adaptive cruise control"
+msgstr "openpilot 自适应巡航"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "openpilot can perform assisted lane changes."
+msgstr "openpilot 可以执行辅助变道。"
+
 #: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
 msgid ""
 "openpilot can't start\n"
@@ -30432,6 +31844,24 @@ msgstr ""
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "openpilot detected a change in the device's mounting position"
 msgstr "openpilot 检测到设备安装位置发生变化"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "openpilot is a driver assistance system."
+msgstr "openpilot 是一套驾驶辅助系统。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "openpilot is not a self-driving car. You are fully responsible for driving the car."
+msgstr "openpilot 不是自动驾驶车辆。您需对驾驶车辆负全部责任。"
+
+#: openpilot/selfdrive/ui/layouts/settings/firehose.py
+msgid ""
+"openpilot learns to drive by watching humans, like you, drive.\n"
+"\n"
+"Firehose Mode allows you to maximize your training data uploads to improve openpilot's driving models. More data means bigger models, which means better End to End."
+msgstr ""
+"openpilot 通过观察像您这样的人类驾驶来学习驾驶。\n"
+"\n"
+"Firehose 模式可让您最大化上传训练数据，以改进 openpilot 的驾驶模型。数据越多，模型就越大，端到端模式也就越好。"
 
 #: openpilot/selfdrive/ui/mici/layouts/settings/firehose.py
 msgid ""
@@ -30454,6 +31884,14 @@ msgstr "openpilot 要求设备安装在左右 4°、上 5° 或下 9° 以内。
 #: openpilot/selfdrive/ui/mici/layouts/onboarding.py
 msgid "openpilot uses the cabin camera to check if the driver is distracted."
 msgstr "openpilot 通过车内摄像头检测驾驶员是否分心。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "openpilot uses the cabin camera to monitor driver attentiveness."
+msgstr "openpilot 通过车内摄像头监测驾驶员的注意力。"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "openpilot uses your set speed as a maximum, not a target speed to drive."
+msgstr "openpilot 将您的设定速度作为上限，而不是要达到的目标车速。"
 
 #: openpilot/selfdrive/ui/mici/layouts/offroad_alerts.py
 msgid "openpilot was unable to identify your car"
@@ -31001,6 +32439,10 @@ msgstr "比值"
 #: openpilot/starpilot/ui/runtime_snapshot.py
 msgid "raw"
 msgstr "原始"
+
+#: openpilot/selfdrive/ui/mici/layouts/onboarding.py
+msgid "read more about openpilot limitations"
+msgstr "了解 openpilot 的局限"
 
 #: openpilot/starpilot/galaxy/web/js/spotify.js
 #: openpilot/starpilot/galaxy/web/js/starport.js
@@ -31780,8 +33222,8 @@ msgid "show speed limits"
 msgstr "显示限速"
 
 #: openpilot/starpilot/ui/appearance_compact.py
-msgid "shown above the lead marker"
-msgstr "显示在前车标记上方"
+msgid "shown below the lead line"
+msgstr "显示在前车线下方"
 
 #: openpilot/starpilot/ui/onroad_customization.py
 msgid "side camera"
@@ -32067,6 +33509,10 @@ msgstr "开始"
 #: openpilot/starpilot/ui/replay_settings.py
 msgid "start here"
 msgstr "从此开始"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "start the car"
+msgstr "启动车辆后"
 
 #: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
 msgid ""
@@ -32427,6 +33873,10 @@ msgstr "所选设备"
 msgid "this comma"
 msgstr "此 comma"
 
+#: openpilot/starpilot/ui/galaxy_access.py
+msgid "this comma's name"
+msgstr "此 comma 的名称"
+
 #: openpilot/system/ui/mici_reset.py
 msgid ""
 "this may take up to\n"
@@ -32526,6 +33976,10 @@ msgstr "重置为七项默认跟车和急动度数值？已保存的曲线、配
 #: openpilot/starpilot/ui/feature_settings_owner.py
 msgid "to release."
 msgstr "以解除。"
+
+#: openpilot/selfdrive/ui/mici/onroad/augmented_road_view.py
+msgid "to use StarPilot"
+msgstr "即可使用 StarPilot"
 
 #: openpilot/starpilot/ui/onroad_map.py
 msgid "to {}"
@@ -32788,6 +34242,10 @@ msgstr "已是最新，最后检查：{}"
 #: openpilot/starpilot/galaxy/web/js/software-status.js
 msgid "update"
 msgstr "更新"
+
+#: openpilot/selfdrive/ui/mici/layouts/settings/software.py
+msgid "update anyway"
+msgstr "仍然更新"
 
 #: openpilot/selfdrive/ui/layouts/settings/software.py
 msgid "update available"
