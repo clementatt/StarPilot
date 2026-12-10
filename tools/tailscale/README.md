@@ -8,7 +8,7 @@ over your own Tailscale network. No openpilot code is changed.
 SSH into the device, then run:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/stable/tools/tailscale/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh | bash
 ```
 
 The script prints a login URL. Open it in a browser and approve the device.
@@ -16,7 +16,7 @@ To log in without a browser, create an auth key in the Tailscale admin console
 and pass it:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/stable/tools/tailscale/install.sh | TS_AUTHKEY=tskey-auth-... bash
+curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh | TS_AUTHKEY=tskey-auth-... bash
 ```
 
 If the device already runs this branch, `bash /data/openpilot/tools/tailscale/install.sh` does the same.
@@ -48,7 +48,7 @@ Running the script again is safe: it updates Tailscale and refreshes the boot li
 
 ```bash
 /data/tailscale/tailscale --socket=/data/tailscale/tailscaled.sock status
-curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/stable/tools/tailscale/install.sh | bash -s -- --uninstall
+curl -fsSL https://raw.githubusercontent.com/clementatt/StarPilot/zh-chs-selfuse-stable/tools/tailscale/install.sh | bash -s -- --uninstall
 ```
 
 Uninstall stops Tailscale and removes the boot line; `rm -rf /data/tailscale` also deletes the files and login.
