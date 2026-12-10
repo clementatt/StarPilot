@@ -12,6 +12,7 @@ from openpilot.starpilot.ui.raylib import rl
 from openpilot.selfdrive.ui.mici.widgets.button import BigButton, GreyBigButton
 from openpilot.selfdrive.ui.ui_state import device, ui_state
 from openpilot.starpilot.ui.clip import placed_at
+from openpilot.starpilot.ui.compact_text import joined
 from openpilot.starpilot.ui.feature_settings import FeatureSettingsView
 from openpilot.starpilot.ui.feature_settings_state import (FEATURE_ROW_HEIGHT, FeatureInput, FeatureRow, FeatureSettingsState,
                                                          FeatureUiAction, feature_scroll)
@@ -53,6 +54,15 @@ def duration(value):
     return 'Unavailable'
   minutes, seconds = divmod(round(value), 60)
   return f'{minutes}:{seconds:02d}'
+
+
+# Whole singular and plural phrases, so each translates on its own.
+def segment_count_text(count):
+  return f'{count} segment' if count == 1 else f'{count} segments'
+
+
+def routes_subtitle(count):
+  return f'{count} recorded route - Newest first' if count == 1 else f'{count} recorded routes - Newest first'
 
 
 def route_date(route, profile, clock24_hour=False):
@@ -182,7 +192,7 @@ class ReplayController:
     return {'op': 'stop', 'sessionId': session, 'clientId': self.client_id, 'requestId': uuid.uuid4().hex}
 
   def _read_frame(self, key):
-    if key != self.reader_key:
+    if key != self.reader_key or self.reader is None:
       self._close_reader()
       self.reader = self.reader_factory(*key[:3])
       self.reader_key = key
@@ -293,7 +303,7 @@ class ReplayController:
       return
     self.closed = True
     self.autoplay_at = None
-    if self.pending_op == 'start' or self.pending_op == 'status' and not self.own_session:
+    if self.pending is not None and (self.pending_op == 'start' or self.pending_op == 'status' and not self.own_session):
       def stop_late_start(future):
         try:
           response = future.result()
@@ -372,8 +382,9 @@ class ReplayPage(Widget):
     self.texture = self.frame_key = None
 
   def _clear_rail(self):
-    if getattr(self, 'rail_texture', None) is not None:
-      rl.unload_render_texture(self.rail_texture)
+    rail_texture = getattr(self, 'rail_texture', None)
+    if rail_texture is not None:
+      rl.unload_render_texture(rail_texture)
     self.rail_texture = self.rail_key = None
 
   def _rail_size(self):
@@ -477,7 +488,7 @@ class ReplayPage(Widget):
         name = route.get('displayName') or identifier
         named = name != identifier
         count = route.get('segmentCount', 0)
-        segments = f'{count} segment' + ('s' if count != 1 else '')
+        segments = segment_count_text(count)
         label = name if named or not clock else calendar + (f' - {clock}' if self.profile == Profile.LARGE else '')
         if self.profile == Profile.LARGE:
           label = name if named else calendar + (f' - {clock}' if clock else '')
@@ -516,7 +527,7 @@ class ReplayPage(Widget):
     if detail:
       self.fonts.draw(detail, FontRole.NORMAL, 30, x, label_y + bottom + 14 - detail_top, TEXT_SECONDARY)
     if row.page:
-      count = f'{row.segment_count} segment' + ('s' if row.segment_count != 1 else '')
+      count = segment_count_text(row.segment_count)
       measured = self.fonts.measure(count, FontRole.NORMAL, 32)
       top, bottom = self.fonts.vertical_ink(count, FontRole.NORMAL, 32)
       self.fonts.draw(count, FontRole.NORMAL, 32, right - 76 - measured.width,
@@ -637,7 +648,7 @@ class ReplayPage(Widget):
     size, width, x, y = 16, 340, 12, 91
     self.fonts.draw(elide_text(self.fonts, identifier, FontRole.NORMAL, size, width), FontRole.NORMAL, size, x, y, TEXT_MUTED)
     count = route.get('segmentCount', 0)
-    segments = f'{count} segment' + ('s' if count != 1 else '')
+    segments = segment_count_text(count)
     width = self.fonts.measure(segments, FontRole.NORMAL, 18).width
     self.fonts.draw(segments, FontRole.NORMAL, 18, 524 - width, 91, TEXT_MUTED)
     reason = owner.error or ('Loading route details...' if owner.busy else route.get('reason'))
@@ -648,7 +659,7 @@ class ReplayPage(Widget):
     if not reason and route.get('segments') is not None and len(self._segments()) != count:
       reason = f'{len(self._segments())} of {count} available to play'
     reason = reason or ''
-    self.detail_message = reason.rstrip() + '\n\nReplay timeline: green Chill; cyan AOL; orange Experimental; red alerts; yellow bookmarks.'
+    self.detail_message = reason.rstrip() + '\n\nReplay timeline: green Chill; cyan AOL; orange End to End; red alerts; yellow bookmarks.'
     lines, _ = self._detail_lines(reason, 392)
     for index, line in enumerate(lines[:2]):
       if index == 1:
@@ -686,8 +697,7 @@ class ReplayPage(Widget):
     self.scroll = feature_scroll(self.scroll, 0, len(rows))
     return FeatureSettingsState(page=f'replay:{self.page}:{self.controller.selected_route}', title='Replay',
                                 parent_title='Device' if self.page == 'routes' else 'Recorded Routes', rows=rows,
-                                subtitle=self.controller.error or (f'{len(self.controller.routes)} recorded route' +
-                                                                   ('s' if len(self.controller.routes) != 1 else '') + ' - Newest first'
+                                subtitle=self.controller.error or (routes_subtitle(len(self.controller.routes))
                                                                    if self.controller.routes else ''),
                                 sidebar_expanded=False, scroll=self.scroll,
                                 save_hint='Recorded driving routes on this device')
@@ -725,7 +735,7 @@ class ReplayPage(Widget):
     self.card_signature = signature
     cards = []
     for row in rows:
-      detail = ' - '.join(part for part in (row.value, row.reason) if part).lower()
+      detail = joined(row.value, row.reason).lower()
       if row.actions:
         button = BigButton(row.label.lower(), detail, scroll=True)
         size = 30
@@ -739,11 +749,12 @@ class ReplayPage(Widget):
       cards.append(button)
     if self.controller.error:
       cards.append(GreyBigButton('replay unavailable', self.controller.error))
-    self.cards._scroller.items.clear()
-    self.cards._scroller.add_widgets(cards)
+    if self.cards is not None:
+      self.cards._scroller.items.clear()
+      self.cards._scroller.add_widgets(cards)
 
   def _render(self, rect):
-    if self.profile == Profile.COMPACT and self.page == 'routes':
+    if self.profile == Profile.COMPACT and self.page == 'routes' and self.cards is not None:
       self._compact_cards()
       self.cards.render(rect)
       return
@@ -753,7 +764,7 @@ class ReplayPage(Widget):
         self._render_viewer()
       elif self.page == 'detail':
         self._render_detail()
-      elif self.profile == Profile.LARGE:
+      elif self.profile == Profile.LARGE and self.view is not None:
         self.view.render(self._state(), self.input.drag_x, draw_row=self._render_route_row)
 
   def _button(self, label, bounds, enabled=True):
@@ -807,6 +818,7 @@ class ReplayPage(Widget):
           rl.set_texture_filter(self.texture, rl.TextureFilter.TEXTURE_FILTER_BILINEAR)
         rl.update_texture(self.texture, frame.data)
         self.frame_key = key
+      assert self.texture is not None
       rl.draw_texture_pro(self.texture, rl.Rectangle(0, 0, frame.width, frame.height), bounds, rl.Vector2(0, 0), 0, rl.WHITE)
     self.controls = ((large or frame is not None) and
                      (owner.status.get('state') != 'playing' or time.monotonic() - self.last_touch < 3))

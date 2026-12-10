@@ -122,6 +122,19 @@ assert.match(missingPackage.publishes.at(-1).error, /Offline map package is unav
 assert.equal(missingPackage.client.catalog, null)
 missingPackage.client.stop()
 
+for (const [code, message] of [
+  ['catalog_timeout', /took too long/], ['catalog_launch_failed', /couldn't start/],
+  ['catalog_process_failed', /stopped with an error/], ['catalog_invalid', /couldn't verify/],
+]) {
+  const failure = fixture()
+  failure.client.start()
+  await failure.reply(0, { code }, 503)
+  await failure.reply(1, status)
+  assert.match(failure.publishes.at(-1).catalogError, message)
+  assert.equal(failure.client.catalog, null)
+  failure.client.stop()
+}
+
 const restarted = fixture()
 restarted.client.start()
 await restarted.reply(0, catalog)
@@ -179,6 +192,19 @@ assert.equal(expiredConflict.client.actionError, '')
 assert.equal(expiredConflict.client.active, false)
 console.log('Map operation conflicts: distinct reasons and expired response isolation passed')
 
+// Each translatable phrase is produced whole: labels carry their own period, counts pick singular or plural,
+// and the setup status keeps its two sentences in separate nodes.
+const methods = MapOperationsPanel.methods
+assert.equal(methods.errorLabel('canceled'), 'Canceled.')
+assert.equal(methods.errorLabel('unknown_code'), 'Review this operation in Galaxy.')
+assert.doesNotMatch(MapOperationsPanel.template, /errorLabel\(operation\.errorCode\) \}\}\./)
+assert.deepEqual([methods.groupCount(1), methods.groupCount(12)], ['1 group', '12 groups'])
+assert.deepEqual([methods.groupCoverage(1), methods.groupCoverage(99)],
+  ['covers 1 group in an approximate rectangle:', 'covers 99 groups in an approximate rectangle:'])
+assert.match(MapOperationsPanel.template, /<span>\{\{ formatBytes\(setup\.freeDiskBytes\) \}\} available storage\.<\/span> <span>/)
+assert.match(MapOperationsPanel.template, /<span>\{\{ formatBounds\(review\.region\.bounds\) \}\}<\/span><\/p>/)
+console.log('Map operation text: whole labels, group counts and separate status sentences passed')
+
 // A new provider can expose provinces; an older provider remains valid.
 const ontario = { ...region, token: 'ca_province.ON', name: 'Ontario', groups: 99 }
 const provinceCatalog = { ...largeCatalog, regions: [...largeCatalog.regions, ontario] }
@@ -190,3 +216,12 @@ assert.equal(findRegions('Canada').some((r) => r.token === 'ca_province.ON'), tr
 assert.equal(MapOperationsPanel.computed.canadianRegions.call({ regions: findRegions('Canada') }).length, 1)
 assert.equal(MapOperationsPanel.computed.otherRegions.call({ regions: findRegions('Canada') })[0].token, 'nation.CA')
 assert.equal(MapOperationsPanel.computed.canadianRegions.call({ regions: largeCatalog.regions }).length, 0)
+
+const moscow = { token: 'ru_district.moscow', name: 'Russia - Moscow area', bounds: [54, 36, 58, 40], groups: 4, available: true }
+const central = { token: 'ru_district.central', name: 'Russia - Central Federal District', bounds: [48, 30, 60, 48], groups: 54, available: true }
+const russianCatalog = { ...largeCatalog, regions: [...largeCatalog.regions, moscow, central] }
+assert.equal(validCatalog(russianCatalog), true)
+const russianSearch = search => MapOperationsPanel.computed.regions.call({ search, catalog: russianCatalog })
+assert.deepEqual(russianSearch('Moscow'), [moscow])
+assert.deepEqual(russianSearch('Central'), [central])
+assert.deepEqual(MapOperationsPanel.computed.russianRegions.call({ regions: russianSearch('Russia') }), [moscow, central])

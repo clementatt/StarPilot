@@ -27,7 +27,7 @@ MAX_SPEED_MPS = 70.0
 # Route bytes are processed one bounded segment at a time, never concatenated.
 # Admit long recordings above the old 256 MiB cap without unbounded offroad work.
 MAX_ROUTE_COMPRESSED_BYTES = 1024 * 1024 * 1024
-ANALYSIS_VERSION = 7
+ANALYSIS_VERSION = 8
 MAX_MODEL_METADATA_SECONDS = 4.0
 DISTRACTED_EVENT = 'driverDistracted2'
 UNRESPONSIVE_EVENT = 'driverUnresponsive3'
@@ -249,6 +249,10 @@ def _recorded_model(init_data) -> str | None:
   return None
 
 
+# Whole sentences per variant so each translates as one catalog entry.
+UNRECORDED_MODEL = {True: 'Chestnut big model (identity not recorded)', False: 'Small model (identity not recorded)'}
+
+
 def _model_label(outputs, loads, selected):
   """Join actual output variants to recorded load boundaries; saved intent is not execution."""
   if not outputs:
@@ -265,7 +269,7 @@ def _model_label(outputs, loads, selected):
       entry = model_entries().get(load.model_id)
       label = f'{entry.name if entry is not None else load.model_id} ({variant})'
     else:
-      label = f'{variant} model (identity not recorded)'
+      label = UNRECORDED_MODEL[big]
     if label not in labels:
       labels.append(label)
   combined = ' → '.join(labels)
@@ -362,7 +366,9 @@ def analyze_route(root: Path, route: dict, *, permitted: Callable[[], bool], pre
     car_pairs = state_pairs = 0
     coverage_gap = False
     end_of_route = False
-    clocks_offset = None
+    clocks_offset = gps_offset = None
+    gps_conflict = False
+    latest_wall_time = datetime.now(UTC).timestamp() + 86400
     model = None
     model_outputs = []
     model_loads = []
@@ -385,7 +391,8 @@ def analyze_route(root: Path, route: dict, *, permitted: Callable[[], bool], pre
       try:
         events = decode_segment(compressed, codec, cancelled=lambda: not allowed(),
                                 retain=frozenset(('clocks', 'initData', 'logMessage', 'modelV2', 'drivingModelData',
-                                                  'carState', 'selfdriveState', 'carControl', 'onroadEvents', 'sentinel')))
+                                                  'carState', 'selfdriveState', 'carControl', 'onroadEvents', 'sentinel',
+                                                  'gpsLocation', 'gpsLocationExternal')))
       except LogDecodeCancelled:
         raise
       except LogDecodeError:
@@ -406,12 +413,21 @@ def analyze_route(root: Path, route: dict, *, permitted: Callable[[], bool], pre
         if stamp <= 0 or not event.valid:
           continue
         if kind == 'clocks':
-          wall = int(event.clocks.wallTimeNanos)
-          if 946684800 * 1_000_000_000 <= wall <= (datetime.now(UTC).timestamp() + 86400) * 1_000_000_000:
-            offset = (wall - stamp) / 1e9
+          wall = event.clocks.wallTimeNanos / 1e9
+          if 946684800 <= wall <= latest_wall_time:
+            offset = wall - stamp / 1e9
             if clocks_offset is not None and abs(offset - clocks_offset) > 5:
               raise _Incomplete('Conflicting logged wall clocks')
             clocks_offset = offset if clocks_offset is None else clocks_offset
+        elif kind in ('gpsLocation', 'gpsLocationExternal'):
+          gps = getattr(event, kind)
+          wall = gps.unixTimestampMillis / 1e3
+          if gps.hasFix and 946684800 <= wall <= latest_wall_time:
+            offset = wall - stamp / 1e9
+            if gps_offset is None:
+              gps_offset = offset
+            elif abs(offset - gps_offset) > 5:
+              gps_conflict = True
         elif kind == 'initData' and model is None:
           model = _recorded_model(event.initData)
         elif kind == 'logMessage':
@@ -497,10 +513,9 @@ def analyze_route(root: Path, route: dict, *, permitted: Callable[[], bool], pre
     if last <= first:
       raise _Incomplete('Route has no observed duration')
     duration = (last - first) / 1e9
-    if clocks_offset is not None:
-      start_time = first / 1e9 + clocks_offset
-    else:
-      start_time = _route_wall_time(route_id)
+    if clocks_offset is None and not gps_conflict:
+      clocks_offset = gps_offset
+    start_time = first / 1e9 + clocks_offset if clocks_offset is not None else _route_wall_time(route_id)
     if start_time is not None:
       result['startTime'] = start_time
       result['endTime'] = start_time + duration

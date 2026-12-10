@@ -66,7 +66,8 @@ def model_page(status: ModelStatus, manager: dict | None = None, page: str = "mo
                                 subtitle_tone="ok" if status.health is ModelHealth.ACTIVE else "warn",
                                 rows=(model_manager_rows(manager) if manager is not None else ()) + rows)
   profile = page.split(":", 2)[2] if page.startswith("models:pick:") else ""
-  return FeatureSettingsState(page=page, title=f"Active {profile.title()}" if profile else "Model Catalog", parent_title="Driving Model",
+  return FeatureSettingsState(page=page, title={"small": "Active Small", "big": "Active Big"}.get(profile, "Model Catalog"),
+                              parent_title="Driving Model",
                               subtitle=progress or "Selections apply at next start; tap a name for details",
                               rows=model_list_rows(manager, profile, filter_, sort, size),
                               toolbar=tuple((title, dict(options)[chosen]) for (_, title, options), chosen in
@@ -88,7 +89,7 @@ def model_action_allowed(data: dict, action: str, model: dict | None = None, pro
                 "exclusion": "exclusions"}.get(action, action)
   if data.get("capabilities", {}).get(capability) is not True:
     return False
-  if data.get("isOnroad") is not False and action not in ("preferences", "cancel", "active"):
+  if data.get("isOnroad") is not False and action not in ("preferences", "cancel", "active", "download", "download_all", "refresh_manifest"):
     return False
   if action == "active":
     if profile == "big" and data.get("jetlinkBig") and data.get("isOnroad") is not False:
@@ -276,7 +277,7 @@ def _catalog_row(data: dict) -> FeatureRow:
   return FeatureRow("models:downloads", "Catalog", _catalog_summary(data), available=True,
                     actions=tuple((label, model_action_allowed(data, action)) for label, action in model_download_buttons(data)),
                     reason="Downloading" if data.get("downloading") else _plain(data.get("progress", "")) or
-                    ("Check for new models or get every missing one" if data.get("isOnroad") is False else OFFROAD))
+                    ("Check for new models or get every missing one" if data.get("capabilities", {}).get("refresh") else OFFROAD))
 
 
 def model_display_text(value: str) -> str:

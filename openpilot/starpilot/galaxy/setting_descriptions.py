@@ -8,7 +8,22 @@ from openpilot.starpilot.ui.feature_settings_state import SLC_OFFSET_KEYS
 
 from openpilot.starpilot.longitudinal.enhanced_stop_hold import KEY as HOLD_KEY, DESCRIPTION as HOLD_DESCRIPTION
 
+# Sentences of one description are separated by a line break so each is translated whole; browsers show it as a space.
+SEGMENT_BREAK = ' \n'
+TRAFFIC_BLEND = 'Blends toward Aggressive as speed rises in Traffic mode.'
+LANE_CHANGE_TIMING = 'Changes apply when the current signal and maneuver end; turning assistance off cancels it after the preference refresh.'
+TORQUE_STAGE_NOTE = ('Zero keeps this stage’s original baseline. The % is an adjustment to this stage, ' +
+                     'not a percentage of overall steering strength.')
+# Keyed by (Conditional Experimental Mode, with a lead): the finished sentences, so each translates whole.
+SPEED_REQUESTS = {
+  (True, False): 'Requests End to End below this speed without a tracked lead, when the remaining driving conditions qualify.',
+  (True, True): 'Requests End to End below this speed while following a lead, when the remaining driving conditions qualify.',
+  (False, False): 'Requests Chill at or above this speed without a tracked lead, when the remaining driving conditions qualify.',
+  (False, True): 'Requests Chill at or above this speed while following a lead, when the remaining driving conditions qualify.',
+}
+
 DESCRIPTIONS = {
+  'VolkswagenMuteClusterTakeover': 'Hides StarPilot’s takeover message and chime in the instrument cluster. StarPilot’s device alerts stay active.',
   HOLD_KEY: HOLD_DESCRIPTION,
   'GreenLightAlert': 'Chimes once when the model’s traffic-light stop prediction clears while you remain stopped.',
   'LeadDepartingAlert': 'Chimes once when the tracked vehicle ahead starts moving while you remain stopped.',
@@ -21,6 +36,8 @@ DESCRIPTIONS = {
   'DisengageOnAccelerator': 'When enabled, pressing the accelerator pedal will disengage openpilot.',
   'TurnByTurn:large': 'Shows the next maneuver on the comma screen without changing the StarPort layout.',
   'TurnByTurn:compact': 'Shows the next maneuver on the comma screen without changing the StarPort layout.',
+  'TurnByTurnAutoHide': 'Keeps turn-by-turn as a small nav icon on the comma screen until a turn, maneuver or lane change is coming up.',
+  'TurnByTurnPopout': 'Chooses what opens from the nav icon when a turn is coming up: the full card or a compact arrow and distance.',
   'ReduceMotion': 'Reduces interface animations for a steadier display.',
   'IsMetric': 'On displays speed and distance in kilometers; Off uses miles. Saved speed-limit offsets keep their physical values.',
   'IsRhdDetected': 'Sets the initial steering-wheel side used by driver monitoring. Applies next drive; automatic side detection continues.',
@@ -70,8 +87,14 @@ DESCRIPTIONS = {
   'RedneckCruise': 'Adjusts conventional factory cruise with Resume and Set after the next startup.',
   'LowSpeedCruiseOnSet': ('Uses the vehicle’s minimum engagement speed as the floor when pressing SET with StarPilot cruise. ' +
                          'SET uses your current speed when you are above that floor.'),
-  'ExperimentalSpeedNudge': ('Gently recovers toward set speed when Experimental mode hesitates on a clear road. ' +
-                            'Leads, stops, curve limits and driver overrides retain priority.'),
+  'StandardPersonalityBoostStrength': 'Sets how strongly End to End accelerates on clear roads. 100% matches the Aggressive default.',
+  'AggressivePersonalityBoostStrength': 'Sets how strongly End to End accelerates on clear roads. 100% matches the Aggressive default.',
+  'RelaxedPersonalityBoostStrength': ('Sets how strongly End to End accelerates on clear roads. 0% leaves normal boost off. ' +
+                                     'Add Extra Boost can still help return to set speed.'),
+  'TrafficPersonalityBoost': 'Scales clear-road End to End assistance in Traffic Mode. 200% is the default and 0% is off.',
+  'ConvergeToSetSpeed': ('Helps End to End reach set speed when the road is clear, even when normal boost would do little or nothing. ' +
+                         'Adjust the amount with your driving personality’s Boost Strength. ' +
+                         'Lead spacing, stops, speed limits, curves and driver overrides still take priority.'),
   'FasterLeadTakeoff': ('Improves launches from a stop and responds sooner when a lead starts moving. ' +
                         'Selected acceleration profiles, stop detection and vehicle limits still apply.'),
   'CustomPersonalities': 'Uses your following-time and jerk settings for the selected driving personality.',
@@ -80,6 +103,7 @@ DESCRIPTIONS = {
   'profile:global_braking': 'Chooses the braking response used by personalities set to Use global preset.',
   'reset_profiles': 'Restores the default acceleration, braking and following curves and presets.',
   'CurveSpeedController': 'Adjusts cruise speed for curves ahead using available learned cornering preferences.',
+  'GentleCurveSlowdown': 'Gently slows for curves in End to End when Curve Speed Controller has no speed target.',
   'CurveSpeedControllerNoLead': 'Pauses curve-speed adjustments while following a lead vehicle.',
   'ShowCSCStatus': 'Shows when Curve Speed Controller is adjusting speed on the driving screen.',
   'curve_reset': 'Deletes saved cornering learning so Curve Speed Controller can learn your preferences again.',
@@ -114,10 +138,11 @@ DESCRIPTIONS = {
   'GMAutoHold': 'Holds the brakes at a stop with cruise main on. Press the accelerator or the supported regen paddle to release.',
   'VoltOnePedalMode': 'Slows and holds a Volt when you lift off the accelerator in Low or single-pedal mode, with cruise main on and cruise disengaged.',
   'LongPitch': 'Compensates acceleration and braking for road grade.',
+  'CoastDownhills': 'Lets the car coast above set speed on descents within the configured allowance.',
+  'DownhillSpeedSurplus': 'Sets how far above set speed downhill coasting can go.',
   'GMLongitudinalTune': 'Selects the supported vehicle speed-control response tune.',
   'TruckTuning': 'Softens small acceleration requests, reduces grade correction and smooths light braking on supported GM trucks.',
   'EVTuning': 'Selects EV acceleration curves for inherited acceleration presets.',
-  'TeslaAOLScreenTap': 'Lets a three-finger tap on a supported Tesla screen toggle Always On Lateral.',
   'TeslaAOLDisengageOnBrake': 'Disarms Tesla Always On Lateral when you press the brake, with either harness.',
   'RemoteStartBootsComma': 'Wakes comma during GM remote start.',
   'HKGRemoteStartBootsComma': 'Wakes comma during Hyundai, Kia or Genesis remote climate operation.',
@@ -127,6 +152,8 @@ DESCRIPTIONS = {
   'StarPortTallHevc': 'Uses the car\'s 1080x1920 H.265 screen mode instead of 720x1280, to diagnose H.265-only cars. Needs Allow H.265 video on.',
   'StarPortUnackedVideo': 'Sends video without waiting for the car\'s acknowledgments, on H.264 or H.265, for cars that show video but never acknowledge it.',
   'StarPortPatientConnect': 'Keeps trying for up to a minute when a wireless adapter hands over its Wi-Fi but refuses the connection.',
+  'StarPortWiredHandsFree': 'Over USB, connects hands-free to the car and sends the Bluetooth pairing request before asking for the screen, as a phone does.',
+  'StarPortUsbPhone': 'Over USB, presents the comma as an Android phone until the car asks for Android Auto, for cars that never start it otherwise.',
   'StarPortHeadUnitExperiments': 'Shows experimental fixes for specific cars and dongles, each with its own switch. Off is the standard connection.',
   'StarPortDedicatedWifi': "Joins the car's Wi-Fi on a second interface so the comma stays on its home Wi-Fi or phone hotspot.",
   'TeslaWakeOnCAN': 'Wakes comma when the Tesla wakes up, before you press the brake.',
@@ -137,8 +164,8 @@ DESCRIPTIONS = {
   'StockConfidenceBallWidget': 'Uses StarPilot driving widgets in place of the stock confidence ball.',
   'HidePersonalityAlerts': 'Hides the alert shown when the driving personality changes on the comma and Android Auto.',
   'ShowBrakeStatus': 'Colors the steering wheel to show braking and acceleration.',
-  'HideLeadMarker': 'Shows the lead-vehicle indicator on the driving screen.',
-  'LeadInfo': 'Shows the lead vehicle distance or speed beside its indicator.',
+  'HideLeadMarker': 'Shows lines on the driving path for the lead vehicle and for planned stops.',
+  'LeadInfo': 'Shows the lead vehicle distance or speed below its line.',
   'SignalMetrics': 'Shows an amber border for turn signals on comma 4.',
   'BlindSpotMetrics': 'Shows a red border for blind-spot warnings on comma 4.',
   'StarPilotDisplayPreferencesEnabled': 'Uses your configured screen brightness and display timeouts.',
@@ -157,13 +184,13 @@ DESCRIPTIONS = {
   'WarningSoftVolume': 'Sets the starting volume of soft warnings. Warning volume keeps its required minimum.',
   'RefuseVolume': 'Sets the volume of the engagement-refused sound.',
   'PromptDistractedVolume': 'Sets the volume of distracted-driver prompts.',
-  'EngageVolume': 'Sets the engagement-chime volume.',
-  'DisengageVolume': 'Sets the disengagement-alert volume.',
+  'AolEngageVolume': 'Sets the chime volume when Always On Lateral turns on or off.',
+  'AccEngageVolume': 'Sets the chime volume when adaptive cruise control is set or canceled.',
   'PromptVolume': 'Sets the volume of general prompts.',
-  'PIPPreviewEnabled': 'Shows the configured blind-spot camera preview when fresh camera frames are available.',
-  'PIPPreviewShowOnBlinker': 'Shows the blind-spot camera preview while a turn signal is on.',
-  'PIPPreviewShowOnBSM': 'Shows the blind-spot camera preview during a blind-spot warning.',
-  'PIPPreviewInvert': 'Mirrors the blind-spot camera crop horizontally.',
+  'PIPPreviewEnabled': 'Shows the configured Adj Spot Camera preview when fresh camera frames are available.',
+  'PIPPreviewShowOnBlinker': 'Shows the Adj Spot Camera preview while a turn signal is on.',
+  'PIPPreviewShowOnBSM': 'Shows the Adj Spot Camera preview during a blind-spot warning.',
+  'PIPPreviewInvert': 'Mirrors the Adj Spot Camera crop horizontally.',
   'pip:mask:size': 'Sets the size of each camera-image crop shown in the preview.',
   'pip:mask:editor': 'Edits the source-image crop for the vehicle left and right camera views.',
   'pip:reset': 'Restores the default source-image camera crops.',
@@ -176,7 +203,7 @@ DESCRIPTIONS = {
   'sentry:sensitivity': 'Sets how large an acceleration change must be to count as parked motion. Lower values detect smaller changes.',
   'sentry:warning': 'Sets how long detected motion must persist before a warning is recorded.',
   'sentry:reset': 'Turns off parked motion monitoring and restores its sensitivity and warning persistence defaults.',
-  'conditional:mode': 'Chooses Chill, Experimental or automatic switching based on the configured driving conditions.',
+  'conditional:mode': 'Chooses Chill, End to End or automatic switching based on the configured driving conditions.',
   'conditional:reset': 'Restores the default conditional driving-mode settings.',
   'conditional:manual_reset': 'Returns both remembered manual driving-mode choices to Automatic.',
   'FordPrefLateralControl': ('Chooses BluePilot Curvature, BluePilot Angle or StarPilot Controller. Mach-E and classic Explorer' +
@@ -198,11 +225,14 @@ DESCRIPTIONS = {
 
 # These are initialization explanations, not a second defaults table.
 INITIALIZATION = {
+  'VolkswagenMuteClusterTakeover': 'Applies after the next startup.',
   'StarPortAllowHevc': 'Applies from the next StarPort connection.',
   'StarPortKeyframeTest': 'Applies from the next StarPort connection.',
   'StarPortTallHevc': 'Applies from the next StarPort connection.',
   'StarPortUnackedVideo': 'Applies from the next StarPort connection.',
   'StarPortPatientConnect': 'Applies from the next StarPort connection.',
+  'StarPortWiredHandsFree': 'Applies from the next StarPort connection.',
+  'StarPortUsbPhone': 'Applies from the next StarPort connection.',
   'StarPortHeadUnitExperiments': 'Applies from the next StarPort connection.',
   'StarPortDedicatedWifi': 'Applies from the next StarPort connection.',
   'LateralControllerSelection': ('Applies when driving processes next start: the controller class, vehicle policy and ' +
@@ -216,7 +246,6 @@ INITIALIZATION = {
   'VoltOnePedalMode': ('First enable requires the next vehicle startup to configure the braking safety ' +
     'permission. An already admitted mode can be disabled live.'),
   'VoltSNG': 'Applies when the vehicle controller next starts: its fresh resume-plan input is created for the selected stop-and-go mode.',
-  'TeslaAOLScreenTap': 'Requires the next vehicle startup to configure the screen-button CAN source and matching safety permission.',
   'TeslaAOLDisengageOnBrake': 'Requires the next vehicle startup to configure the Tesla brake/disarm safety permission.',
   'RemoteStartBootsComma': 'Requires a device restart to load the matching Panda ignition firmware.',
   'HKGRemoteStartBootsComma': 'Requires a device restart to load the matching Panda ignition firmware.',
@@ -228,17 +257,17 @@ INITIALIZATION = {
 CONDITIONS = {
   'speed_mps': 'Sets the speed threshold for automatic mode switching without a tracked lead vehicle.',
   'speed_with_lead_mps': 'Sets the speed threshold for automatic mode switching while tracking a lead vehicle.',
-  'signal_speed_mps': 'Requests Experimental below this speed while signaling, subject to the configured adjacent-lane check.',
-  'open_road': 'Requests Experimental on an open road without a tracked lead vehicle.',
-  'curves': 'Requests Experimental for curves without a tracked lead vehicle.',
-  'curves_with_lead': 'Requests Experimental for curves while tracking a lead vehicle.',
+  'signal_speed_mps': 'Requests End to End below this speed while signaling, subject to the configured adjacent-lane check.',
+  'open_road': 'Requests End to End on an open road without a tracked lead vehicle.',
+  'curves': 'Requests End to End for curves without a tracked lead vehicle.',
+  'curves_with_lead': 'Requests End to End for curves while tracking a lead vehicle.',
   'lead': 'Uses a tracked lead vehicle as a condition for automatic mode switching.',
-  'slower_lead': 'Requests Experimental when approaching a slower lead vehicle.',
-  'stopped_lead': 'Requests Experimental for a detected stopped lead vehicle.',
-  'stop_lights': 'Requests Experimental for detected traffic lights and stop scenes.',
+  'slower_lead': 'Requests End to End when approaching a slower lead vehicle.',
+  'stopped_lead': 'Requests End to End for a detected stopped lead vehicle.',
+  'stop_lights': 'Requests End to End for detected traffic lights and stop scenes.',
   'model_stop_s': 'Sets how far ahead in time to look for a stop predicted by the driving model.',
   'signal_lane_detection': ('Distinguishes a turn from a lane change using the space beside the car. A signal ' +
-    'requests Experimental only when no adjacent lane is detected.'),
+    'requests End to End only when no adjacent lane is detected.'),
   'signal_lane_width_m': 'Sets the minimum adjacent width that counts as a lane when distinguishing a turn from a lane change.',
   'set_speed_margin_mps': 'Sets the margin below cruise speed required before Conditional Chill selects Chill.',
   'launch_assist': 'Temporarily selects Chill when a tracked lead moves away from a stop and the launch conditions are met.',
@@ -373,15 +402,13 @@ def purpose(row):
   if key in DESCRIPTIONS:
     return DESCRIPTIONS[key]
   if key.startswith(('wheel:', 'conditional:button:')):
-    return f'Assigns the action performed by {row.label.lower()}.'
+    return f'Assigns the action performed by {row.label}.'
   if key.startswith('conditional:'):
     section, field = key.split(':')[1:]
     if field in ('speed_mps', 'speed_with_lead_mps'):
-      direction, mode = ('below', 'Experimental') if section == 'cem' else ('at or above', 'Chill')
-      lead = 'while following a lead' if field == 'speed_with_lead_mps' else 'without a tracked lead'
-      return f'Requests {mode} {direction} this speed {lead}, when the remaining driving conditions qualify.'
+      return SPEED_REQUESTS[section == 'cem', field == 'speed_with_lead_mps']
     if field == 'lead':
-      return ('Requests Experimental when a qualified slower lead is detected.' if section == 'cem' else
+      return ('Requests End to End when a qualified slower lead is detected.' if section == 'cem' else
               'Allows Chill while following a qualified stable lead above the lead-speed threshold.')
     return CONDITIONS.get(key.rsplit(':', 1)[-1])
   if key.startswith('profile:'):
@@ -395,10 +422,10 @@ def purpose(row):
               'braking': 'Sets braking response at this speed. Higher values allow stronger braking.'}[category]
   if key.startswith(('Aggressive', 'Standard', 'Relaxed', 'Traffic')):
     if key == 'TrafficFollow':
-      return 'Sets following time at low speeds in Traffic mode, blending toward Relaxed as speed rises.'
+      return 'Sets following time at low speeds in Traffic mode, blending toward Aggressive as speed rises.'
     suffix = next((name for name in VALUE_HELP if key.endswith(name)), None)
     value = VALUE_HELP.get(suffix)
-    return value + ' Blends toward Relaxed as speed rises in Traffic mode.' if value and key.startswith('Traffic') else value
+    return value + SEGMENT_BREAK + TRAFFIC_BLEND if value and key.startswith('Traffic') else value
   if key in SLC_OFFSET_KEYS:
     return 'Adds or subtracts this offset from the accepted speed limit within the displayed speed range.'
   if key.startswith('long_repair:'):
@@ -438,39 +465,40 @@ def purpose(row):
 
 def description(row):
   """Keep actual error/prerequisite information after the setting's purpose."""
+  if row.key == 'DisableOpenpilotLongitudinal' and (row.capability or ())[1:2] == ('toyota',):
+    return row.reason
   base = purpose(row)
   if base is None:
     return row.reason
-  suffix = INITIALIZATION.get(row.key, '')
+  suffix = [INITIALIZATION[row.key]] if row.key in INITIALIZATION else []
   if row.key == 'steering_delay':
-    suffix = row.reason.strip()
+    suffix = [row.reason.strip()]
   if row.key.startswith('lane_change:') and row.key not in ('lane_change:close_gap', 'lane_change:close_gap_seconds', 'lane_change:reset'):
-    suffix = 'Changes apply when the current signal and maneuver end; turning assistance off cancels it after the preference refresh.'
+    suffix = [LANE_CHANGE_TIMING]
   if row.key.startswith('torque:surface:'):
-    suffix = row.reason.strip()
+    suffix = [row.reason.strip()]
     if row.key != 'torque:surface:reset':
-      suffix = ('Zero keeps this stage’s original baseline. The % is an adjustment to this stage, ' +
-                'not a percentage of overall steering strength. ' + suffix).strip()
+      suffix = [TORQUE_STAGE_NOTE, *suffix]
   if row.key.startswith('torque:') and row.key.split(':')[1] in ('factor', 'friction', 'gain'):
-    suffix = ('First activation of a manual tuning owner requires a driving-process restart. An ' +
-      'already active owner refreshes saved adjustments during the drive.')
+    suffix = ['First activation of a manual tuning owner requires a driving-process restart. An ' +
+      'already active owner refreshes saved adjustments during the drive.']
   if row.key == 'ForceAutoTuneOff':
-    suffix = ('The native torque learner and controller eligibility are initialized when driving ' +
-      'processes start; compatible live learning consumers also recheck the preference.')
+    suffix = ['The native torque learner and controller eligibility are initialized when driving ' +
+      'processes start; compatible live learning consumers also recheck the preference.']
   if row.key == 'AlwaysOnLateral' and 'Applies after the next startup' in row.reason:
-    suffix = ('The pending vehicle configuration needs the next startup to admit its steering and ' +
-      'native button permissions. An already admitted configuration refreshes the steering preference during the drive.')
+    suffix = ['The pending vehicle configuration needs the next startup to admit its steering and ' +
+      'native button permissions. An already admitted configuration refreshes the steering preference during the drive.']
   if row.key.startswith('wheel:'):
-    suffix = ('Axis-pause and AOL assignments require the next vehicle startup to configure the ' +
-      'native button permissions. Other actions refresh during the drive.')
+    suffix = ['Axis-pause and AOL assignments require the next vehicle startup to configure the ' +
+      'native button permissions. Other actions refresh during the drive.']
   if row.key == 'GMLongitudinalTune':
-    suffix = 'ACC Tune refreshes during the drive.'
+    suffix = ['ACC Tune refreshes during the drive.']
   warning = row.reason.strip().removeprefix('Saved for this vehicle. ')
   related = any(word in warning.lower() for word in
     ('temporarily ignored', 'temporarily ignores', 'fixed torque conversion', 'inactive while', 'custom display is off',
      'require', 'needs', 'uses its vehicle tune', 'unavailable', 'paused'))
   actionable = warning and (related or (not row.available or row.repair_value) and any(word in warning.lower() for word in
     ('invalid', 'unreadable', 'cannot be read', 'unavailable', 'not supported', 'not available', 'turn on', 'repair', 'not detected', 'paused', 'required')))
-  if actionable and warning not in base and warning not in suffix:
-    suffix = (suffix + ' ' + warning).strip()
-  return ' '.join(value for value in (base, suffix) if value)
+  if actionable and warning not in base and warning not in ' '.join(suffix):
+    suffix = [*suffix, warning]
+  return SEGMENT_BREAK.join(value for value in (base, *suffix) if value)

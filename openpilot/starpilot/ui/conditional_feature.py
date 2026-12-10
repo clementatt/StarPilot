@@ -22,7 +22,7 @@ from openpilot.starpilot.conditional_mode.manual_saved import KEY as MANUAL_KEY,
 from openpilot.starpilot.conditional_mode.preferences import encode_preferences
 from openpilot.starpilot.conditional_mode.runtime_settings import experimental_available, read_mode_sources
 from openpilot.starpilot.conditional_mode.policy import ModeChoice
-from openpilot.starpilot.ui.feature_settings_state import FeatureRow, FeatureSettingsRequest
+from openpilot.starpilot.ui.feature_settings_state import SettingLevel, FeatureRow, FeatureSettingsRequest
 
 
 LABELS = {
@@ -33,11 +33,11 @@ LABELS = {
   "signal_lane_detection": "Signal lane detection", "signal_lane_width_m": "Signal lane width",
   "set_speed_margin_mps": "Set speed margin", "launch_assist": "Launch assist",
 }
-MODES = ("Automatic", "Chill", "Experimental")
+MODES = ("Automatic", "Chill", "End to End")
 SIGNAL_LANE_FIELDS = frozenset(("signal_lane_detection", "signal_lane_width_m"))
 SIGNAL_LANE_HELP = {
   "signal_lane_detection": "Distinguish a turn from a lane change using the space beside your car. With this on, a turn signal requests " +
-                           "Experimental only when there is no adjacent lane.",
+                           "End to End only when there is no adjacent lane.",
   "signal_lane_width_m": "Minimum width of the space beside your car that counts as a lane, rather than a turn.",
 }
 MEDIA_LABELS = ("MODE press", "MODE long press", "MODE very long press",
@@ -67,15 +67,35 @@ def _unit(field: str, metric: bool) -> str:
   return "km/h" if metric else "mph"
 
 
+MODE_QUESTIONS = {
+  "Automatic": "Set driving mode to Automatic?",
+  "Chill": "Set driving mode to Chill?",
+  "End to End": "Set driving mode to End to End?",
+}
+PERSIST_MANUAL_QUESTIONS = {
+  "On": "Set remember manual choice to On? This resets the mode's remembered choice to Automatic.",
+  "Off": "Set remember manual choice to Off? This resets the mode's remembered choice to Automatic.",
+}
+
+
 def confirmation_question(request: FeatureSettingsRequest, label: str = "", unit: str = "") -> str:
   if request.key == RESET:
     return "Replace the invalid conditional mode settings with Chill defaults?"
   if request.key == MANUAL_RESET:
     return "Reset both remembered manual choices to Automatic?"
+  # Mode names and switch states change the sentence, so they are whole questions. Other rows keep their label's own
+  # case so the label is translated like the row title.
+  if request.key == MODE and request.value in MODE_QUESTIONS:
+    return MODE_QUESTIONS[request.value]
+  if request.key.endswith(":persist_manual") and request.value in PERSIST_MANUAL_QUESTIONS:
+    return PERSIST_MANUAL_QUESTIONS[request.value]
+  label = label or "this setting"
+  if request.value == "On":
+    return f"Set {label} to On?"
+  if request.value == "Off":
+    return f"Set {label} to Off?"
   value = f"{request.value} {unit}".rstrip()
-  target = f"{label.lower()} to" if label else "to"
-  tail = " This resets the mode's remembered choice to Automatic." if request.key.endswith(":persist_manual") else ""
-  return f"Set {target} {value}?{tail}"
+  return f"Set {label} to {value}?"
 
 
 class ConditionalFeature:
@@ -164,14 +184,14 @@ class ConditionalFeature:
       (mode_document, mode_readable), (baseline, baseline_readable), (mode_safe, mode_safe_readable) = read_mode_sources(self.owner.params)
       mode_valid = (mode_readable and mode_document == document and baseline_readable and baseline in (None, b"0", b"1") and
                     mode_safe_readable and mode_safe in (None, b"0", b"1"))
-      choice = {"stock": "Experimental" if baseline == b"1" else "Chill",
+      choice = {"stock": "End to End" if baseline == b"1" else "Chill",
                 "conditional_experimental": "Automatic", "conditional_chill": "Automatic"}[preferences.mode.value]
       cp = self.owner.vehicle_params()
-      choices = MODES if choice == "Experimental" or experimental_available(cp) and mode_safe in (None, b"0") else tuple(
-        mode for mode in MODES if mode != "Experimental")
+      choices = MODES if choice == "End to End" or experimental_available(cp) and mode_safe in (None, b"0") else tuple(
+        mode for mode in MODES if mode != "End to End")
       rows.append(FeatureRow(MODE, "Driving Mode", choice if mode_valid else "Unavailable", document,
-                             choices if mode_valid else (), default_value=MODES[0], available=allowed and mode_valid,
-                             reason="Automatic switches between Chill and Experimental using your saved conditions." if allowed and mode_valid else unavailable,
+                             choices if mode_valid else (), default_value=choices[-1], available=allowed and mode_valid,
+                             reason="Automatic switches between Chill and End to End using your saved conditions." if allowed and mode_valid else unavailable,
                              vehicle_fingerprint=self.owner.vehicle_fingerprint(), capability=_mode_capability(cp),
                              dependencies=dependencies + (("ExperimentalMode", baseline), ("SafeMode", mode_safe))))
       rows.append(FeatureRow("", "Automatic conditions", "Saved options", page="conditional/cem", available=True))
@@ -217,7 +237,7 @@ class ConditionalFeature:
                                unit=unit if valid_units else "",
                                available=allowed and valid_units, reason=SIGNAL_LANE_HELP.get(name, "") if allowed and valid_units else
                                "Invalid saved units" if not valid_units else unavailable,
-                               dependencies=dependencies, display_unit=unit if valid_units else ""))
+                               dependencies=dependencies, display_unit=unit if valid_units else "", level=SettingLevel.ADVANCED))
     return rows
 
   def apply(self, request: FeatureSettingsRequest) -> bool:
@@ -252,7 +272,7 @@ class ConditionalFeature:
       def authorized_mode() -> bool:
         cp = self.owner.vehicle_params()
         return bool(self.owner.authority("preferences") and
-                    (request.value != "Experimental" or request.capability is not None and
+                    (request.value != "End to End" or request.capability is not None and
                      _mode_capability(cp) == request.capability and self.owner.vehicle_fingerprint() == request.capability[0] and
                      experimental_available(cp) and safe in (None, b"0")))
 
@@ -260,11 +280,11 @@ class ConditionalFeature:
         return False
       try:
         preferences = SavedPreferences() if document is None else decode_preferences(document)
-        value = "Stock" if request.value in ("Chill", "Experimental") else "Conditional Experimental"
+        value = "Stock" if request.value in ("Chill", "End to End") else "Conditional Experimental"
         raw = edit(preferences, MODE, value, metric=units == b"1")
       except PreferenceError:
         return False
-      next_baseline = b"1" if request.value == "Experimental" else b"0" if request.value == "Chill" else baseline or b"0"
+      next_baseline = b"1" if request.value == "End to End" else b"0" if request.value == "Chill" else baseline or b"0"
       result = commit_mode(self.owner.params, raw, next_baseline, expected=document, expected_baseline=baseline,
                            expected_units=units, expected_safe=safe, authorized=authorized_mode)
       return result.committed and result.verified

@@ -21,13 +21,27 @@ export const DRIVING_GROUPS = Object.freeze([
     { page: "torque", title: "Torque tuning", detail: "Saved steering tune and vehicle-source selection" },
   ] },
   { title: "Speed & longitudinal", items: [
-    { page: "conditional", title: "Driving Modes", detail: "Automatic, Chill and Experimental" },
+    { page: "conditional", title: "Driving Modes", detail: "Automatic, Chill and End to End" },
     { page: "curve", title: "Curve Speed Controller", detail: "Saved curve-speed choices" },
     { page: "slc", title: "Speed Limit Controller", detail: "Dashboard and qualified vision source choices" },
     { page: "profiles", title: "Longitudinal profiles", detail: "Saved acceleration, braking, and following profiles" },
     { page: "traffic", title: "Traffic Mode", detail: "Saved follow, jerk, and profile curves" },
   ] },
 ])
+
+// One whole English title per page, so each translates as a sentence.
+const DRIVING_TITLES = Object.freeze({
+  aol: "Driving settings · aol",
+  conditional: "Driving settings · conditional",
+  curve: "Driving settings · curve",
+  slc: "Driving settings · slc",
+  torque: "Driving settings · torque",
+  profiles: "Driving settings · profiles",
+  traffic: "Driving settings · traffic",
+  lane: "Driving settings · lane",
+  lane_change: "Driving settings · lane change",
+})
+export const drivingTitle = page => DRIVING_TITLES[page] || "Driving settings"
 
 export function drivingPage(path) {
   const match = /^\/driving\/([a-z_]+)$/.exec(path)

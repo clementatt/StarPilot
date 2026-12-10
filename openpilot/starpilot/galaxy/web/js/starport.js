@@ -4,6 +4,7 @@ import { GxState } from "./state.js"
 import { GxDialog } from "./dialog.js"
 import { GxIconButton } from "./icon-button.js"
 import { requestJson } from "./startup.js"
+import { displayLocale } from "./localization.js"
 import { GxNotice } from "./notice.js"
 import { connectionError } from "./polling.js"
 import { BluetoothDeviceList } from "./bluetooth-devices.js"
@@ -57,14 +58,14 @@ const WIRED_STATUS = `<div v-if="wired" class="gx-note">
   </div>
   <p>{{ wiredStatus.detail }}</p>
 </div>`
-const CONNECT = `<button v-if="!runtime?.running" class="gx-btn gx-starport-cta" :disabled="!!connectReason" @click="connect">{{ selected && pairsHere ? 'Connect to ' + selected.name : app ? 'Connect to ' + app : adapterSetup ? 'Connect to adapter' : 'Connect to car' }}</button>
+const CONNECT = `<button v-if="!runtime?.running" class="gx-btn gx-starport-cta" :disabled="!!connectReason" @click="connect"><template v-if="connectTarget">Connect to <span translate="no">{{ connectTarget }}</span></template><template v-else>{{ adapterSetup ? 'Connect to adapter' : 'Connect to car' }}</template></button>
   <button v-else class="gx-btn gx-btn--tonal gx-starport-cta" @click="control('stop')">Disconnect</button>`
 const CONNECTION_PROGRESS = `
   <div v-if="!showPairSteps" class="gx-starport-progress" :class="'gx-starport-progress--' + connectionProgress.tone" role="status" aria-live="polite" aria-atomic="true">
     <div class="gx-starport-progress__heading">
       <span v-if="connectionProgress.active" class="gx-spinner gx-starport-orbit" aria-hidden="true"></span>
       <i v-else :class="'bi bi-' + connectionProgress.icon" aria-hidden="true"></i>
-      <div><small>{{ connectionProgress.eyebrow }}</small><strong>{{ connectionProgress.title }}</strong></div>
+      <div><small>{{ connectionProgress.eyebrow }}</small><strong>{{ connectionProgress.title }}<template v-if="connectionProgress.name"> <span translate="no">{{ connectionProgress.name }}</span></template></strong></div>
     </div>
     <p>{{ connectionProgress.detail }}</p>
     <div v-if="connectionProgress.active" class="gx-starport-progress__track" aria-hidden="true"><span></span></div>
@@ -77,7 +78,7 @@ const APP_SETUP = `
     <strong>HeadunitPad setup (iPad)</strong>
     <ol>
       <li>Install <a class="gx-link" href="https://github.com/andyching168/HeadunitPad" target="_blank" rel="noopener noreferrer">HeadunitPad from GitHub</a> on the iPad.</li>
-      <li>Put the iPad on the same Wi-Fi as the comma, or turn on the ${HOTSPOT_LINK} and join its TheGalaxy network.</li>
+      <li>Put the iPad on the same Wi-Fi as the comma, or join the comma’s TheGalaxy network after turning on its hotspot: ${HOTSPOT_LINK}</li>
       <li>In HeadunitPad, choose Headunit Server or Auto mode, landscape, at 800x480, 1280x720 or 1920x1080.</li>
       <li>Tap Connect here, then open HeadunitPad.</li>
     </ol>
@@ -86,7 +87,7 @@ const APP_SETUP = `
     <strong>Open Headunit setup (Android tablet)</strong>
     <ol>
       <li>Install <a class="gx-link" href="https://github.com/andreknieriem/open-headunit/releases" target="_blank" rel="noopener noreferrer">Open Headunit from GitHub</a> on the tablet.</li>
-      <li>Put the tablet on the same Wi-Fi as the comma, or turn on the ${HOTSPOT_LINK} and join its TheGalaxy network.</li>
+      <li>Put the tablet on the same Wi-Fi as the comma, or join the comma’s TheGalaxy network after turning on its hotspot: ${HOTSPOT_LINK}</li>
       <li>In Open Headunit Settings, add WiFi to Connection mode. Under Wireless Connection, set Wireless Mode to Headunit Server and Server Mode to Auto.</li>
       <li>Set Resolution to 480p, 720p or 1080p and Video Codec to H.264 or Auto.</li>
       <li>Tap Connect here, then tap the WiFi button in Open Headunit.</li>
@@ -110,8 +111,8 @@ const PAIR_UI = `
               </li>
             </ul>
             <p v-else-if="!pairing?.active && selected" class="gx-starport-row"><i class="bi bi-car-front" aria-hidden="true"></i><span class="gx-starport-row__text"><strong>{{ selected.name }}</strong><small>Used for Android Auto</small></span></p>
-            <p v-if="!pairing?.active && endReason === 'canceled'" class="gx-note" role="status">Pairing canceled. Start again when your {{ deviceWord }} is ready.</p>
-            <p v-else-if="!pairing?.active && endReason" class="gx-note" role="status">The pairing window ended without choosing a {{ deviceWord }}. Try again when your {{ adapterSetup ? 'adapter is in pairing mode' : 'car’s pairing screen is open' }}.</p>
+            <p v-if="!pairing?.active && endReason === 'canceled'" class="gx-note" role="status">{{ pairText.canceled }}</p>
+            <p v-else-if="!pairing?.active && endReason" class="gx-note" role="status">{{ pairText.ended }}</p>
             <ol v-if="showPairSteps" class="gx-starport-list" aria-label="Pairing progress">
               <li v-for="step in pairSteps" :key="step.label" class="gx-starport-row" :class="'gx-starport-row--' + step.status" :aria-current="step.status === 'active' ? 'step' : undefined">
                 <i v-if="step.status === 'done'" class="bi bi-check-circle-fill gx-starport-ok" aria-hidden="true"></i>
@@ -120,14 +121,14 @@ const PAIR_UI = `
                 <span class="gx-starport-row__text"><strong>{{ step.label }}</strong></span>
               </li>
             </ol>
-            <p v-if="waitingForCar" role="status">{{ pairing.discovering ? "Searching for your " + deviceWord + "…" : "Choose your " + deviceWord + " below." }}</p>
+            <p v-if="waitingForCar" role="status">{{ pairing.discovering ? pairText.searching : pairText.choose }}</p>
             <p v-else-if="pairing?.active && pairing.approved && (!pairing.state || pairing.state === 'idle')" role="status">Approved {{ pairing.receiver?.name }}. Finishing Bluetooth pairing…</p>
             <p v-if="pairing?.state === 'pairing' && !pairing.prompt && !pairing.approved" role="status">Pairing with {{ pairing.receiver?.name || 'the selected device' }}…</p>
             <p v-if="pairing?.state === 'connecting'" role="status">Connecting to {{ pairing.receiver?.name || 'the selected device' }}…</p>
-            <p v-if="['paired', 'connected'].includes(pairing?.state)" role="status"><i class="bi bi-check-circle-fill gx-starport-ok"></i> {{ pairing.receiver?.name || 'Device' }} {{ pairing.state === 'connected' ? 'connected' : 'paired' }}.</p>
+            <p v-if="['paired', 'connected'].includes(pairing?.state)" role="status"><i class="bi bi-check-circle-fill gx-starport-ok"></i> <template v-if="pairing.receiver?.name"><span translate="no">{{ pairing.receiver.name }}</span> {{ pairing.state === 'connected' ? 'connected.' : 'paired.' }}</template><template v-else>{{ pairing.state === 'connected' ? 'Device connected.' : 'Device paired.' }}</template></p>
             <GxNotice tone="danger" v-if="pairing?.error">{{ pairing.error }}</GxNotice>
             <ul v-if="pairing?.active && !deviceChosen" class="gx-starport-list" aria-label="Nearby devices">
-              <li v-if="!pairing.devices?.length && waitingForCar" class="gx-starport-row gx-note" role="status"><span class="gx-spinner" aria-hidden="true"></span>Nothing found yet. {{ adapterSetup ? 'Keep your adapter in pairing mode.' : 'Keep your car’s pairing screen open.' }}</li>
+              <li v-if="!pairing.devices?.length && waitingForCar" class="gx-starport-row gx-note" role="status"><span class="gx-spinner" aria-hidden="true"></span>{{ pairText.nothingFound }}</li>
               <li v-for="device in pairing.devices || []" :key="device.address" class="gx-starport-row">
                 <i :class="device.starport ? 'bi bi-car-front' : 'bi bi-bluetooth'" aria-hidden="true"></i>
                 <span class="gx-starport-row__text"><strong>{{ device.name }}</strong><small>{{ device.starport ? 'StarPort ready' : 'Bluetooth device' }} · {{ device.connected ? 'Connected' : device.paired ? 'Paired before' : 'Nearby' }}</small></span>
@@ -135,13 +136,11 @@ const PAIR_UI = `
               </li>
             </ul>
             <div v-if="pairing?.prompt" ref="pairPrompt" class="gx-starport-prompt" role="status"><strong>{{ pairing.receiver.name }}</strong>
-              <p>{{ pairing.prompt.kind === 'confirmation' ? 'Check that this code matches your ' + deviceWord + ', then confirm.' :
-                pairing.prompt.kind === 'pin' ? 'Enter the PIN shown by your ' + deviceWord + '.' :
-                pairing.prompt.kind === 'passkey' ? 'Enter your ' + deviceWord + '’s passkey.' :
-                pairing.prompt.kind === 'authorization' ? 'Allow this ' + deviceWord + ' to pair?' : 'Enter this code in your ' + deviceWord + '.' }}</p>
+              <p>{{ pairing.prompt.kind === 'confirmation' ? pairText.confirmation : pairing.prompt.kind === 'pin' ? pairText.pin :
+                pairing.prompt.kind === 'passkey' ? pairText.passkey : pairing.prompt.kind === 'authorization' ? pairText.authorization : pairText.code }}</p>
               <strong v-if="pairing.prompt.value" class="gx-starport-prompt__code">{{ pairing.prompt.value }}</strong>
               <input v-if="['pin','passkey'].includes(pairing.prompt.kind)" class="gx-field" type="text" maxlength="16" autocomplete="off"
-                :inputmode="pairing.prompt.kind === 'passkey' ? 'numeric' : 'text'" :aria-label="pairing.prompt.kind === 'pin' ? (adapterSetup ? 'Adapter' : 'Car') + ' PIN' : (adapterSetup ? 'Adapter' : 'Car') + ' passkey'" v-model="pairValue" />
+                :inputmode="pairing.prompt.kind === 'passkey' ? 'numeric' : 'text'" :aria-label="pairing.prompt.kind === 'pin' ? pairText.pinLabel : pairText.passkeyLabel" v-model="pairValue" />
               <div v-if="!pairing.prompt.displayOnly" class="gx-driving__actions gx-actions">
                 <button class="gx-btn gx-btn--tonal" @click="respond(false)">Reject</button>
                 <button class="gx-btn" :disabled="!canRespond" @click="respond(true)">{{ pairing.prompt.kind === 'pin' ? 'Send PIN' : pairing.prompt.kind === 'passkey' ? 'Send Passkey' : 'Confirm' }}</button></div>
@@ -149,7 +148,7 @@ const PAIR_UI = `
             <p v-if="pairWhenReady" class="gx-note" role="status"><span class="gx-spinner" aria-hidden="true"></span> Turning on Android Auto, then searching…</p>
             <p v-else-if="!pairing?.active && pairingReason" class="gx-note" role="status">{{ pairingReason }}</p>
             <div class="gx-driving__actions gx-actions">
-              <button v-if="!pairing?.active" class="gx-btn" :class="{ 'gx-btn--tonal': !!selected }" :disabled="pairWhenReady || !!pairingReason" @click="beginPairing"><span v-if="starting" class="gx-spinner" aria-hidden="true"></span><i v-else class="bi bi-search"></i> {{ starting ? 'Starting search…' : selected ? 'Pair another ' + findLabel : 'Find ' + findLabel }}</button>
+              <button v-if="!pairing?.active" class="gx-btn" :class="{ 'gx-btn--tonal': !!selected }" :disabled="pairWhenReady || !!pairingReason" @click="beginPairing"><span v-if="starting" class="gx-spinner" aria-hidden="true"></span><i v-else class="bi bi-search"></i> {{ starting ? 'Starting search…' : selected ? pairText.another : pairText.find }}</button>
               <button v-else class="gx-btn gx-btn--tonal" @click="cancelPairing">Cancel Search / Pairing</button>
             </div>
             <details class="gx-starport-wiki"><summary>Stuck pairing? Pairing order and wireless adapters</summary>
@@ -170,6 +169,31 @@ const PAIR_UI = `
 `
 export const CAR_TYPES = {
   builtin: "Built-in wireless", adapter: "Wireless adapter", usb: "Wired AA", app: "App"
+}
+// Whole sentences per device type, so each language keeps its own word order and grammar.
+export const PAIRING_TEXT = {
+  car: {
+    canceled: "Pairing canceled. Start again when your car is ready.",
+    ended: "The pairing window ended without choosing a car. Try again when your car’s pairing screen is open.",
+    searching: "Searching for your car…", choose: "Choose your car below.",
+    nothingFound: "Nothing found yet. Keep your car’s pairing screen open.",
+    confirmation: "Check that this code matches your car, then confirm.", pin: "Enter the PIN shown by your car.",
+    passkey: "Enter your car’s passkey.", authorization: "Allow this car to pair?", code: "Enter this code in your car.",
+    pinLabel: "Car PIN", passkeyLabel: "Car passkey", find: "Find car", another: "Pair another car",
+    pickStep: "Put your car in pairing mode, then pick it from the list", pairStep: "Pair with your car",
+    connectStep: "Finish connecting to your car",
+  },
+  adapter: {
+    canceled: "Pairing canceled. Start again when your adapter is ready.",
+    ended: "The pairing window ended without choosing an adapter. Try again when your adapter is in pairing mode.",
+    searching: "Searching for your adapter…", choose: "Choose your adapter below.",
+    nothingFound: "Nothing found yet. Keep your adapter in pairing mode.",
+    confirmation: "Check that this code matches your adapter, then confirm.", pin: "Enter the PIN shown by your adapter.",
+    passkey: "Enter your adapter’s passkey.", authorization: "Allow this adapter to pair?", code: "Enter this code in your adapter.",
+    pinLabel: "Adapter PIN", passkeyLabel: "Adapter passkey", find: "Find adapter", another: "Pair another adapter",
+    pickStep: "Put your adapter in pairing mode, then pick it from the list", pairStep: "Pair with your adapter",
+    connectStep: "Finish connecting to your adapter",
+  },
 }
 const PROMPT = new Set(["pin", "passkey", "confirmation", "authorization", "display_pin", "display_passkey"])
 
@@ -388,7 +412,7 @@ export class StarPortFeed {
 
   async control(action, extra = {}) {
     if (!this.active || this.busy || !this.setup?.enabled || this.pairing?.active ||
-      !["start", "stop", "select_receiver", "auto_connect", "connection", "car_type", "car_profile", "reset_handshake", "continue_ladder", "dismiss_fix_suggestion"].includes(action)) return false
+      !["start", "stop", "select_receiver", "auto_connect", "connection", "car_type", "car_profile", "reset_handshake", "reset_touch", "continue_ladder", "dismiss_fix_suggestion"].includes(action)) return false
     const result = await this.request("./api/starport/control", {
       method: "POST",
       headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, ...extra })
@@ -478,7 +502,7 @@ export function expiryInfo(identity, locale = undefined) {
     const days = Number.isSafeInteger(identity.days_left) ? identity.days_left : null
     if (days !== null && days <= 14) {
       const day = formatDate(identity.expires, { month: "short", day: "numeric" }, locale)
-      const left = days <= 0 ? "Expires within a day" : `Expires in ${days} day${days === 1 ? "" : "s"}`
+      const left = days <= 0 ? "Expires within a day" : days === 1 ? `Expires in ${days} day` : `Expires in ${days} days`
       return { level: "soon", label: day ? `${left} (${day})` : left }
     }
     const until = formatDate(identity.expires, undefined, locale)
@@ -514,11 +538,11 @@ export function importProblem(job, fileName = "", locale = undefined) {
     case "NO_CODE": return "This file is only part of the app. Download the full Android Auto APK, or the XAPK/APKM bundle."
     case "WRONG_APP":
       return packagePreflight({ name: fileName }) ||
-        `Wrong app selected${fileName ? ` (${fileName})` : ""}. Choose Android Auto by Google LLC.`
+        (fileName ? `Wrong app selected (${fileName}). Choose Android Auto by Google LLC.` : "Wrong app selected. Choose Android Auto by Google LLC.")
     case "UNVERIFIED": return "No phone certificate issued by Google’s Automotive Link root was found. Choose another Android Auto release."
     case "EXPIRED": {
       const on = formatDate(job.expires, undefined, locale)
-      return `This Android Auto version expired${on ? ` on ${on}` : ""}. Download a newer stable release.`
+      return on ? `This Android Auto version expired on ${on}. Download a newer stable release.` : "This Android Auto version expired. Download a newer stable release."
     }
     case "NOT_YET_VALID": return "This version isn’t valid yet. Check that the comma’s date and time are correct."
     case "UNSUPPORTED_VERSION":
@@ -556,7 +580,9 @@ export function connectionProgress(runtime, { wired = false, app = "", selected 
     const titles = { wifi_info: "Getting car Wi-Fi details", joining_wifi: "Joining car Wi-Fi", connecting_bluetooth: "Connecting over Bluetooth", discovering: "Finding Android Auto", rfcomm: "Starting wireless setup", wifi_start: "Waiting for car Wi-Fi", connecting_tcp: "Opening the connection", authenticating: "Securing your connection", negotiating: "Preparing your dashboard", waiting_for_usb: "Waiting for your USB cable", usb_accessory: "Starting USB connection", waiting_for_ipad: "Open HeadunitPad on your iPad", waiting_for_tablet: "Open Open Headunit on your tablet", stopping: "Disconnecting" }
     return { ...base, active: true, tone: "active", eyebrow: "CONNECTION IN PROGRESS", title: titles[state] || runtime.label || "Connecting to your device", detail: runtime.detail || (wired ? "Keep the data cable connected and the car’s screen on." : app ? "Keep the app open and both devices on the same Wi-Fi." : "Keep your car’s screen on. We’ll move to the next step automatically.") }
   }
-  return { ...base, title: wired ? "Connect your USB cable" : app ? `Ready for ${app}` : selected ? `Ready for ${selected.name}` : "Pair your device first", detail: wired ? "Use the car’s Android Auto data port, then tap Connect below." : app ? "Complete the app setup above, then tap Connect below." : selected ? "Tap Connect to bring StarPilot to your dashboard." : "Follow the pairing steps above, then connect to your dashboard." }
+  // A device or app name follows "Ready for" as its own node, so it stays as written in every language.
+  const name = wired ? "" : app || selected?.name || ""
+  return { ...base, title: wired ? "Connect your USB cable" : name ? "Ready for" : "Pair your device first", name, detail: wired ? "Use the car’s Android Auto data port, then tap Connect below." : app ? "Complete the app setup above, then tap Connect below." : selected ? "Tap Connect to bring StarPilot to your dashboard." : "Follow the pairing steps above, then connect to your dashboard." }
 }
 
 export const StarPortPage = {
@@ -599,7 +625,7 @@ export const StarPortPage = {
   computed: {
     connectionProgress() { return connectionProgress(this.runtime, { wired: this.wired, app: this.app, selected: this.selected }) },
     canRespond() { return validPromptInput(this.pairing?.prompt, this.pairValue) },
-    expiry() { return expiryInfo(this.setup?.identity) },
+    expiry() { return expiryInfo(this.setup?.identity, displayLocale()) },
     projecting() { return this.runtime?.state === "streaming" },
     installedVersion() {
       const version = this.setup?.identity.installed && this.setup.identity.app_version
@@ -612,10 +638,15 @@ export const StarPortPage = {
     homeTitle() {
       if (this.wired) return "Wired Android Auto"
       if (this.app) return "Headunit Emulator"
-      return this.projecting ? "Connected to " + this.connectionName : this.runtime?.running ? "Connecting to " + this.connectionName : this.connectionName
+      const named = !!this.homeDevice
+      if (this.projecting) return named ? "Connected to" : "Connected to car"
+      if (this.runtime?.running) return named ? "Connecting to" : "Connecting to car"
+      return named ? "" : "car"
     },
+    // The paired device's own name, shown after the title as written.
+    homeDevice() { return this.wirelessHome ? this.selected?.name || "" : "" },
     wirelessHome() { return !this.wired && !this.app },
-    connectionName() { return this.app === "HeadunitPad" ? "iPad" : this.app ? "tablet" : this.wired ? "car" : this.selected?.name || "car" },
+    connectTarget() { return this.selected && this.pairsHere ? this.selected.name : this.app },
     // Waiting or retrying is not a connection: only a live link blocks changes, and those stop the wait first.
     linked() { return ["streaming", "suspended"].includes(this.runtime?.state) },
     waiting() { return !!this.runtime?.running && !this.linked },
@@ -640,8 +671,8 @@ export const StarPortPage = {
     carType() { return this.runtime?.car_type || (this.wired ? "usb" : this.app ? "app" : "builtin") },
     adapterSetup() { return this.carType === "adapter" },
     deviceWord() { return this.adapterSetup ? "adapter" : "car" },
+    pairText() { return PAIRING_TEXT[this.deviceWord] },
     pairsHere() { return this.carType === "builtin" || this.carType === "adapter" },
-    findLabel() { return this.adapterSetup ? "adapter" : "car" },
     carTypeLabels() { return { ...CAR_TYPES, app: this.app ? `App (${this.app})` : CAR_TYPES.app } },
     wiredUnavailable() { return !this.wired && !!this.runtime?.wired_blocked },
     appDisabled() {
@@ -685,8 +716,8 @@ export const StarPortPage = {
       if (job.state === "done" && this.setup.identity.installed) return "done"
       return job.state === "failed" ? "failed" : "choose"
     },
-    checks() { return installChecks(this.setup?.import) },
-    problem() { return importProblem(this.setup?.import, this.installFileName) },
+    checks() { return installChecks(this.setup?.import, displayLocale()) },
+    problem() { return importProblem(this.setup?.import, this.installFileName, displayLocale()) },
     hasPackage() { return !!(this.setup?.identity.installed || this.setup?.identity.expired || this.setup?.identity.error) },
     onPhone() {
       return typeof navigator !== "undefined" && (navigator.userAgentData?.mobile === true ||
@@ -722,15 +753,15 @@ export const StarPortPage = {
       const state = this.pairing?.state, active = !!this.pairing?.active
       const paired = ["paired", "connected"].includes(state)
       const picked = !!(this.pairing?.receiver || this.pairing?.approved || ["pairing", "connecting"].includes(state) || paired)
-      const what = this.adapterSetup ? "adapter" : "car"
+      const text = PAIRING_TEXT[this.adapterSetup ? "adapter" : "car"]
       const failed = state === "failed" || !!this.pairing?.error
       const rank = paired ? 5 : state === "connecting" ? 4 : this.pairing?.approved ? 3 : this.pairing?.prompt ? 2 : picked ? 2 : active ? 1 : 0
       const steps = [
         `Start the search${this.starting ? "…" : ""}`,
-        `Put your ${what} in pairing mode, then pick it from the list`,
-        this.pairing?.prompt ? "Confirm the code on both screens" : `Pair with your ${what}`,
+        text.pickStep,
+        this.pairing?.prompt ? "Confirm the code on both screens" : text.pairStep,
         "Finish Bluetooth pairing",
-        `Finish connecting to your ${what}`
+        text.connectStep
       ]
       return steps.map((label, index) => ({ label, status: index < rank ? "done" : index === rank ? (failed ? "failed" : "active") : "pending" }))
     },
@@ -763,6 +794,7 @@ export const StarPortPage = {
     chooseAdapter(key) { this.showSteps = true; return this.saveAdapter(0, ADAPTER_MODELS[key]) },
     chooseApp(key) { this.showSteps = true; return this.saveApp(0, HEAD_UNIT_APPS[key]) },
     resetHandshake() { return this.control("reset_handshake") },
+    resetTouch() { return this.control("reset_touch") },
     continueLadder() { return this.control("continue_ladder") },
     dismissSuggestion(rule) { return this.control("dismiss_fix_suggestion", { rule }) },
     saveCarType(index, value) {
@@ -930,8 +962,8 @@ export const StarPortPage = {
             <details class="gx-starport-wiki"><summary>Stuck installing? Common problems</summary>
               <ul>
                 <li><strong>The download button opens APKMirror instead:</strong> the comma couldn’t reach APKPure just now. Download the newest Android Auto release from APKMirror, or close this window and try again in a few minutes.</li>
-                <li><strong>“This is the APKMirror Installer app”:</strong> you downloaded the helper app. Go back to the Android Auto release page and use <strong>Download APK Bundle</strong> there.</li>
-                <li><strong>“Not Android Auto” or an unverified file:</strong> make sure the app is <strong>Android Auto</strong> by <strong>Google LLC</strong>, and that the variant name ends in <strong>‑release</strong> (not beta or alpha).</li>
+                <li><strong>“This is the APKMirror Installer app”:</strong> you downloaded the helper app. Go back to the Android Auto release page and use “Download APK Bundle” there.</li>
+                <li><strong>“Not Android Auto” or an unverified file:</strong> make sure the app is Android Auto by Google LLC, and that the variant name ends in “‑release” (not beta or alpha).</li>
                 <li><strong>Certificate expired:</strong> that release is too old. Download again in step 1; it always gets the newest release.</li>
                 <li><strong>The file won’t pick or was rejected:</strong> don’t unzip it. Use the .apk, .xapk or .apkm file exactly as downloaded. A .zip name from Safari is fine too.</li>
                 <li><strong>Upload is slow or stops:</strong> stay on this page and keep the comma awake and on the same Wi-Fi until it finishes.</li>
@@ -965,7 +997,7 @@ export const StarPortPage = {
       <section v-if="setup && setupDone && !showSteps && !guided.show" class="gx-card gx-step gx-starport-home" aria-labelledby="gx-starport-home-title">
         <div class="gx-step__head">
           <span class="gx-step__num" :class="{ 'gx-starport-home__icon--live': projecting }" aria-hidden="true"><i class="bi bi-car-front"></i></span>
-          <div><h3 id="gx-starport-home-title">{{ homeTitle }}</h3>
+          <div><h3 id="gx-starport-home-title">{{ homeTitle }}<template v-if="homeDevice"> <span translate="no">{{ homeDevice }}</span></template></h3>
             <p role="status">{{ runtime?.running && runtime.state !== 'streaming' ? connectionProgress.title : projecting ? 'Showing StarPilot on your car’s screen.' : wired ? wiredStatus.label : runtime?.auto_connect ? 'Connects automatically when you start driving.' : 'Ready to connect.' }}</p></div>
         </div>
         <div class="gx-step__body">
@@ -976,7 +1008,7 @@ export const StarPortPage = {
               <span class="gx-starport-row__text"><strong>1. Android Auto support</strong><small>{{ expiry.label }}</small></span>
               <span class="gx-starport-pill" :class="supportReady ? 'gx-starport-pill--ready' : ''">{{ supportReady ? 'Ready' : 'Not ready' }}</span></li>
             <li class="gx-starport-row"><i class="bi bi-bluetooth" aria-hidden="true"></i>
-              <span class="gx-starport-row__text"><strong>2. {{ adapterSetup ? 'Adapter paired' : 'Car paired' }}</strong><small>{{ selected ? selected.name : 'Not paired yet.' }}</small></span>
+              <span class="gx-starport-row__text"><strong>{{ adapterSetup ? '2. Adapter paired' : '2. Car paired' }}</strong><small>{{ selected ? selected.name : 'Not paired yet.' }}</small></span>
               <span class="gx-starport-pill" :class="selected ? 'gx-starport-pill--ready' : ''">{{ selected ? 'Paired' : 'Not paired' }}</span></li>
             <li class="gx-starport-row"><i class="bi bi-car-front" aria-hidden="true"></i>
               <span class="gx-starport-row__text"><strong>3. Connect</strong><small>{{ projecting ? 'Showing on your car’s screen.' : runtime?.running ? connectionProgress.title : 'Tap Connect below.' }}</small></span>
@@ -990,6 +1022,9 @@ export const StarPortPage = {
             <a class="gx-btn gx-btn--tonal" href="#/theme_maker/starport"><i class="bi bi-layout-text-window" aria-hidden="true"></i> Customize Layout</a>
             <button type="button" class="gx-btn gx-btn--tonal" :aria-expanded="showSteps" aria-controls="gx-starport-guided" @click="showSteps = !showSteps">
               <i :class="showSteps ? 'bi bi-chevron-up' : 'bi bi-gear'" aria-hidden="true"></i> {{ showSteps ? 'Hide Setup' : 'Change how your car connects' }}</button>
+            <button v-if="selected" type="button" class="gx-btn gx-btn--tonal" :disabled="busy" @click="resetTouch"
+              title="Taps land in the wrong place? Tap the dot on your car's screen to set touch up again.">
+              <i class="bi bi-hand-index" aria-hidden="true"></i> Reset touch</button>
             <button v-if="canResetHandshake" type="button" class="gx-btn gx-btn--tonal" :disabled="busy" @click="resetHandshake"
               title="Go back to the standard handshake. Your Bluetooth pairing is kept.">
               <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset handshake</button>
@@ -1018,7 +1053,7 @@ export const StarPortPage = {
         </div>
         <div class="gx-step__body">
           <div class="gx-driving__actions gx-actions">
-            <a class="gx-btn gx-btn--tonal" href="#/logs/starport"><i class="bi bi-journal-text"></i> Connection Logs</a>
+            <a class="gx-btn gx-btn--tonal" href="#/logs/help/starport"><i class="bi bi-journal-text"></i> Send StarPort logs</a>
           </div>
         </div>
       </section>
@@ -1061,7 +1096,8 @@ export const StarPortPage = {
               <div class="gx-cluster gx-starport-sheet__lead">
                 <div>
                   <h3 id="gx-starport-install-title">{{ setup.identity.installed ? 'Install a Newer Version' : 'Set Up StarPort' }}</h3>
-                  <p v-if="setup.identity.installed" class="gx-note"><template v-if="installedVersion">Current version: {{ installedVersion }} · </template>{{ expiry.label }}. Your paired car and settings stay as they are.</p>
+                  <p v-if="setup.identity.installed" class="gx-note"><template v-if="installedVersion">Current version: {{ installedVersion }} · </template>{{ expiry.label }}</p>
+                  <p v-if="setup.identity.installed" class="gx-note">Your paired car and settings stay as they are.</p>
                   <p v-else class="gx-note">One-time setup so your car accepts your comma.</p>
                 </div>
               </div>
@@ -1072,7 +1108,7 @@ export const StarPortPage = {
                   <span class="gx-step__num gx-step-card__num">1</span>
                   <div class="gx-step-card__title">
                     <strong>Download Android Auto</strong>
-                    <small>{{ download.direct ? 'Saves the app to this ' + (onPhone ? 'phone' : 'computer') : download.pending ? 'Looking up the newest release…' : 'Get the newest release from APKMirror' }}<template v-if="installedVersion"> · You have {{ installedVersion }}</template></small>
+                    <small>{{ download.direct ? (onPhone ? 'Saves the app to this phone' : 'Saves the app to this computer') : download.pending ? 'Looking up the newest release…' : 'Get the newest release from APKMirror' }}<template v-if="installedVersion"> · You have {{ installedVersion }}</template></small>
                   </div>
                 </div>
                 <div class="gx-step-card__body">
@@ -1086,13 +1122,13 @@ export const StarPortPage = {
                     <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i> Open APKMirror
                   </a>
                   <ol v-if="!download.direct && !download.pending" class="gx-note gx-starport-mirror-steps">
-                    <li>Open <strong>Android Auto</strong> on APKMirror, then open the <strong>All versions</strong> list and click through the versions to compare their release dates.</li>
-                    <li>Open the version with the <strong>newest release date</strong>.</li>
-                    <li>Scroll down to <strong>Available downloads</strong>. Under <strong>Variant</strong>, click the <strong>17.x.xxxx‑release</strong> or <strong>18.x.xxxx‑release</strong> entry.</li>
-                    <li>Click <strong>Download APK Bundle</strong> (or <strong>Download APK</strong>). You get an <strong>.apk</strong>, <strong>.xapk</strong> or <strong>.apkm</strong> file. Leave it zipped.</li>
+                    <li>Open Android Auto on APKMirror, then open the “All versions” list and click through the versions to compare their release dates.</li>
+                    <li>Open the version with the newest release date.</li>
+                    <li>Scroll down to “Available downloads”. Under “Variant”, click the 17.x.xxxx‑release or 18.x.xxxx‑release entry.</li>
+                    <li>Click “Download APK Bundle” (or “Download APK”). You get an .apk, .xapk or .apkm file. Leave it zipped.</li>
                   </ol>
                   <small v-if="!download.direct && !download.pending" class="gx-note">You don’t need the APKMirror Installer app.</small>
-                  <small v-if="download.direct" class="gx-note">From APKPure, a third-party mirror (<a class="gx-link" href="https://apkpure.com/terms.html" target="_blank" rel="noopener noreferrer">terms</a>). Don’t unzip it.</small>
+                  <small v-if="download.direct" class="gx-note">From APKPure, a third-party mirror. Don’t unzip it. <a class="gx-link" href="https://apkpure.com/terms.html" target="_blank" rel="noopener noreferrer">APKPure terms</a></small>
                 </div>
               </li>
               <li class="gx-step-card" :class="{ 'gx-starport-sheet__step--muted': installState !== 'choose' }">

@@ -78,7 +78,9 @@ class DefaultsRecovery:
       self.intents[intent] = (saved, rows)
       if len(self.intents) > 16:
         self.intents.pop(next(iter(self.intents)))
-    return {'intent': intent, 'question': f'Reset {len(rows)} selected settings to their current StarPilot defaults?',
+    question = ('Reset the selected setting to its current StarPilot default?' if len(rows) == 1 else
+                'Reset {} selected settings to their current StarPilot defaults?'.format(len(rows)))
+    return {'intent': intent, 'question': question,
             'labels': [row.label for _, row in rows], 'count': len(rows)}
 
   def confirm(self, intent, token, generation, *, session_valid=lambda: True):
@@ -99,8 +101,9 @@ class DefaultsRecovery:
       state = self.gateway.page(page, token, generation)
       with self.gateway.lock:
         fresh = self.gateway.views[state['view']].rows
-      candidates = [(i, row) for i, row in enumerate(fresh) if row_default(row, allow_inactive=True) is not None and
-                    row_default(row, allow_inactive=True).key == row_default(original, allow_inactive=True).key]
+      default = row_default(original, allow_inactive=True)
+      candidates = [(i, row) for i, row in enumerate(fresh)
+                    if default is not None and (current := row_default(row, allow_inactive=True)) is not None and current.key == default.key]
       if len(candidates) != 1:
         return {'saved': False, 'applied': applied, 'reason': 'Settings became unavailable', 'refresh': True}
       index, row = candidates[0]

@@ -4,6 +4,7 @@ from collections.abc import Callable
 import time
 from typing import Protocol
 
+from openpilot.starpilot.ui.compact_text import joined
 from openpilot.starpilot.ui.feature_settings_state import FeatureSettingsState
 from openpilot.starpilot.ui.models_state import (big_none_label, model_action_allowed, model_catalog_rows, model_needs_gpu, model_request,
                                                 model_display_text as _display_text)
@@ -12,9 +13,18 @@ from openpilot.system.ui.widgets.scroller import NavScroller
 from openpilot.selfdrive.ui.mici.widgets.button import BigButton, GreyBigButton
 from openpilot.selfdrive.ui.mici.widgets.dialog import BigConfirmationDialog, BigDialog
 
+# Whole titles per profile, so each translates as one phrase.
+ACTIVE_TITLES = {"small": "active small", "big": "active big"}
+SET_ACTIVE_TITLES = {"small": "set active small", "big": "set active big"}
+
 
 def _grey_card(title: str, value: str) -> GreyBigButton:
   return GreyBigButton(_display_text(title), _display_text(value))
+
+
+def _row_card(row) -> GreyBigButton:
+  # Clean the value and description separately, so the " · " between them still splits them for translation.
+  return GreyBigButton(_display_text(row.label).lower(), joined(_display_text(row.value), _display_text(row.reason)).lower())
 
 
 class ModelSession(Protocol):
@@ -95,7 +105,7 @@ class ModelsCompact:
     page.current, page.manager = state, data
     if data is None:
       cards = [_grey_card(state.title.lower(), state.subtitle.lower())]
-      cards.extend(_grey_card(row.label.lower(), f"{row.value}. {row.reason}".lower()) for row in state.rows)
+      cards.extend(_row_card(row) for row in state.rows)
     else:
       kind = getattr(page, "kind", "overview")
       cards = self._overview(page, state, data) if kind == "overview" else self._catalog(page, data) if kind == "catalog" else self._details(page, data)
@@ -110,7 +120,7 @@ class ModelsCompact:
       mid = data.get(field, "")
       label = next((m.get("label", mid) for m in data["models"] if m["value"] == mid),
                    mid or (big_none_label(data).lower() if profile == "big" else "none — always use small"))
-      cards.append(self._button(f"active {profile}", label, lambda p=profile: self.open("catalog", p),
+      cards.append(self._button(ACTIVE_TITLES[profile], label, lambda p=profile: self.open("catalog", p),
                                 data.get("capabilities", {}).get("select") is True and not data.get("randomizer")))
     cards.append(self._button("model randomizer", "on · choose at each start" if data.get("randomizer") else "off",
                               lambda: self._action(page, "randomizer"), model_action_allowed(data, "randomizer")))
@@ -122,12 +132,12 @@ class ModelsCompact:
                               model_action_allowed(data, "refresh_manifest")))
     if data.get("progress"):
       cards.append(_grey_card("download status", data["progress"].lower()))
-    cards.extend(_grey_card(row.label.lower(), f"{row.value}. {row.reason}".lower()) for row in state.rows)
+    cards.extend(_row_card(row) for row in state.rows)
     return cards
 
   def _catalog(self, page: _ModelsPage, data: dict) -> list:
     profile = page.profile
-    cards = [_grey_card(f"active {profile}" if profile else "models", "choose a model" if profile else "browse the catalog")]
+    cards = [_grey_card(ACTIVE_TITLES[profile] if profile else "models", "choose a model" if profile else "browse the catalog")]
     cards.append(self._button("sort and filter", self.SORTS[page.sort_mode], lambda: self._next_sort(page)))
     jetlink = profile == "big" and data.get("jetlinkBig") is True
     if profile == "big":
@@ -171,7 +181,7 @@ class ModelsCompact:
     if model.get("installed"):
       for profile in ("small", "big"):
         if model_action_allowed(data, "active", model, profile):
-          cards.append(self._button(f"set active {profile}", "next start", lambda p=profile: self._action(page, "active", mid, p)))
+          cards.append(self._button(SET_ACTIVE_TITLES[profile], "next start", lambda p=profile: self._action(page, "active", mid, p)))
       if not model.get("builtin"):
         cards.append(self._button("delete model", "remove local files", lambda: self._action(page, "delete", mid),
                                   model_action_allowed(data, "delete", model)))

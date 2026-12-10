@@ -6,11 +6,15 @@ import { GxState } from "./state.js"
 import { GxNotice } from "./notice.js"
 import { GalaxySelect } from "./galaxy-select.js"
 import { GalaxySettingRow, switchRow } from "./galaxy-setting-row.js"
+import { requestJson } from "./startup.js"
+import { displayLocale } from "./localization.js"
 
-const ACTIONS = new Set(["check", "download", "select", "install", "preferences", "install-preferences", "update", "fast", "rollback", "versions", "version", "download-version"])
+const ACTIONS = new Set(["check", "download", "select", "install", "preferences", "install-preferences", "update-anyway", "update", "fast", "rollback", "versions", "version", "download-version"])
 const REQUEST_STATES = new Set(["pending", "complete", "failed"])
 const UPDATER_ACTIVE = new Set(["checking...", "downloading...", "finalizing update...", "updating..."])
 const PRIMARY_BRANCH_LABELS = { stable: "Stable", testing: "Testing", StarPilot: "Stable — StarPilot (legacy name)", Dom: "Testing — Dom (legacy name)" }
+// Whole button labels per primary branch, so each language keeps its own word order.
+const SWITCH_LABELS = { stable: "Switch to Stable", testing: "Switch to Testing", StarPilot: "Switch to Stable — StarPilot (legacy name)", Dom: "Switch to Testing — Dom (legacy name)" }
 const PRIMARY_BRANCH_HELP = {
   stable: "Stable releases. Recommended for most users.",
   testing: "Latest features and fixes for testing. May introduce bugs.",
@@ -230,7 +234,7 @@ export class SoftwareStatusFeed {
         this.uncertain = false
         this.uncertainAction = null
         this.actionPriorRequestId = null
-        if (["update", "fast", "rollback", "version"].includes(body.action)) {
+        if (["update-anyway", "update", "fast", "rollback", "version"].includes(body.action)) {
           this.notice = `Updating ${body.branch}. Waiting for completion or reconnect.`
         } else if (body.action === "install") {
           this.installBaseline = this.installBaseline || { commit: payload.installed.commit, branch: payload.installed.branch, target: body.branch }
@@ -258,7 +262,7 @@ export class SoftwareStatusFeed {
           this.uncertainAction = null
           this.actionPriorRequestId = null
         }
-        if (["update", "fast", "version"].includes(this.installBaseline?.action) && observed?.action === this.installBaseline.action && observed.target === this.installBaseline.target &&
+        if (["update-anyway", "update", "fast", "version"].includes(this.installBaseline?.action) && observed?.action === this.installBaseline.action && observed.target === this.installBaseline.target &&
             (!this.installBaseline.selectedCommit || observed.selectedCommit === this.installBaseline.selectedCommit) &&
             ["complete", "failed"].includes(observed.state)) {
           if (observed.state === "failed" || observed.outcome === "up_to_date") {
@@ -298,7 +302,7 @@ export class SoftwareStatusFeed {
         if (body !== null) {
           this.uncertain = !error?.rejected
           this.uncertainAction = this.uncertain ? body : null
-          if (error?.rejected && ["install", "update", "fast", "rollback", "version"].includes(body.action)) {
+          if (error?.rejected && ["install", "update-anyway", "update", "fast", "rollback", "version"].includes(body.action)) {
             this.installBaseline = null
             this.cancelPreparation()
           }
@@ -336,13 +340,13 @@ export class SoftwareStatusFeed {
 
   action(action, branch = null, selection = null) {
     const operations = this.data?.operations
-    const capability = { check: "canCheck", download: "canDownload", select: "canSelect", install: "canInstall", update: "canFastUpdate", fast: "canFastUpdate", rollback: "canRollback", versions: "canCheck", version: "canFastUpdate", "download-version": "canFastUpdate" }[action]
+    const capability = { check: "canCheck", download: "canDownload", select: "canSelect", install: "canInstall", "update-anyway": "canUpdateAnyway", update: "canFastUpdate", fast: "canFastUpdate", rollback: "canRollback", versions: "canCheck", version: "canFastUpdate", "download-version": "canFastUpdate" }[action]
     if (!this.active || !capability || this.mutating || this.blocked || this.uncertain || !operations?.parked ||
         operations[capability] !== true || operations.request?.state === "pending" &&
         !(["check", "versions"].includes(action) && ["download", "download-version"].includes(operations.request.action))) return null
     if (action === "select" && (branch === "other:" || !operations.availableBranches.includes(branch) || branch === operations.selectedTarget)) return null
     if (["download", "install"].includes(action) && (!branch || branch !== operations.selectedTarget)) return null
-    if (["update", "fast", "versions", "version", "download-version"].includes(action) && (!branch || branch !== this.data.installed.branch && !operations.availableBranches.includes(branch))) return null
+    if (["update-anyway", "update", "fast", "versions", "version", "download-version"].includes(action) && (!branch || branch !== this.data.installed.branch && !operations.availableBranches.includes(branch))) return null
     if (action === "rollback" && branch !== this.data.installed.branch) return null
     if (["version", "download-version"].includes(action)) {
       if (selection?.expectedCommit !== this.data.installed.commit || !/^[0-9a-f]{40}$/.test(selection?.selectedCommit) ||
@@ -357,7 +361,7 @@ export class SoftwareStatusFeed {
     if (action === "install") this.installBaseline = { commit: this.data.installed.commit,
       branch: this.data.installed.branch, target: branch, action,
       ...(selection?.selectedCommit ? { selectedCommit: selection.selectedCommit } : {}) }
-    if (["update", "fast", "rollback", "version"].includes(action)) this.installBaseline = { commit: this.data.installed.commit, branch: this.data.installed.branch, target: branch, action, ...(action === "version" ? { selectedCommit: selection.selectedCommit } : {}) }
+    if (["update-anyway", "update", "fast", "rollback", "version"].includes(action)) this.installBaseline = { commit: this.data.installed.commit, branch: this.data.installed.branch, target: branch, action, ...(action === "version" ? { selectedCommit: selection.selectedCommit } : {}) }
     if (this.installBaseline) this.preparing(this.installBaseline)
     if (["version", "download-version"].includes(action) || action === "install" && selection?.selectedCommit) return this.run({ action, branch, expectedCommit: selection.expectedCommit, selectedCommit: selection.selectedCommit })
     return this.run(action === "check" ? { action } : { action, branch })
@@ -370,6 +374,7 @@ export const SoftwarePage = {
   props: { mode: { type: String, required: true }, unauthorized: { type: Function, required: true }, restarting: { type: Function, default: () => {} },
     preparing: { type: Function, default: () => {} }, cancelPreparation: { type: Function, default: () => {} } },
   data: () => ({ status: "idle", data: null, busy: false, uncertain: false, notice: "", error: "", submittingAction: null,
+    restartState: "", restartError: "",
     initialChecking: true, draftBranch: "", primaryChoice: "", draftTouched: false, dialog: null, newerVersionLimit: 2, olderVersionLimit: 1, collapsedOlderLimit: 0, version: "", restartCronFields: ["0", "0", "*", "*", "*"], scheduleTouched: false, restartTimezone: Intl.DateTimeFormat().resolvedOptions().timeZone }),
   created() {
     this.feed = new SoftwareStatusFeed({ includeHistory: false, publish: (update) => {
@@ -422,11 +427,14 @@ export const SoftwarePage = {
       return null
     },
     updateAvailable() { return this.data?.updater.targetChangeFound === true || this.data?.updater?.finalizedUpdateReady === true },
+    branchChanging() {
+      return !!this.draftBranch && !!this.data?.installed.branch && this.draftBranch !== this.data.installed.branch
+    },
     osUpdateRequired() { return this.data?.updater.osUpdate?.required === true &&
       this.data.updater.osUpdate.branch === (this.draftBranch || this.operations?.selectedTarget) &&
       this.data.updater.osUpdate.branch === this.data.updater.targetBranch },
     canUpdate() {
-      if (this.data?.updater?.finalizedUpdateReady && this.draftBranch === this.operations?.selectedTarget) return this.operations.canInstall
+      if (this.operations?.canInstall && this.draftBranch === this.operations.selectedTarget) return true
       return this.operations?.canFastUpdate === true && this.branchOptions.some(branch => branch.name === this.draftBranch && branch.available)
     },
     updateBanner() {
@@ -454,7 +462,7 @@ export const SoftwarePage = {
     commitUrl() { return this.repositoryUrl && /^[0-9a-f]{7,40}$/.test(this.data?.installed.commit || "") ? `${this.repositoryUrl}/commit/${this.data.installed.commit}` : "" },
     pending() { return this.operations?.request?.state === "pending" },
     actionUnavailable() { return this.uncertain || this.pending || !!this.error || !this.operations?.parked },
-    actionDisabled() { return this.busy || this.actionUnavailable },
+    actionDisabled() { return this.busy || !!this.restartState || this.actionUnavailable },
     metadataActionDisabled() { return this.busy || this.uncertain || !!this.error || !this.operations?.parked },
     branchOptions() {
       const available = this.operations?.availableBranches || []
@@ -609,14 +617,21 @@ export const SoftwarePage = {
         { expectedCommit: this.data.installed.commit, selectedCommit: this.selectedVersion.hash })
     },
     branchLabel(branch) { return PRIMARY_BRANCH_LABELS[branch] || branch },
+    switchLabel(branch) { return SWITCH_LABELS[branch] || `Switch to ${branch}` },
     primaryBranchHelpFor(branch) { return PRIMARY_BRANCH_HELP[branch] || "" },
     shown(value) { return value ?? "Unavailable" },
-    reported(value) { return value ? new Date(value).toLocaleString() : "Unavailable" },
+    reported(value) { return value ? new Date(value).toLocaleString(displayLocale()) : "Unavailable" },
     shortCommit(value) { return value ? value.slice(0, 8) : "Unavailable" },
+    // Whole sentences per count, so each language keeps its own plural forms.
+    collapsedLabel(count) {
+      if (count > 10) return `Load 10 of ${count} collapsed versions`
+      return count === 1 ? "Load 1 collapsed version" : `Load ${count} collapsed versions`
+    },
+    olderLabel(count) { return count === 1 ? "Load 1 more older version" : `Load ${Math.min(10, count)} more older versions` },
     requestMessage(request) {
       if (!request) return ""
       if (request.state === "failed") return request.error || "Update request failed. Refresh and try again."
-      if (["update", "fast", "rollback", "version"].includes(request.action)) return request.state === "pending" ? `Updating ${request.target}…` :
+      if (["update-anyway", "update", "fast", "rollback", "version"].includes(request.action)) return request.state === "pending" ? `Updating ${request.target}…` :
         request.outcome === "up_to_date" ? "Installed branch is already up to date. No restart needed." :
         "Update installed. Waiting to reconnect and verify the installed build."
       if (request.action === "download-version") return request.state === "pending" ? "Downloading selected version…" : "Downloaded · Ready to install"
@@ -628,10 +643,11 @@ export const SoftwarePage = {
     askUpdate() {
       const branch = this.draftBranch || this.operations?.selectedTarget || this.data?.installed?.branch
       if (this.actionDisabled || !branch) return
-      if (this.data?.updater?.finalizedUpdateReady && branch === this.operations?.selectedTarget) return this.askInstall()
+      if (this.operations?.canInstall && branch === this.operations.selectedTarget) return this.askInstall()
       if (this.operations?.canFastUpdate !== true) return
-      this.dialog = { action: "update", branch, title: "Update software",
-        message: `Install the latest version of ${branch} and restart?`, label: "Update & restart" }
+      const switching = this.branchChanging
+      this.dialog = { action: "update", branch, title: switching ? "Switch software branch" : "Update software",
+        message: `Install the latest version of ${branch} and restart?`, label: switching ? "Switch & restart" : "Update & restart" }
     },
     loadHistory(event) {
       if (!event.target.open || this.operations?.history || this.busy) return
@@ -652,7 +668,8 @@ export const SoftwarePage = {
       this.dialog = { action: downloaded ? "install" : "version", branch: this.draftBranch,
         selectedCommit: entry.hash, expectedCommit: this.data.installed.commit,
         title: this.selectedVersionAction, label: this.selectedVersionAction,
-        message: `${downloaded ? "Install" : "Download and install"} ${entry.subject} (${this.shortCommit(entry.hash)}) and restart the device?` }
+        message: downloaded ? `Install ${entry.subject} (${this.shortCommit(entry.hash)}) and restart the device?` :
+          `Download and install ${entry.subject} (${this.shortCommit(entry.hash)}) and restart the device?` }
     },
     askRollback() {
       const branch = this.data?.installed?.branch
@@ -665,11 +682,34 @@ export const SoftwarePage = {
       this.dialog = { action: "install", branch: this.operations.selectedTarget, title: "Restart and install update",
         message: `Restart the device to install the finalized update for ${this.operations.selectedTarget}? Keep the vehicle parked and the device accessible.`, label: "Restart & install" }
     },
+    askRestart() {
+      if (this.actionDisabled) return
+      this.dialog = { action: "restart", title: "Restart device?",
+        message: "Galaxy will disconnect briefly. If an update is ready, it may install during the restart.", label: "Restart device" }
+    },
+    async restartDevice() {
+      if (this.actionDisabled) return
+      this.restartState = "sending"
+      this.restartError = ""
+      try {
+        const result = await requestJson("./api/software/action", {
+          request: { method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "restart", confirmed: true }) },
+        })
+        if (result?.restartRequested !== true) throw new Error()
+        this.restartState = "requested"
+      } catch (error) {
+        this.restartState = ""
+        if (error.status === 401) this.unauthorized()
+        else this.restartError = error.status ? error.message : "Galaxy lost the connection. Check whether the device is restarting before trying again."
+      }
+    },
     closeDialog() { this.dialog = null },
     async confirmDialog() {
       const choice = this.dialog
       if (!choice) return
       this.dialog = null
+      if (choice.action === "restart") return this.restartDevice()
       const result = await this.feed.action(choice.action, choice.branch, choice)
       if (result && choice.action === "select") {
         this.draftTouched = false
@@ -684,8 +724,8 @@ export const SoftwarePage = {
       <template v-else>
         <section class="gx-card gx-panel gx-stack gx-software-card">
           <dl v-if="data" class="gx-software-summary">
-            <div><dt>Branch</dt><dd><a v-if="commitsUrl" class="gx-link" :href="commitsUrl" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> {{ data.installed.branch }}</a><span v-else>{{ shown(data.installed.branch) }}</span></dd></div>
-            <div><dt>Version</dt><dd>{{ shown(data.installed.displayVersion ?? data.installed.version) }}</dd></div>
+            <div><dt>Branch</dt><dd><a v-if="commitsUrl" class="gx-link" :href="commitsUrl" target="_blank" rel="noopener noreferrer"><i class="bi bi-github" aria-hidden="true"></i> <span translate="no">{{ data.installed.branch }}</span></a><span v-else>{{ shown(data.installed.branch) }}</span></dd></div>
+            <div><dt>Version</dt><dd>{{ shown(data.installed.displayVersion) }}</dd></div>
             <div><dt>Commit</dt><dd class="gx-actions">
               <a v-if="commitUrl" class="gx-link" :href="commitUrl" target="_blank" rel="noopener noreferrer" title="View commit on GitHub"><i class="bi bi-github" aria-hidden="true"></i> {{ shortCommit(data.installed.commit) }}</a>
               <span v-else>{{ shortCommit(data.installed.commit) }}</span>
@@ -702,7 +742,8 @@ export const SoftwarePage = {
           </div>
           <div v-if="!initialChecking && !updateProgress" class="gx-actions">
             <button type="button" class="gx-btn gx-btn--tonal" :disabled="metadataActionDisabled || !operations?.canCheck" @click="feed.action('check')">Check for updates</button>
-            <button v-if="updateAvailable || branchChanging" type="button" class="gx-btn" :disabled="actionDisabled || !canUpdate" @click="askUpdate">Update</button>
+            <button v-if="operations?.canUpdateAnyway && operations.request.target === draftBranch" type="button" class="gx-btn" :disabled="actionDisabled" @click="feed.action('update-anyway', operations.request.target)">Update anyway</button>
+            <button v-else-if="updateAvailable || branchChanging" type="button" class="gx-btn" :disabled="actionDisabled || !canUpdate" @click="askUpdate">{{ branchChanging ? switchLabel(draftBranch) : 'Update' }}</button>
           </div>
           <div v-if="backgroundProgress" class="gx-update-progress" role="status" aria-live="polite">
             <div class="gx-update-progress__heading"><span>Background download · {{ backgroundProgress.label }}</span><span v-if="backgroundProgress.percent !== null">{{ Math.round(backgroundProgress.percent) }}%</span></div>
@@ -752,26 +793,26 @@ export const SoftwarePage = {
               <ol class="gx-version-list">
                 <template v-for="entry in visibleVersions" :key="entry.hash">
                   <li v-if="hiddenNewerCount && entry.hash === data.installed.commit" class="gx-version-gap">
-                    <button type="button" class="gx-btn gx-btn--tonal" @click="newerVersionLimit+=10">Load {{ Math.min(10, hiddenNewerCount) }}{{ hiddenNewerCount > 10 ? ' of ' + hiddenNewerCount : '' }} collapsed {{ hiddenNewerCount === 1 ? 'version' : 'versions' }}</button>
+                    <button type="button" class="gx-btn gx-btn--tonal" @click="newerVersionLimit+=10">{{ collapsedLabel(hiddenNewerCount) }}</button>
                   </li>
                   <li v-if="hiddenCollapsedOlderCount && entry.hash === listedPreviousVersion?.hash" class="gx-version-gap">
-                    <button type="button" class="gx-btn gx-btn--tonal" @click="collapsedOlderLimit+=Math.min(10, hiddenCollapsedOlderCount)">Load {{ Math.min(10, hiddenCollapsedOlderCount) }}{{ hiddenCollapsedOlderCount > 10 ? ' of ' + hiddenCollapsedOlderCount : '' }} collapsed {{ hiddenCollapsedOlderCount === 1 ? 'version' : 'versions' }}</button>
+                    <button type="button" class="gx-btn gx-btn--tonal" @click="collapsedOlderLimit+=Math.min(10, hiddenCollapsedOlderCount)">{{ collapsedLabel(hiddenCollapsedOlderCount) }}</button>
                   </li>
                   <li>
                     <label class="gx-version-row" :class="{ 'gx-version-row--installed': entry.hash === data.installed.commit, 'gx-version-row--selected': entry.hash === (version || data.installed.commit) }">
                       <input type="radio" name="software-version" :value="entry.hash" :checked="entry.hash === (version || data.installed.commit)" @change="version=entry.hash" :disabled="actionDisabled" />
                       <span class="gx-version-content">
                         <strong>{{ entry.subject.trim() || shortCommit(entry.hash) }}</strong>
-                        <small class="gx-version-meta">{{ entry.date ? reported(entry.date) + ' · ' : '' }}<a v-if="repositoryUrl" class="gx-link" :href="repositoryUrl + '/commit/' + entry.hash" target="_blank" rel="noopener noreferrer" title="View commit on GitHub" @click.stop>{{ shortCommit(entry.hash) }}</a><span v-else>{{ shortCommit(entry.hash) }}</span><span v-if="entry.hash === data.installed.commit && branchChanging"> · {{ data.installed.branch }}</span><span v-if="entry.hash === data.installed.commit" class="gx-version-badge gx-version-badge--installed">Installed</span><span v-else-if="entry.hash === previousVersion?.hash" class="gx-version-badge gx-version-badge--downloaded">Previous version</span><span v-else class="gx-version-badge" :class="{ 'gx-version-badge--downloaded': downloadedVersions.has(entry.hash) }">{{ downloadedVersions.has(entry.hash) ? 'Downloaded' : 'Not downloaded' }}</span></small>
+                        <small class="gx-version-meta">{{ entry.date ? reported(entry.date) + ' · ' : '' }}<a v-if="repositoryUrl" class="gx-link" :href="repositoryUrl + '/commit/' + entry.hash" target="_blank" rel="noopener noreferrer" title="View commit on GitHub" @click.stop>{{ shortCommit(entry.hash) }}</a><span v-else>{{ shortCommit(entry.hash) }}</span><span v-if="entry.hash === data.installed.commit && branchChanging"> · <span translate="no">{{ data.installed.branch }}</span></span><span v-if="entry.hash === data.installed.commit" class="gx-version-badge gx-version-badge--installed">Installed</span><span v-else-if="entry.hash === previousVersion?.hash" class="gx-version-badge gx-version-badge--downloaded">Previous version</span><span v-else class="gx-version-badge" :class="{ 'gx-version-badge--downloaded': downloadedVersions.has(entry.hash) }">{{ downloadedVersions.has(entry.hash) ? 'Downloaded' : 'Not downloaded' }}</span></small>
                       </span>
                     </label>
                   </li>
                 </template>
                 <li v-if="!hasInstalledVersion && hiddenNewerCount" class="gx-version-gap">
-                  <button type="button" class="gx-btn gx-btn--tonal" @click="newerVersionLimit+=10">Load {{ Math.min(10, hiddenNewerCount) }} more older {{ hiddenNewerCount === 1 ? 'version' : 'versions' }}</button>
+                  <button type="button" class="gx-btn gx-btn--tonal" @click="newerVersionLimit+=10">{{ olderLabel(hiddenNewerCount) }}</button>
                 </li>
                 <li v-if="hiddenOlderCount" class="gx-version-gap">
-                  <button type="button" class="gx-btn gx-btn--tonal" @click="olderVersionLimit+=10">Load {{ Math.min(10, hiddenOlderCount) }} more older {{ hiddenOlderCount === 1 ? 'version' : 'versions' }}</button>
+                  <button type="button" class="gx-btn gx-btn--tonal" @click="olderVersionLimit+=10">{{ olderLabel(hiddenOlderCount) }}</button>
                 </li>
               </ol>
             </div>
@@ -798,6 +839,14 @@ export const SoftwarePage = {
               <button type="submit" class="gx-btn gx-btn--tonal" :disabled="busy || uncertain || !operations.canConfigure || !restartScheduleChanged">Save restart schedule</button>
             </form>
           </div></details>
+        </section>
+        <section class="gx-card gx-panel gx-stack">
+          <h3>Device actions</h3>
+          <div class="gx-actions">
+            <button type="button" class="gx-btn gx-btn--tonal" :disabled="actionDisabled" @click="askRestart"><i class="bi bi-arrow-clockwise" aria-hidden="true"></i> Restart device</button>
+          </div>
+          <GxNotice v-if="restartState === 'requested'" tone="info">Restart requested. Galaxy will reconnect when the device is back online.</GxNotice>
+          <GxNotice v-if="restartError" tone="danger">{{ restartError }}</GxNotice>
         </section>
         <SystemMaintenance :unauthorized="unauthorized" />
         <GxDialog v-if="dialog" labelledby="gx-software-status-confirm-title" @close="closeDialog"><h3 id="gx-software-status-confirm-title">{{ dialog.title }}</h3><p>{{ dialog.message }}</p>

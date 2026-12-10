@@ -2,6 +2,7 @@
 
 from typing import Protocol
 
+from openpilot.starpilot.ui.compact_text import joined
 from openpilot.starpilot.ui.feature_settings_state import FeatureSettingsRequest, FeatureSettingsState, row_change
 from openpilot.starpilot.ui.appearance_preferences import CAMERA_LABELS, LEAD_INFO_LABELS
 from openpilot.starpilot.ui.pip_owner import FORMAT_PREFIX as PIP_FORMAT_PREFIX, RESET as PIP_RESET
@@ -84,7 +85,7 @@ class AppearanceCompact:
         cards.append(button)
         continue
       if not row.available:
-        cards.append(GreyBigButton(SLC_VISUAL_LABELS.get(row.key, row.label.lower()), f"{row.value}. {row.reason}".lower()))
+        cards.append(GreyBigButton(SLC_VISUAL_LABELS.get(row.key, row.label.lower()), joined(row.value, row.reason).lower()))
         continue
       label = SLC_VISUAL_LABELS.get(row.key, row.label.lower()) + (" set " + row.repair_value.lower() if row.repair_value else "")
       button = BigButton(label, row.value.lower())
@@ -117,7 +118,7 @@ class AppearanceCompact:
 
   def _lead_info_options(self, source, refresh) -> None:
     selector = NavScroller()
-    cards = [GreyBigButton("lead info", "shown above the lead marker")]
+    cards = [GreyBigButton("lead info", "shown below the lead line")]
     for choice in LEAD_INFO_LABELS:
       button = BigButton(choice.lower(), "selected" if choice == source.value else "choose")
       def selected(value=choice) -> None:
