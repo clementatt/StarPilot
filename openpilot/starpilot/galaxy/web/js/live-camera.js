@@ -178,7 +178,7 @@ export const LiveCameraPage = {
     statusLabel() { return this.path ? "Live · " + PATH_LABELS[this.path] : "Live" },
     busy() { return this.status === "starting" || this.status === "connecting" },
     active() { return this.busy || this.status === "live" },
-    cameraLabel() { return CAMERAS.find((option) => option.id === this.camera)?.label.toLowerCase() || "" },
+    videoLabel() { return { driver: "Live cabin camera", road: "Live road camera", wideRoad: "Live wide camera" }[this.camera] || "Live camera" },
     placeholder() {
       if (this.busy) return this.status === "starting" ? "Starting the camera…" : "Connecting…"
       if (this.checking) return "Checking video connection…"
@@ -284,7 +284,7 @@ export const LiveCameraPage = {
               <i class="bi" :class="option.icon" aria-hidden="true"></i>{{ option.label }}</button>
           </div>
           <div class="gx-live__frame">
-            <video v-show="status === 'live'" ref="video" autoplay muted playsinline :aria-label="'Live ' + cameraLabel + ' camera'"></video>
+            <video v-show="status === 'live'" ref="video" autoplay muted playsinline :aria-label="videoLabel"></video>
             <div v-if="status !== 'live'" class="gx-live__placeholder" role="status">
               <span v-if="busy || checking" class="gx-spinner" aria-hidden="true"></span><i v-else class="bi bi-camera-video-off" aria-hidden="true"></i>
               <span>{{ placeholder }}</span>
@@ -330,12 +330,12 @@ export const LiveCameraPage = {
           </template>
           <template v-else>
             <details class="gx-starport-wiki gx-navigation__guide gx-disclosure" :open="!info?.relay"><summary>Set up your Cloudflare relay</summary>
-              <ol><li><strong>Create an account.</strong> Sign up free at <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">Cloudflare ↗</a>, or sign in if you already have one. No website or domain is needed.</li>
-                <li><strong>Open TURN Server.</strong> Go to <a href="https://dash.cloudflare.com/?to=/:account/realtime/turn" target="_blank" rel="noopener noreferrer">Realtime → TURN Server ↗</a>. If Cloudflare asks which account to use, pick yours.</li>
-                <li><strong>Activate Realtime if asked.</strong> The first time, Cloudflare shows <strong>Activate Cloudflare Realtime</strong>. It's a $0 plan: finish it, then press <strong>Continue to Realtime</strong>. Galaxy stops the relay before the free allowance runs out, so you won't be billed. Closing that window after it says <strong>Purchase complete</strong> is fine.</li>
-                <li><strong>Create a TURN key.</strong> Give it any name, such as comma. Cloudflare then shows the <strong>TURN key ID</strong> and the <strong>API token</strong>.</li>
+              <ol><li><strong>Create an account.</strong> Sign up free at Cloudflare, or sign in if you already have one. No website or domain is needed. <a href="https://dash.cloudflare.com/sign-up" target="_blank" rel="noopener noreferrer">Cloudflare ↗</a></li>
+                <li><strong>Open TURN Server.</strong> Go to Realtime → TURN Server. If Cloudflare asks which account to use, pick yours. <a href="https://dash.cloudflare.com/?to=/:account/realtime/turn" target="_blank" rel="noopener noreferrer">Realtime → TURN Server ↗</a></li>
+                <li><strong>Activate Realtime if asked.</strong> The first time, Cloudflare shows “Activate Cloudflare Realtime”. It's a $0 plan: finish it, then press “Continue to Realtime”. Galaxy stops the relay before the free allowance runs out, so you won't be billed. Closing that window after it says “Purchase complete” is fine.</li>
+                <li><strong>Create a TURN key.</strong> Give it any name, such as comma. Cloudflare then shows the “TURN key ID” and the “API token”.</li>
                 <li><strong>Copy both now.</strong> The API token is shown only once. If you lose it, create a new key.</li>
-                <li><strong>Paste and save.</strong> Paste both below and press <strong>Check and save</strong>. The card then shows <strong>Saved</strong>.</li></ol>
+                <li><strong>Paste and save.</strong> Paste both below and press “Check and save”. The card then shows “Saved”.</li></ol>
             </details>
             <form @submit.prevent="saveRelay" class="gx-stack">
               <label class="gx-live__field">TURN key ID

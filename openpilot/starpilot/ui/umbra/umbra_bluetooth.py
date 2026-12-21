@@ -1,21 +1,20 @@
 """Private C4 Bluetooth presentation. BlueZ ownership and navigation stay native."""
 
-from functools import lru_cache
 from openpilot.system.ui.lib.application import FontWeight, gui_app
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.scroller import Scroller
 from openpilot.selfdrive.ui.mici.widgets.button import GreyBigButton
 from .menu_theme import page_lines, rl, card, INK, MUTED, ICON_PURPLE, SECONDARY
-from .menu_rows import lines
+from .menu_rows import display, language_cache, lines
 from .menu_icons import draw_label, EXACT
 from .extra_glyphs import install as install_glyphs
 
 
 def txt(s, x, y, size, tint=INK, weight=FontWeight.BOLD):
-  rl.draw_text_ex(gui_app.font(weight), s, rl.Vector2(round(x), round(y)), size, 0, tint)
+  rl.draw_text_ex(gui_app.font(weight), display(s), rl.Vector2(round(x), round(y)), size, 0, tint)
 
 
-@lru_cache(256)
+@language_cache(256)
 def fit(s, maxsize, maxwidth, maxheight):
   for size in range(maxsize, 15, -1):
     parts = lines(s, size, True, maxwidth)
@@ -24,7 +23,7 @@ def fit(s, maxsize, maxwidth, maxheight):
   return size, parts
 
 
-@lru_cache(64)
+@language_cache(64)
 def subtitle(s, width):
   return lines(s, 19, False, width)
 

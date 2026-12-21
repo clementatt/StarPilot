@@ -1,6 +1,6 @@
 """Native styles for the private panel trial. Owners create the interactive controls."""
 
-from functools import lru_cache
+from functools import lru_cache, wraps
 from openpilot.selfdrive.ui.mici.widgets.info import InfoLayoutMici
 from openpilot.starpilot.ui.raylib import rl
 from openpilot.selfdrive.ui.mici.widgets.button import BigButton, GreyBigButton, BigToggle, BigMultiToggle
@@ -8,6 +8,8 @@ from openpilot.system.ui.widgets.scroller import Scroller
 from openpilot.system.ui.widgets.nav_widget import NavWidget
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.system.ui.lib.application import gui_app, FontWeight
+from openpilot.system.ui.lib.display_translation import DisplayText
+from openpilot.system.ui.lib.multilang import multilang, tr, tr_display
 
 from openpilot.system.ui.widgets import Widget
 from .menu_theme import card, page_lines, SURFACE as BASE, LOW as HEADER, MUTED as SECONDARY, ICON_PURPLE, PRESSED, INK
@@ -15,8 +17,48 @@ from .menu_theme import card, page_lines, SURFACE as BASE, LOW as HEADER, MUTED 
 DISABLED = SECONDARY
 
 
-@lru_cache(1024)
+def display(text):
+  """Umbra draws with raylib directly, so translate its text through the display catalog as Label does.
+
+  Owners pass lower-case titles that Umbra shows in sentence case ("change vehicle" as "Change vehicle"), so the
+  owner's lower-case first letter is tried too: exact catalog entries first, then templates. A DisplayText stays as it is."""
+  if isinstance(text, DisplayText):
+    return text
+  return _display(str(text), multilang.language)
+
+
+@lru_cache(2048)
+def _display(text, _language):
+  lowered = text[:1].lower() + text[1:]
+  for candidate in (text, lowered):
+    if isinstance(exact := tr(candidate), DisplayText):
+      return exact
+  translated = tr_display(text)
+  if translated == text and lowered != text and (owner := tr_display(lowered)) != lowered:
+    return DisplayText(owner)
+  return DisplayText(translated)
+
+
+def language_cache(maxsize):
+  """lru_cache for layouts of translated text: entries also depend on the display language and on literal text."""
+  def wrap(function):
+    cached = lru_cache(maxsize)(lambda _language, _kinds, *args: function(*args))
+
+    @wraps(function)
+    def call(*args):
+      return cached(multilang.language, tuple(type(arg) is DisplayText for arg in args), *args)
+
+    call.cache_clear = cached.cache_clear
+    return call
+  return wrap
+
+
 def lines(text, size, bold, width):
+  return _lines(display(text), size, bold, width)
+
+
+@lru_cache(1024)
+def _lines(text, size, bold, width):
   font = gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM)
   result = []
   for paragraph in str(text).splitlines():
@@ -37,7 +79,14 @@ def lines(text, size, bold, width):
       else:
         line = (line + ' ' + word).strip()
     result.append(line)
-  return tuple(result)
+  return tuple(DisplayText(line) for line in result)
+
+
+def source_text(label):
+  """The untranslated text of a native label, which keys Umbra's glyphs."""
+  value = getattr(label, '_text', None)
+  value = value() if callable(value) else value
+  return value if isinstance(value, str) else str(label.text)
 
 
 def row(item):
@@ -60,9 +109,9 @@ def row(item):
 
   def layout():
     nonlocal key, title, value, h, body_size
-    if key == (item.text, item.value):
+    if key == (item.text, item.value, multilang.language):
       return
-    key = (item.text, item.value)
+    key = (item.text, item.value, multilang.language)
     text = " ".join(str(getattr(item, "trial_title", item.text)).split())
     decorated = not getattr(item, 'model_card', False) and bool(text)
     title = lines(text[:1].upper() + text[1:], 29, True, (410 if switch else 455) - (45 if decorated else 0))
@@ -125,12 +174,13 @@ def style(scroller):
         height = max(80, 40 + max(map(len, wrapped)) * 26)
         if item.rect.height != height:
           item.set_rect(rl.Rectangle(left, top, 516, height))
-        for index, (title, parts) in enumerate(zip((item.title1.text, item.title2.text), wrapped, strict=True)):
+        for index, (title, parts) in enumerate(zip((item.title1, item.title2), wrapped, strict=True)):
           x = left + 16 + index * 256
           from .menu_icons import draw_label
 
-          draw_label(title, x, top + 7, 21, ICON_PURPLE)
-          rl.draw_text_ex(gui_app.font(FontWeight.BOLD), title.capitalize(), rl.Vector2(x + 29, top + 7), 21, 0, SECONDARY)
+          # The label's text is translated; its source keeps the English glyph.
+          draw_label(source_text(title), x, top + 7, 21, ICON_PURPLE)
+          rl.draw_text_ex(gui_app.font(FontWeight.BOLD), title.text.capitalize(), rl.Vector2(x + 29, top + 7), 21, 0, SECONDARY)
           for j, part in enumerate(parts):
             rl.draw_text_ex(gui_app.font(FontWeight.MEDIUM), part, rl.Vector2(x, top + 34 + j * 26), 22, 0, rl.WHITE)
 
@@ -366,7 +416,7 @@ class ModelPair(Widget):
         from .menu_icons import draw_label
 
         draw_label(labels[i], x + 14, y + 10, 23, ICON_PURPLE)
-        rl.draw_text_ex(gui_app.font(FontWeight.MEDIUM), labels[i], rl.Vector2(x + 46, y + 11), 21, 0, ICON_PURPLE)
+        rl.draw_text_ex(gui_app.font(FontWeight.MEDIUM), display(labels[i]), rl.Vector2(x + 46, y + 11), 21, 0, ICON_PURPLE)
         for j, s in enumerate(self.names[i]):
           rl.draw_text_ex(gui_app.font(FontWeight.BOLD), s, rl.Vector2(x + 15, y + 44 + 32 * j), 26, 0, rl.WHITE if b.enabled else DISABLED)
 

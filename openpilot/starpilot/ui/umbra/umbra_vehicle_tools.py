@@ -1,6 +1,5 @@
 """Private C4 Vehicle and Developer compositions. The original widgets own each action."""
 
-from functools import lru_cache
 from openpilot.starpilot.ui.raylib import rl
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 from openpilot.system.ui.widgets import Widget
@@ -8,7 +7,7 @@ from openpilot.system.ui.widgets.scroller import Scroller
 from .menu_theme import sized_card, page_lines, INK, LOW, MUTED, ICON_PURPLE, SECONDARY
 from .menu_icons import draw_label
 from .umbra_controls import binary_state, draw_state
-from .menu_rows import lines
+from .menu_rows import display, language_cache, lines
 
 
 def card(r, secondary=False, pressed=False):
@@ -18,14 +17,14 @@ def card(r, secondary=False, pressed=False):
 
 
 def text(s, x, y, size, color=INK, bold=False):
-  rl.draw_text_ex(gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM), str(s), rl.Vector2(x, y), size, 0, color)
+  rl.draw_text_ex(gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM), display(s), rl.Vector2(x, y), size, 0, color)
 
 
 def box(r, x, y, w, h):
   return rl.Rectangle(r.x + x, r.y + y, w, h)
 
 
-@lru_cache(384)
+@language_cache(384)
 def fit(value, width, size, limit):
   while size > 17:
     rows = lines(value, size, True, width)
@@ -47,13 +46,20 @@ def label(control):
   return title.replace('Tesla can ', 'Tesla CAN ').replace(' on tesla ', ' on Tesla ').replace(' aol ', ' AOL ')
 
 
+def caption(control):
+  # The shown title: the owner's text translated before the English casing fixes above, which keep the glyph key.
+  raw = ' '.join(str(getattr(control, 'trial_title', control.text)).split())
+  translated = display(raw)
+  return translated if translated != raw else label(control)
+
+
 def surface(control, r, compact=False):
   ink = INK if control.enabled else MUTED
   card(r, secondary=compact, pressed=control.is_pressed)
   known = binary_state(control)
-  title = label(control)
+  title = caption(control)
   value = ('On' if known else 'Off') if known is not None else str(control.value)
-  draw_label(title, r.x + 12, r.y + 11, 25 if compact else 33, SECONDARY if compact else ICON_PURPLE)
+  draw_label(label(control), r.x + 12, r.y + 11, 25 if compact else 33, SECONDARY if compact else ICON_PURPLE)
   if known is not None:
     draw_state(known, r.x + r.width - 46, r.y + 4, control.enabled)
   if compact:
@@ -106,7 +112,7 @@ class Scene(Widget):
 
           def show_detail(source=c):
             view = ReadingPage()
-            view._scroller.add_widgets([GreyBigButton(label(source), str(source.value))])
+            view._scroller.add_widgets([GreyBigButton(caption(source), str(source.value))])
             gui_app.push_widget(view)
 
           detail.set_click_callback(show_detail)
@@ -124,14 +130,14 @@ class Scene(Widget):
           def control(rr, source=c):
             card(rr, pressed=source.is_pressed)
             draw_label(label(source), rr.x + 13, rr.y + 11, 25, ICON_PURPLE)
-            value = str(source.value).split('·', 1)[0].strip()
+            value = display(str(source.value)).split('·', 1)[0].strip()
             if len(value) > 18:
-              value = value.split()[0]
+              value = value.split()[0] if value.isascii() else value[:9]
             state = binary_state(source)
             if state is not None:
               draw_state(state, rr.x + rr.width - 46, rr.y + 4, source.enabled)
             text(value, rr.x + 47, rr.y + 12, 20, SECONDARY)
-            block(label(source), box(rr, 13, 44, rr.width - 26, rr.height - 48), 26, INK if source.enabled else MUTED)
+            block(caption(source), box(rr, 13, 44, rr.width - 26, rr.height - 48), 26, INK if source.enabled else MUTED)
 
           c._render = control
         else:
@@ -145,7 +151,8 @@ class Scene(Widget):
     card(r, True, c.is_pressed)
     draw_label('change vehicle', r.x + 15, r.y + 18, 38, SECONDARY if c.enabled else MUTED)
     block('Change vehicle', box(r, 16, 74, 174, 76), 31, INK if c.enabled else MUTED)
-    block('Applies ' + effective.value, box(r, 16, 164, 171, 45), 17, MUTED)
+    # Whole sentences, so each translates on its own.
+    block('Applies after next start' if effective.value == 'after next start' else 'Applies ' + effective.value, box(r, 16, 164, 171, 45), 17, MUTED)
 
   def _render(self, r):
     if self.kind == 'identity':
@@ -237,12 +244,12 @@ def directory(page, heading, icon):
   info = items[0] if items and type(items[0]).__name__ == 'GreyBigButton' else None
   results = items[1:] if info else items
   for button in results:
-    h = max(65, 12 + len(lines(label(button), 21, True, 304)) * 24 + (24 if button.value else 0))
+    h = max(65, 12 + len(lines(caption(button), 21, True, 304)) * 24 + (24 if button.value else 0))
     button.set_rect(rl.Rectangle(0, 0, 343, h))
 
     def paint(rr, c=button):
       card(rr, secondary=True, pressed=c.is_pressed)
-      block(label(c), box(rr, 11, 6, rr.width - 39, rr.height - (31 if c.value else 12)), 23, INK if c.enabled else MUTED)
+      block(caption(c), box(rr, 11, 6, rr.width - 39, rr.height - (31 if c.value else 12)), 23, INK if c.enabled else MUTED)
       if c.value:
         text(c.value, rr.x + 11, rr.y + rr.height - 26, 17, MUTED)
       if c.enabled:

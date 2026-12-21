@@ -836,7 +836,8 @@ export const SoftwarePage = {
             <span v-if="stagedDownloadAt">{{ data.updater.lastCheckedAt ? ' · ' : '' }}Downloaded {{ reported(stagedDownloadAt) }}</span>
           </p>
           <p v-if="operations?.preparedCommit && operations.preparedCommit !== data?.installed.commit" class="gx-note">
-            <a v-if="repositoryUrl" class="gx-link" :href="repositoryUrl + '/commit/' + operations.preparedCommit" target="_blank" rel="noopener noreferrer" title="View commit on GitHub">{{ shortCommit(operations.preparedCommit) }}</a><span v-else>{{ shortCommit(operations.preparedCommit) }}</span> is saved for offline installation. Select it below to install.
+            <span>{{ shortCommit(operations.preparedCommit) + ' is saved for offline installation. Select it below to install.' }}</span>
+            <a v-if="repositoryUrl" class="gx-link" :href="repositoryUrl + '/commit/' + operations.preparedCommit" target="_blank" rel="noopener noreferrer" title="View commit on GitHub" aria-label="View commit on GitHub"><i class="bi bi-github" aria-hidden="true"></i></a>
           </p>
           <GalaxySettingRow v-if="operations?.automaticDownloads !== undefined" class="gx-row--borderless"
             :row="switchRow('Automatic updates', operations.automaticDownloads, 'Download and install while parked. Restarts automatically.')"

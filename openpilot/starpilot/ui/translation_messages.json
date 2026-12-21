@@ -44422,6 +44422,4814 @@
       "refs": [
         "openpilot/starpilot/galaxy/web/js/software-status.js"
       ]
+    },
+    {
+      "source": "Away from the comma's network, video goes through your Cloudflare relay. Set it up on the Live Camera page.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py",
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Away from the comma's network, video needs your Cloudflare relay.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Choose a supported camera",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Cloudflare has no TURN key with that ID. Check the TURN key ID.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Cloudflare refused the API token. Copy it again from your TURN key.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Cloudflare returned no relay servers",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Couldn't reach Cloudflare. Check the comma's internet connection.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Cloudflare answered {}. Try again shortly.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Enter the TURN key ID and API token",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Getting relay credentials from Cloudflare. Try again in a few seconds.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Save a TURN key first",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "That API token looks wrong. Paste the whole token shown when you created the key.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "That TURN key ID looks wrong. It is the long ID shown for your TURN key.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "The browser sent an invalid video offer",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "The camera stream could not start. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py",
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The saved relay key is unreadable. Save it again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "This month's free relay allowance is used. Away from the comma's network, video is off until the 1st.",
+      "refs": [
+        "openpilot/starpilot/galaxy/live_camera.py"
+      ]
+    },
+    {
+      "source": "Footage is unavailable. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "Footage offset is past the end",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "Invalid recording identity",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "The browser sent an invalid replay offer",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "The comma could not prepare the video connection. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "The comma is preparing other footage. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "The recording changed. Refresh the route.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py",
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "This camera is not saved for this segment.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "This camera recording format is unsupported.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "Replay is unavailable. Refresh before trying again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_channel.py"
+      ]
+    },
+    {
+      "source": "Invalid replay query",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_http.py"
+      ]
+    },
+    {
+      "source": "Invalid replay media identity",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_http.py"
+      ]
+    },
+    {
+      "source": "Invalid replay session",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_http.py"
+      ]
+    },
+    {
+      "source": "Invalid replay client",
+      "refs": [
+        "openpilot/starpilot/galaxy/replay_http.py"
+      ]
+    },
+    {
+      "source": "Could not queue the segment review",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Segment review requires a local Galaxy connection",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Route video and files require a local Galaxy connection",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Restart reminders are unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Invalid live camera request",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Invalid navigation request",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Invalid replay video request",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Live camera is unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Replay video is unavailable. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Turn on Alpha Longitudinal before changing turn slowdown distance.",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Turn the vehicle off to watch the cameras",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Lock doors",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Unlock doors",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Security key",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Driving model (external GPU)",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py"
+      ]
+    },
+    {
+      "source": "Model selected for the next drive",
+      "refs": [
+        "openpilot/starpilot/galaxy/server.py",
+        "openpilot/starpilot/models/manager.py"
+      ]
+    },
+    {
+      "source": "Footage could not load. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/camera-viewer.js",
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Footage loads from the comma, directly or through your Cloudflare relay.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/camera-viewer.js"
+      ]
+    },
+    {
+      "source": "Loading footage · {}%",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/camera-viewer.js"
+      ]
+    },
+    {
+      "source": "Loading footage…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/camera-viewer.js"
+      ]
+    },
+    {
+      "source": "Play footage",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/camera-viewer.js"
+      ]
+    },
+    {
+      "source": "Relay settings",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/camera-viewer.js",
+        "openpilot/starpilot/galaxy/web/js/record-history.js",
+        "openpilot/starpilot/galaxy/web/js/replay.js"
+      ]
+    },
+    {
+      "source": "Footage stopped arriving. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Replay video closed.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Replay video could not connect. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Replay video disconnected. Retry the video.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Replay video sent an invalid message.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "This month's free relay allowance is used. Route video works again on the 1st, or on the comma's network.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Video couldn't connect. Join the comma's network or check your relay settings.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Video is unavailable.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/replay-channel.js"
+      ]
+    },
+    {
+      "source": "Live Camera",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Live camera",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Live road camera",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Live wide camera",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "API token",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "TURN key ID",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "About the relay and its cost",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Always use the relay",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "For testing the Cloudflare relay from home.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Check again",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js",
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Check and save",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Checking video connection…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js",
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Checking with Cloudflare…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Cloudflare accepted the saved key.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Cloudflare relay",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Needed away from home",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Couldn't check the video connection. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Couldn't reach the Cloudflare relay. Check your connection and try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Direct over the network",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Through your Cloudflare relay",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Join your comma’s network or set up a Cloudflare relay below to watch remotely.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Open TURN Server in Cloudflare",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Press Watch live to start",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Watch live",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Watch again",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Starting the camera…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Stream ended",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Streams stop after five minutes. The vehicle must be off.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Turn the vehicle off to watch the cameras.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The live camera is available on the connected device.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The live camera is unavailable.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The live camera could not start.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The live camera could not start: {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The camera connection timed out. Check the comma’s network and try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The video couldn't connect on the comma's network. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The video couldn't connect through the relay. Check that the comma has internet and try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The comma didn't answer. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The comma took too long to answer. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The relay could not be saved.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The relay is unavailable.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Save a working Cloudflare relay first.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Saved. Cloudflare accepted the key and it's stored on your comma.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Relay removed.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Relay unavailable: {label}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Saved on this comma",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "key {name}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Relayed this month",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Relay data used this month",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "{} of {} GB",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Resets on the 1st. The relay stops before Cloudflare would bill.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Free allowance used. Viewing away from home is off until the 1st; the comma's network still works.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Replace",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Removing…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The comma stops at 99.8% of Cloudflare's free allowance.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Where the video goes",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Galaxy's remote link only carries the small setup message. The video itself is encrypted end to end between the comma and this browser.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "On the same network, video goes directly between your browser and the comma. Away from that network, video requires your Cloudflare relay.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The relay runs on your own Cloudflare account, never through the Galaxy tunnel or a StarPilot server. Nobody else, including StarPilot, can watch or reach your cameras through it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Set up your Cloudflare relay",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Sign up free at Cloudflare, or sign in if you already have one. No website or domain is needed.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Open TURN Server.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Go to Realtime → TURN Server. If Cloudflare asks which account to use, pick yours.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Activate Realtime if asked.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The first time, Cloudflare shows “Activate Cloudflare Realtime”. It's a $0 plan: finish it, then press “Continue to Realtime”. Galaxy stops the relay before the free allowance runs out, so you won't be billed. Closing that window after it says “Purchase complete” is fine.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Create a TURN key.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Give it any name, such as comma. Cloudflare then shows the “TURN key ID” and the “API token”.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Copy both now.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The API token is shown only once. If you lose it, create a new key.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Paste both below and press “Check and save”. The card then shows “Saved”.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Galaxy keeps the API token on your comma and never shows it again. Each stream gets its own short-lived relay login.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Everything you watch away from the comma's network goes through the relay: live video, route footage and replays. Cloudflare's Realtime plan costs $0 and includes 1,000 GB of relayed data each month. Only data past that is billed, at about $0.05 per GB.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Galaxy counts what this comma sends through the relay, with a little extra for Cloudflare's overhead, and stops relaying at 998 GB until the 1st of next month (UTC). Live video, route footage and replays share this count. Viewing on the comma's network never counts. An hour of live video is roughly 1 GB; replays use a little more, and a minute of full-quality footage is about 37 MB.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "The count is for this comma only. If you use the same Cloudflare account for anything else, give this comma its own account or watch Cloudflare's usage page.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/live-camera.js"
+      ]
+    },
+    {
+      "source": "Keeps turn-by-turn as the turn icon on the comma screen until a turn, maneuver or lane change is coming up.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Encourages End to End to always reach the set speed.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Ignores speed limits below this speed when detected by the camera. Off accepts all detected speeds.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Turns the wheel red when the car reports its brake lights are on. Replaces acceleration colors.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Turns off the screen after this many minutes without a touch, an engagement change, or a new alert.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Keeps the road camera colors at the fully engaged grade in every on-road driving state.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Chimes once for a vehicle in the blind spot on the side you’re signaling toward.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/ui/sounds_owner.py"
+      ]
+    },
+    {
+      "source": "Chimes once when signaling toward an occupied blind spot with steering assistance off or paused. Works independently of Loud Blindspot Alert.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/ui/sounds_owner.py"
+      ]
+    },
+    {
+      "source": "Sets the starting volume of immediate warnings. 0% mutes soft-disable sounds. Emergency warnings remain audible.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Sets the starting volume of soft warnings. 0% mutes soft-disable sounds. Emergency warnings remain audible.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Shows a warning when a vehicle is detected in the selected window areas.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Higher values may reduce false warnings but can miss some vehicles.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Sets how long a vehicle must be detected before a warning appears. Longer waits may reduce false warnings.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Annotate the window areas where the camera should look for vehicles.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Turns off visual spot monitoring and clears the selected window areas.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Restores the saved stop settings to defaults.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Lets Enhanced Stops use model-predicted stops at traffic lights.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "Starts the comma when the Tesla powers up, including for climate control or accessory power.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "With Alpha Longitudinal enabled, StarPilot takes over acceleration and braking from Traffic-Aware Cruise Control. In End to End, it can also slow for bends and try to stop at red lights and stop signs.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "This enables Driving Modes, Driving Personalities, Speed Limit Controller and Curve Speed Controller.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "This enables Driving Modes, Driving Personalities, Speed Limit Controller, Curve Speed Controller and Sync dashboard set speed (with the CAN add-on cable).",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "StarPilot may accelerate or brake unexpectedly. It may brake too late for a bend or fail to stop for traffic, red lights or stop signs.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Tesla's automatic emergency braking should still work. Do not rely on it or other safety features to prevent a collision.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py",
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Turn on Alpha Longitudinal from the next car start?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Turn off Alpha Longitudinal from the next car start? Traffic-Aware Cruise Control will control the speed again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Start the comma when the Tesla powers up, from the next comma restart?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Start the comma only when you press the brake, from the next comma restart?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Available after the next car start.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "An optional cable that is not an official comma part. It lets you assign actions to the right scroll wheel, the right stalk and a three-finger tap on the Tesla's screen. With Alpha Longitudinal on, the comma can also set the speed on the Tesla's dashboard, so Speed Limit Controller can change your set speed.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Fitting the cable",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "The seller supports left-hand-drive Model 3 and Model Y with HW3 or HW4 only. See the install guide for the harness and right A-pillar connections. Detection runs at car startup.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Sync dashboard set speed",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "StarPilot sets the Tesla's cruise speed to match its own. The dashboard can take a second or two to catch up. Use the same speed units on the Tesla and the comma.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Alpha Longitudinal is saved on but inactive. Check again at the next car start.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Needs Alpha Longitudinal turned on.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py",
+        "openpilot/starpilot/ui/tesla_set_speed_feature.py"
+      ]
+    },
+    {
+      "source": "From the next car start, braking also stops steering assistance.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "With this off, Always On Lateral can keep steering when you brake.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Light steering input adjusts the assisted steering angle.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "A firm turn disengages StarPilot. Applies from the next car start.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Hardware",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Wake comma with Tesla",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Enable Tesla Co-op Steering the next time the car starts?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Disable Tesla Co-op Steering the next time the car starts?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Stop Always On Lateral when braking from the next car start?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Allow Always On Lateral to keep steering during braking from the next car start?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Use StarPilot's set speed for Tesla cruise control?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Use the Tesla's cruise speed as StarPilot's set speed?",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_vehicle_text.py"
+      ]
+    },
+    {
+      "source": "Always On Lateral on/off pauses or resumes steering when Always On Lateral is enabled. Assigning or removing it takes effect at the next car start.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "The tap still controls steering for this drive. Your new choice applies at the next car start.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Nudge left",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Nudge right",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Hold left",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Hold right",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Half press",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Full press",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Three-finger tap",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Right Scroll Wheel",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Right stalk",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Tesla touchscreen",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Saved action no longer available",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Saved choices can't be read",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Tap the Tesla's touchscreen with three fingers.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "The Tesla uses these to set its following distance. StarPilot sets its own following distance, so the 1 to 7 distance the Tesla's screen shows when you use them has no effect.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "The Tesla uses these to set its following distance.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "These only work while cruise control is already on. With cruise off, a short pull starts cruise control instead. Holding the stalk down selects the dashboard speed limit.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "These only work while cruise control is already on. With cruise off, a short pull starts cruise control instead. Holding the stalk down sets the Tesla's cruise speed to the limit the Tesla detects. With Speed Limit Controller and Sync dashboard set speed on, StarPilot's limit plus offset replaces it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Turn on Sync dashboard set speed in Vehicle Settings to use this action.",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Speed Limit Controller on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Show speed limit signs on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Confirm limits: next choice",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Lane Centering on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Lane Centering pause on signal on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Curve Speed Controller on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Curve Speed Controller pause while following on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Show Curve status on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Enable Always On Lateral setting on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Custom Following and Jerk on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Driver Camera on Reverse on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Use StarPilot Widgets on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Lead Indicator on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Lead Info: next choice",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "C4 amber signal border on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "C4 red blind-spot border on/off",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Camera View: next choice",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "{label}: set speed",
+      "refs": [
+        "openpilot/starpilot/galaxy/tesla_controls.py"
+      ]
+    },
+    {
+      "source": "Feet off both pedals",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Press the accelerator fully",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Comma Pedal",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Calibrate Pedal",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "CALIBRATE",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Calibrate Comma Pedal",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibration is not available for this car.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibrated",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Not detected (calibrated)",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Recalibrate: scale out of range",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Needs calibration (last try failed)",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Needs calibration",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Cannot calibrate",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Timed out",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The car moved",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibration saved",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Failed",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibration was not saved",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Waiting for the Comma Pedal",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Step 1 of 2",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Step 2 of 2",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Keep your foot off the accelerator and brake pedals",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Press the accelerator pedal fully once, then let go",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Guided calibration. Put the car in Park with the ignition on. Keep your foot off the accelerator and brake pedals, then follow the screen. Cancel leaves the current calibration unchanged.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py",
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Put the car in Park with the ignition on. Keep your foot off the accelerator and brake pedals. Keep the car stopped for the whole calibration.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Step 1: Keep your foot off the accelerator and brake pedals. openpilot waits until the pedal reading is steady and the car sees no input. This takes about two seconds.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Step 2: Press the accelerator pedal fully once, slowly, all the way down, then let go. A small twitch is ignored.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "openpilot saves the new calibration only if the reading is sensible. If it is not, nothing is changed and you can try again.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Cancel, running out of time ({} seconds), the car moving, or leaving the screen all leave your current calibration exactly as it was. Pedal longitudinal needs a calibrated pedal.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Put the car in Park first. Calibration only runs while the car is stopped.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The Comma Pedal is not being heard. Turn the car on in Park with the pedal connected, then try again. Pedal CAN bus 2 is the usual install.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "No complete calibration in {} seconds",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Nothing was changed. Your previous calibration is still in use.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibration was cancelled for safety and nothing was changed. Put the car in Park and try again.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The Comma Pedal is ready for openpilot to control your speed.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Pedal scale: {} (1.000 = no adjustment)",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The calibration check failed.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Your previous calibration was not changed.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The pedal is not being heard right now. Check its connection. {} s left.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Press the accelerator pedal slowly all the way down, then let go. {} s left.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Keep your foot off the accelerator and brake pedals until the check mark appears. {} s left.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The accelerator was not pressed all the way down. Press it slowly to the floor, then let go and try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The car saw the accelerator before the pedal interceptor reading moved. Check the wiring and try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibration runs only in Park with the car stopped. Put the car in Park and try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The pedal interceptor is not being heard on its CAN bus. Check the bus setting and the wiring, then try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The saved pedal CAN bus setting is invalid. Set it to Bus 2 (or Bus 0) and try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The calibration could not be saved. Try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The calibration could not be saved and the old one could not be cleared. Set Pedal calibration to Not set and keep the pedal off.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Calibration took longer than 90 seconds. Try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The accelerator pedal barely moved. Press it fully, check the wiring and try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Pedal scale {} is out of range ({} to {}). Check the wiring and try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "The measured calibration would be refused at startup ({}). Try again.",
+      "refs": [
+        "openpilot/starpilot/car/tesla/pedal_capture.py",
+        "openpilot/starpilot/ui/preap_pedal_cal.py"
+      ]
+    },
+    {
+      "source": "Pedal setup",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Bosch Radar",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The guided calibration is running.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Not calibrated",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Detected on bus {}",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Last seen on bus {}",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The pedal is detected when the car is on and its 0x552 feedback is heard.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Factor {} / zero {}",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pedal-less Adaptive Cruise",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pre-AP only. Regen slowing only. Driver handles braking. Applies after restart.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pedal CAN bus, adaptive acceleration and the saved calibration.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Retrofit radar: on/off, donor car, mounting offset and orientation.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Dashcam only",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pedal cruise",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "openpilot steers and drives the pedal interceptor.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pedal-less ACC",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "openpilot steers and slows with regen through the car's cruise; the driver brakes.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Steering, stock cruise",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "openpilot steers; speed stays with the car's own cruise.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pre-AP status",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Change this on the device screen. Pedal and radar hardware setup is device-only (as NAP).",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Vehicle Selection is set to a fixed car. Set it to Auto: this car must be identified from its CAN traffic.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The saved radar settings are invalid. Repair them in Bosch Radar below.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "This setup was not accepted. The startup log record tesla_preap_pedal_calibration has details.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The pedal is on but its saved calibration is not usable (see Comma Pedal). Calibrate it or turn the Pedal Interceptor off.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Radar mounted upside down",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pedal Interceptor",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Unreadable saved settings",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Off (calibrate the pedal first)",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Bus 0",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Bus 2",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Pedal CAN bus",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Saved calibration not usable",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Saved calibration",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Adaptive acceleration",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Turn on only if a Tesla Bosch radar is fitted on the radar bus. Radar leads then feed openpilot. If the radar reports a fault or stops answering, openpilot will not engage and shows an alert. Parked hardware setup. Applies after restart.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. At most 2 m either way.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Shows the radar live: its tracks on a plot and in a table, its fault lamps, and whether it refuses this car. Use it to check the radar is working and aligned. Read only; openpilot keeps running.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The car the radar came from (BogPilot's Radar Donor Type, default pre-facelift). It is sent to the radar as its mounting position; if it does not match, the radar can refuse the car and openpilot then follows camera leads only. Parked hardware setup. Applies after restart.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The steering rack of the car the radar came from (NAP's Donor EPAS Type, default Bosch L538). It is sent to the radar with its position. Parked hardware setup. Applies after restart.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "The VIN of the car the radar came from, if the radar reports a VIN fault. The radar then sees that VIN instead of this car's. Leave it empty for a radar from this car. Typed with the car off; stored on the device only, never in the logs. Parked hardware setup. Applies after restart.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Reads the VIN stored in the radar and saves it as the donor VIN. Read only: nothing is written to the radar. Runs with the car on and parked, never while engaged; the first read after setting up the radar waits for the next car start.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. Mirrors radar left/right (NAP).",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Turn on only if the radar keeps reporting a hardware fault while it works. openpilot can then engage, but radar points stay out of speed control: it follows camera leads and shows the radar-not-ready warning. Other radar faults are unchanged. Parked hardware setup. Applies after restart.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. Openpilot drives the pedal; needs a usable calibration.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. Turn on after calibrating the pedal.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. The interceptor's bus (normally 2).",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. Measured from this pedal (Calibrate Pedal). \"Not set\" clears it and turns the pedal off.",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Parked hardware setup. Applies after restart. Pedal cruise only (NAP).",
+      "refs": [
+        "openpilot/starpilot/ui/preap_radar_feature.py"
+      ]
+    },
+    {
+      "source": "Alpha Long Required",
+      "refs": [
+        "openpilot/starpilot/galaxy/settings.py",
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js",
+        "openpilot/starpilot/galaxy/web/js/favorites.js",
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js",
+        "openpilot/starpilot/galaxy/web/js/navigation.js"
+      ]
+    },
+    {
+      "source": "CAN Cable Required",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js",
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js"
+      ]
+    },
+    {
+      "source": "These settings require Alpha Longitudinal. If you’ve already turned it on, it takes effect at the next car start. If they stay locked after that, StarPilot can’t control speed on this car with its current setup.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "This setting requires Alpha Longitudinal. If you’ve already turned it on, it takes effect at the next car start. If it stays locked after that, StarPilot can’t control speed on this car with its current setup.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "The Tesla CAN add-on cable was not detected when the car last started, so settings with a lock have no effect. The Vehicle page says what the cable does and how to fit it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "The Tesla CAN add-on cable was not detected when the car last started, so this has no effect. The Vehicle page says what the cable does and how to fit it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "This will switch Galaxy to Advanced view.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "Go to Alpha Longitudinal",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "Go to the cable",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "Could not open Advanced settings. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "Could not open Vehicle Settings. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/alpha-why.js"
+      ]
+    },
+    {
+      "source": "Try Reconnecting Now",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/index.html"
+      ]
+    },
+    {
+      "source": "Still opening Galaxy…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/boot.js"
+      ]
+    },
+    {
+      "source": "Retrying Galaxy…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/boot.js"
+      ]
+    },
+    {
+      "source": "Reconnecting to drive history…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/drive-stats.js"
+      ]
+    },
+    {
+      "source": "Drive history change timed out. Checking saved status…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/drive-stats.js"
+      ]
+    },
+    {
+      "source": "Drive history could not be updated. Checking saved status…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/drive-stats.js"
+      ]
+    },
+    {
+      "source": "Drive history is unavailable. Reconnecting automatically…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/drive-stats.js"
+      ]
+    },
+    {
+      "source": "Saving timed out. Checking saved Quick Select automatically…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/favorites.js"
+      ]
+    },
+    {
+      "source": "Reading Quick Select timed out. Reconnecting automatically…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/favorites.js"
+      ]
+    },
+    {
+      "source": "Restored setup",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/flm.js"
+      ]
+    },
+    {
+      "source": "Saved setup",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/flm.js"
+      ]
+    },
+    {
+      "source": "Drive completed {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/flm.js"
+      ]
+    },
+    {
+      "source": "Advanced control",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js"
+      ]
+    },
+    {
+      "source": "{label}: Alpha Long Required. Show why",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js"
+      ]
+    },
+    {
+      "source": "{label}: CAN Cable Required. Show why",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js"
+      ]
+    },
+    {
+      "source": "Alpha Long Required: show why",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js"
+      ]
+    },
+    {
+      "source": "CAN Cable Required: show why",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/galaxy-setting-row.js"
+      ]
+    },
+    {
+      "source": "Selected model:",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/home.js"
+      ]
+    },
+    {
+      "source": "Waiting for the driving process to report its loaded model.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/home.js"
+      ]
+    },
+    {
+      "source": "Big (comma 3X)",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Small (comma four)",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Layout file is too large or unreadable.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Layout file is not valid JSON.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Choose a StarPilot layout file.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Layout file checksum does not match.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "This is a {label} layout. It can only be imported into that editor.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "This layout was made for a {} × {} screen. This StarPort screen is {} × {}.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "This layout file is damaged.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "This layout does not fit this screen.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Not in this file, left off: {}.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Not in this StarPilot version, skipped: {}.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "Position or size no longer fits, left off: {}.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-backup.js"
+      ]
+    },
+    {
+      "source": "General preview",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "General preview (all widgets)",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Traffic light",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "New limit",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Confirm limit",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Equal limits",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Accelerator",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Speed override",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Limit unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js"
+      ]
+    },
+    {
+      "source": "Slowing Down",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js",
+        "openpilot/starpilot/ui/onroad.py"
+      ]
+    },
+    {
+      "source": "Speed Control Only",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js",
+        "openpilot/starpilot/ui/onroad.py"
+      ]
+    },
+    {
+      "source": "Cruising",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/layout-preview.js",
+        "openpilot/starpilot/ui/onroad.py"
+      ]
+    },
+    {
+      "source": "Saving timed out. Your edits are kept here while Galaxy checks the saved layout.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Reading colors and layouts timed out. Reconnecting automatically…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Edit everything",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Preview driving scenario",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Preview Automatic End to End scenario",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Preview speed limit scenario",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "StarPort layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Small layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Big layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "{label} is hidden in this scenario. Choose General preview to arrange it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Show {label} in this preview only",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Hide {label} in this preview only",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "{label} layout exported.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "{label} layout imported into your draft. Save to apply it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Could not export the layout.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Layout file is too large.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Could not import the layout.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Show Lead Indicator",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Lead readout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Speed Control",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout.js"
+      ]
+    },
+    {
+      "source": "Export layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Import layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Choose layout file",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Auto hide the widget bar",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Adjusting {label}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "{label} preview",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Scenarios only preview your one {label}. They aren't separate layouts.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Shift into Park to see the comma screen preview.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "General preview · Pick a scenario above to test {label} on the road.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Pick a scenario above to test {label} on the road.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "One scenario · Edits your whole layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "One scenario",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Edits your whole layout",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "General preview shows samples of all enabled widgets together. Scenarios hide widgets that would be absent, and the eyes follow the scenario. Eye changes stay with that scenario; your General preview eyes are remembered.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "The stopped timer appears in General preview and Stopped timer. Turn off editing aids to see the screen without outlines and guides.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Drag ⠿ to reorder. The top row is in front, and alerts stay above all widgets. Each Adj Spot Camera can be locked to the front; unlock it to move widgets above.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "The eyes follow the chosen scenario. Choose General preview to arrange every enabled widget. Hiding a widget with the eye affects only this scenario's preview.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "This widget is hidden in this scenario.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Edit in General preview",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Map orientation",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Heading Up",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "North Up",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "North Up keeps street names upright and turns only the car marker. Heading Up turns the map so travel is toward the top.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Only when needed",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Show only the turn icon between turns, and pop out when a turn, maneuver or lane change is coming up.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Speed and MAX display",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js"
+      ]
+    },
+    {
+      "source": "Light wheel with brake lights",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/onroad-layout-template.js",
+        "openpilot/starpilot/ui/appearance_owner.py"
+      ]
+    },
+    {
+      "source": "Adj Spot Camera crop editor",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/pip.js"
+      ]
+    },
+    {
+      "source": "Log report type",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/log-help.js"
+      ]
+    },
+    {
+      "source": "Sending logs is unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/log-help.js"
+      ]
+    },
+    {
+      "source": "Built on the Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Already on the comma",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "The Jetson downloads it if it doesn't have it",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Connecting to Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Jetson downloading",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Download stalled",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Sending to Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Building",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Building on Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Loading on Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "{} of {} MB",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Use on Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Jetlink's model list isn't on the comma yet. It downloads when Jetlink is on and the comma is online.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Models a Jetson can run over Jetlink. The comma copies the one you pick to the Jetson, which builds it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Models a Jetson can run over Jetlink. Turn on Jetlink above to use one.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Models built for Chestnut.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Models built for Chestnut. No Chestnut is detected; downloads are kept for later.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Active on Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Big model hardware",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Upstream Master",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Appeared on upstream openpilot master. This does not imply a stable release or endorsement.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Single model only",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Model pairs run both models on the comma or Chestnut; Jetlink runs one model on the Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Download required",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Turn slowdown distance. Alpha Long Required. Show why",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/navigation.js"
+      ]
+    },
+    {
+      "source": "Saved at {}%",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/navigation.js"
+      ]
+    },
+    {
+      "source": "Turn slowdown distance is unavailable. Reconnecting…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/navigation.js"
+      ]
+    },
+    {
+      "source": "Internet from Android app",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/networks.js"
+      ]
+    },
+    {
+      "source": "Waiting to confirm the offline map change…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/offline-road-maps.js"
+      ]
+    },
+    {
+      "source": "Reconnecting to offline maps…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/offline-road-maps.js"
+      ]
+    },
+    {
+      "source": "Footage and replays work on the comma's network. Set up a Cloudflare relay to watch from elsewhere.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/record-history.js"
+      ]
+    },
+    {
+      "source": "Set up your free Cloudflare relay to watch footage and replays when you're away from the comma.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/record-history.js"
+      ]
+    },
+    {
+      "source": "Set up relay",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/record-history.js",
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "This month's free relay allowance is used. Footage and replays work on the comma's network until the 1st.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/record-history.js"
+      ]
+    },
+    {
+      "source": "Away from home, footage and replays use your Cloudflare relay",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/record-history.js"
+      ]
+    },
+    {
+      "source": "{} relayed this month, shared with Live Camera.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/record-history.js"
+      ]
+    },
+    {
+      "source": "Restart car to apply settings:",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Applies at the next car start",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Restart comma to apply settings:",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "The comma has not restarted. Try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Sign in to Galaxy again to restart the comma.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Galaxy lost the connection. Check whether the comma is restarting before trying again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Restart requested. Galaxy will reconnect when the comma is back online.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Park and switch the comma to Offroad to restart it.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Waiting for the comma to confirm Offroad status…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Requesting restart…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Restart comma",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Restart the comma?",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/restart-needs.js"
+      ]
+    },
+    {
+      "source": "Join your comma's network or set up a Cloudflare relay to watch remotely.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Couldn't check the video connection.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "For exports and downloads, open Galaxy on your comma’s local network.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "FLM segment review",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Check steering in segment {} while parked. Suggestions appear here.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Analyze segment {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Analyzing",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Segment suggestions",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "No steering suggestions for this segment",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Recorded model selection",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Log downloads and segment actions are on the comma's network.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Motion & alarm notifications",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Notify when parked motion or an alarm is detected. Events and photos are still saved when off.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Low battery notifications",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Notify before the car battery reaches the power cutoff. Low-battery events are still saved when off.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Receive new locally recorded Sentry events. Notification settings never stop events from being saved.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Notification alert types",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Alert types",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry-notifications.js"
+      ]
+    },
+    {
+      "source": "Motion",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Low battery",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Alarm at {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Motion at {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Selfie at {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Low battery at {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "just now",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{}m ago",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{}h ago",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{}d ago",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Events ({})",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Review parked events, configure motion monitoring, and choose what sends notifications.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Sentry views",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Older event date",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Newer event date",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "All dates",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{} event",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{} events",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{} event on {date}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{} events on {date}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Previous month",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Next month",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Show all dates",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Events on {date} by time of day",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "No events on this date",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Event type",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "All ({})",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{} shown",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "at least {} stored",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{} stored",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Delete All ({})",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "No motion events yet. Events appear here when Sentry detects motion while parked.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "No matching events.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "No matching events on {date}.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Show {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Motion event images",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Delete {label} event",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Expand {label} photo",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Expand",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Show {label} camera",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Cabin camera at {label} event",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Road camera at {label} event",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Battery {} V, turns off at {} V",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Camera for {label} event",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Cabin + Road",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Road + Cabin",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "No photo",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Event {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "{label} camera, full frame",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Timestamps use the device clock and may be inaccurate.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Adjust alert and chime volumes. Test alert plays on your comma while offroad; Auto previews a quiet-cabin starting level. 0% mutes soft-disable sounds. Emergency warnings remain audible.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Brightness, screen sleep, and interaction timing.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Vehicle not identified yet.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "You can choose a vehicle manually below while offroad.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Turn on the car and wait for fingerprinting; vehicle-specific settings will then appear here.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Simple",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Switch to Simple",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Switch to Advanced",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Settings mode",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/settings.js"
+      ]
+    },
+    {
+      "source": "Fetch",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Verify",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Finalize",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Step {} of {}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Stalled — still working",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "~{}s left",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "~{}m left",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "~{}m {}s left",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Checking for new versions",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Fetching version metadata…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Waiting for the device to confirm the last action…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Reconnecting to the updater…",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Update controls are unavailable until the device confirms it is parked.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "The last update check could not be confirmed. Check for updates again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Downloaded {label}",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "{} is saved for offline installation. Select it below to install.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Open your car’s Bluetooth pairing screen, then tap Pair car.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport-guided.js"
+      ]
+    },
+    {
+      "source": "Pair car",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport-guided.js",
+        "openpilot/starpilot/galaxy/web/js/starport.js"
+      ]
+    },
+    {
+      "source": "Your car needs to be paired too",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport-guided.js"
+      ]
+    },
+    {
+      "source": "Car (optional)",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport.js"
+      ]
+    },
+    {
+      "source": "Only if your car keeps its own screen: open its Bluetooth pairing screen, then tap Pair car.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport.js"
+      ]
+    },
+    {
+      "source": "(AAWireless or Motorola MA1): choose Wireless adapter above, put the adapter in pairing mode and pair it here. Adapter names often look like AndroidAuto-XXXX. If the car keeps its own screen, open the car’s Bluetooth pairing screen and tap Pair car.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport.js"
+      ]
+    },
+    {
+      "source": "Send StarPort logs",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport-logs.js"
+      ]
+    },
+    {
+      "source": "Sending StarPort logs is unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/starport-logs.js"
+      ]
+    },
+    {
+      "source": "Held on screen",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/uniden.js"
+      ]
+    },
+    {
+      "source": "Uniden settings pages",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/uniden.js"
+      ]
+    },
+    {
+      "source": "Events",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/sentry.js"
+      ]
+    },
+    {
+      "source": "Bluetooth is busy. Wait for the current operation to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Bluetooth is unavailable. Wait for the service and try again.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Bluetooth support is not installed on this device.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Cannot read Bluetooth power. Reopen settings and try again.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Checking Bluetooth. Wait for the adapter status and try again.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Finish or cancel the current pairing before changing Bluetooth.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "No Bluetooth adapter detected. Check the adapter and try again.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "This option is unavailable. Check its requirements in Settings.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad before changing this setting.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to change Bluetooth.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Turn on Bluetooth before connecting a device.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Waiting for Offroad status. Try again once the car is off.",
+      "refs": [
+        "openpilot/starpilot/ui/disabled_feedback.py"
+      ]
+    },
+    {
+      "source": "Model action unavailable. Check compatibility and refresh the catalog.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "No missing models are available to download. Refresh the catalog to check again.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "Select a different model and restart before deleting the active model.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "This model is already active.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "Turn off Model Randomizer to choose a model.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to change this model setting.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "Wait for the current model download to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "Model Catalog",
+      "refs": [
+        "openpilot/starpilot/ui/models_state.py"
+      ]
+    },
+    {
+      "source": "Automatic End-to-End",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "End To End",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Drive journal",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "COMMA CONNECT",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "NETWORK",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "TEMPERATURE",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "THIS WEEK",
+      "refs": [
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Mon",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Tue",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Wed",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Thu",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Fri",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Sat",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Sun",
+      "refs": [
+        "openpilot/starpilot/ui/home_stats_source.py",
+        "openpilot/starpilot/ui/nightfall.py"
+      ]
+    },
+    {
+      "source": "Model library",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py",
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Reading catalog…",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Model storage unavailable",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Permission denied · Check model folder access",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Model downloads require confirmed offroad status",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Small models only",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Include Chestnut (external GPU)",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Download models",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Delete {}? Its downloaded files are removed.",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Download Chestnut models? They need an external GPU to run.",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Waiting to confirm offroad status",
+      "refs": [
+        "openpilot/starpilot/ui/runtime_models.py"
+      ]
+    },
+    {
+      "source": "Already selected. Choose another option.",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py",
+        "openpilot/starpilot/ui/umbra/menu_decisions.py"
+      ]
+    },
+    {
+      "source": "Branch not found in available branches, press Check for updates to refresh.",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Branch unavailable",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Checking version metadata. Return to the version list when the check finishes.",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Other branch name",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Other…",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Restart and install the downloaded update?",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Restart the device now?",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Select version",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "This version is unavailable. Choose another version.",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Install {} ({}) and restart?",
+      "refs": [
+        "openpilot/starpilot/ui/software_options.py"
+      ]
+    },
+    {
+      "source": "Check for an available update first.",
+      "refs": [
+        "openpilot/starpilot/ui/software_update.py"
+      ]
+    },
+    {
+      "source": "Check for new versions",
+      "refs": [
+        "openpilot/starpilot/ui/software_update.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to manage updates.",
+      "refs": [
+        "openpilot/starpilot/ui/software_update.py"
+      ]
+    },
+    {
+      "source": "Wait for the updater to finish and try again.",
+      "refs": [
+        "openpilot/starpilot/ui/software_update.py"
+      ]
+    },
+    {
+      "source": "Already connected to this network.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Close the driver camera and wait for Offroad to change driving side.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py",
+        "openpilot/starpilot/ui/toggles_state.py"
+      ]
+    },
+    {
+      "source": "Connect a recognized vehicle first.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Disengage before changing this setting.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Disengage to reset calibration.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Driving personality requires openpilot longitudinal control.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Requires a recognized vehicle with openpilot longitudinal control.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "This setting is locked by device policy.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to change developer settings.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to change this setting.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Turn off the hotspot and connect to Wi-Fi to change metering.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Unsupported security. Choose a different network.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Wait for the SSH key request to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Wait for the network operation to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Wait for the reset or drive transition to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Wi-Fi changes are restricted. Check connectivity permissions.",
+      "refs": [
+        "openpilot/starpilot/ui/starpilot_settings_adapter_large.py"
+      ]
+    },
+    {
+      "source": "Use small model",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Model settings",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Selection applies at next start",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Find model",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py",
+        "openpilot/starpilot/ui/umbra/umbra_library.py"
+      ]
+    },
+    {
+      "source": "Find a model",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Small model",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Sort & filter",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py",
+        "openpilot/starpilot/ui/umbra/umbra_library.py"
+      ]
+    },
+    {
+      "source": "{} installed · {} in catalog",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_rows.py"
+      ]
+    },
+    {
+      "source": "Software info",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_deck.py"
+      ]
+    },
+    {
+      "source": "Device info",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_deck.py"
+      ]
+    },
+    {
+      "source": "Retry check",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Check failed",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Check timed out",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Fast update",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Ready to install",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "No result",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Reading updater status…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Wait for the updater to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Update unavailable",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Check again before updating.",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "update and restart",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Update stopped",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Swipe down to return",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Awaiting status",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Starting update",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Sending request…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Already on the latest build",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Waiting for restart",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Update accepted",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Preparing…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Verifying build",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Verifying build…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Updating system",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Updating system…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Finishing",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Finishing…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Chubbs Custom",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/model_family.py",
+        "openpilot/starpilot/ui/umbra/umbra_library.py"
+      ]
+    },
+    {
+      "source": "Drive state",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Privacy & units",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Device tools",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Wi-Fi & cellular",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Connections",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Preferences",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Steering",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Speed control",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Modes & profiles",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Wheel & vehicle",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Border alerts",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py"
+      ]
+    },
+    {
+      "source": "Local Galaxy",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py",
+        "openpilot/starpilot/ui/umbra/umbra_galaxy.py"
+      ]
+    },
+    {
+      "source": "Remote Galaxy",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/settings.py",
+        "openpilot/starpilot/ui/umbra/umbra_galaxy.py"
+      ]
+    },
+    {
+      "source": "No connected device",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_bluetooth.py"
+      ]
+    },
+    {
+      "source": "Bluetooth on",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_bluetooth.py"
+      ]
+    },
+    {
+      "source": "Please wait…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_connection_details.py"
+      ]
+    },
+    {
+      "source": "Index",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_deep_settings.py"
+      ]
+    },
+    {
+      "source": "Slide left to confirm",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_dialogs.py"
+      ]
+    },
+    {
+      "source": "Library",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_library.py"
+      ]
+    },
+    {
+      "source": "{} found",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_library.py"
+      ]
+    },
+    {
+      "source": "Pair your phone",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "StarPilot app",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Bluetooth music",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Confirm on your phone",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Tap Pair in the StarPilot app.",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Select {label} in Bluetooth settings.",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Opening pairing…",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Pairing window closed.",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "{}:{} left",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_pair_phone.py"
+      ]
+    },
+    {
+      "source": "Wait for replay to finish loading.",
+      "refs": [
+        "openpilot/starpilot/ui/replay_settings.py",
+        "openpilot/starpilot/ui/umbra/umbra_replay_menu.py"
+      ]
+    },
+    {
+      "source": "Replay timeline: green Chill; cyan AOL; orange End to End; red alerts; yellow bookmarks.",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_replay_menu.py"
+      ]
+    },
+    {
+      "source": "Select a model",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py"
+      ]
+    },
+    {
+      "source": "Select a make",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py"
+      ]
+    },
+    {
+      "source": "Vehicle makes",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py"
+      ]
+    },
+    {
+      "source": "Applies after next start",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py"
+      ]
+    },
+    {
+      "source": "Access",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py"
+      ]
+    },
+    {
+      "source": "Diagnostics",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_vehicle_tools.py"
+      ]
+    },
+    {
+      "source": "Edit password",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_wifi.py"
+      ]
+    },
+    {
+      "source": "APN settings",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_wifi.py"
+      ]
+    },
+    {
+      "source": "eSIM error",
+      "refs": [
+        "openpilot/starpilot/ui/umbra/umbra_wifi.py"
+      ]
+    },
+    {
+      "source": "Present as a phone over USB",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py"
+      ]
+    },
+    {
+      "source": "Experimental. For a car that sees the comma over USB but never starts Android Auto. Presents the comma to the car as an Android phone until the car asks for Android Auto, as a phone plugged into its port does. Applies from the next StarPort connection.",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py"
+      ]
+    },
+    {
+      "source": "Wired (USB) cars",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py"
+      ]
+    },
+    {
+      "source": "Wireless adapters",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py"
+      ]
+    },
+    {
+      "source": "GM wireless Bluetooth pairing",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py",
+        "openpilot/starpilot/system/starport/head_unit_fixes.py"
+      ]
+    },
+    {
+      "source": "Ford wireless Bluetooth pairing",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py",
+        "openpilot/starpilot/system/starport/head_unit_fixes.py"
+      ]
+    },
+    {
+      "source": "Experimental. Try this if your GM head unit disconnects shortly after wireless projection starts. Applies from the next StarPort connection.",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py",
+        "openpilot/starpilot/system/starport/head_unit_fixes.py"
+      ]
+    },
+    {
+      "source": "Experimental. Try this if your Ford SYNC screen goes back to its own screen about 20 seconds after wireless projection starts. Applies from the next StarPort connection.",
+      "refs": [
+        "openpilot/starpilot/galaxy/device_settings.py",
+        "openpilot/starpilot/system/starport/head_unit_fixes.py"
+      ]
+    },
+    {
+      "source": "Too many entries in the recording folder to verify deletion safely",
+      "refs": [
+        "openpilot/starpilot/galaxy/recording_library.py"
+      ]
+    },
+    {
+      "source": "Recording action is no longer available",
+      "refs": [
+        "openpilot/starpilot/galaxy/recording_library.py"
+      ]
+    },
+    {
+      "source": "Change this on the device",
+      "refs": [
+        "openpilot/starpilot/galaxy/settings.py"
+      ]
+    },
+    {
+      "source": "Restart was canceled before the update installed.",
+      "refs": [
+        "openpilot/starpilot/galaxy/software_operations.py"
+      ]
+    },
+    {
+      "source": "Waiting for fresh vehicle status. Update controls are paused.",
+      "refs": [
+        "openpilot/starpilot/galaxy/software_operations.py"
+      ]
+    },
+    {
+      "source": "Update settings are unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/software_operations.py"
+      ]
+    },
+    {
+      "source": "Reboot status is unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/software_operations.py"
+      ]
+    },
+    {
+      "source": "Save Me status is unavailable",
+      "refs": [
+        "openpilot/starpilot/galaxy/software_operations.py"
+      ]
+    },
+    {
+      "source": "Galaxy was updated. Refresh this page.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web_assets.py"
+      ]
+    },
+    {
+      "source": "Turn-by-turn only when needed",
+      "refs": [
+        "openpilot/starpilot/ui/appearance_owner.py"
+      ]
+    },
+    {
+      "source": "Shrinks to the turn icon until a turn, maneuver or lane change is coming up",
+      "refs": [
+        "openpilot/starpilot/ui/appearance_owner.py"
+      ]
+    },
+    {
+      "source": "Turn on Turn-by-turn first",
+      "refs": [
+        "openpilot/starpilot/ui/appearance_owner.py"
+      ]
+    },
+    {
+      "source": "On-Road Screen Off Timer",
+      "refs": [
+        "openpilot/starpilot/ui/display_owner.py"
+      ]
+    },
+    {
+      "source": "Retain color saturation through all engagement levels",
+      "refs": [
+        "openpilot/starpilot/ui/display_owner.py"
+      ]
+    },
+    {
+      "source": "Requires Turn Off Comma Screen. 0 min uses the existing Driving Interaction Timeout.",
+      "refs": [
+        "openpilot/starpilot/ui/display_owner.py"
+      ]
+    },
+    {
+      "source": "Keeps the road camera at full color even when disengaged.",
+      "refs": [
+        "openpilot/starpilot/ui/display_owner.py"
+      ]
+    },
+    {
+      "source": "Returns to driving view; also turns off the screen if no separate screen-off timer is set",
+      "refs": [
+        "openpilot/starpilot/ui/display_owner.py"
+      ]
+    },
+    {
+      "source": "Device service unavailable. Reopen Device settings.",
+      "refs": [
+        "openpilot/starpilot/ui/device_state.py"
+      ]
+    },
+    {
+      "source": "Already on the first page.",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_state.py"
+      ]
+    },
+    {
+      "source": "Already on the last page.",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_state.py"
+      ]
+    },
+    {
+      "source": "Already selected.",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_state.py"
+      ]
+    },
+    {
+      "source": "Advanced steering",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_compact.py"
+      ]
+    },
+    {
+      "source": "Advanced acceleration",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_compact.py"
+      ]
+    },
+    {
+      "source": "This Crosstrek uses factory EyeSight cruise. Subaru Alpha Longitudinal is disabled in this build. End to End, Enhanced Stops and Curve Speed Controller require StarPilot control of acceleration and braking.",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_owner.py"
+      ]
+    },
+    {
+      "source": "Inactive with factory cruise. Enhanced Stops requires StarPilot longitudinal control.",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_owner.py"
+      ]
+    },
+    {
+      "source": "Turn on the car and wait for vehicle identification.",
+      "refs": [
+        "openpilot/starpilot/ui/feature_settings_owner.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to manage pairing.",
+      "refs": [
+        "openpilot/starpilot/ui/galaxy_access.py"
+      ]
+    },
+    {
+      "source": "Wait for pairing to finish.",
+      "refs": [
+        "openpilot/starpilot/ui/galaxy_access.py"
+      ]
+    },
+    {
+      "source": "Galaxy is already paired.",
+      "refs": [
+        "openpilot/starpilot/ui/galaxy_access.py"
+      ]
+    },
+    {
+      "source": "Pair Galaxy before trying to unpair it.",
+      "refs": [
+        "openpilot/starpilot/ui/galaxy_access.py"
+      ]
+    },
+    {
+      "source": "Boosting",
+      "refs": [
+        "openpilot/starpilot/ui/onroad.py"
+      ]
+    },
+    {
+      "source": "Invalid widget bar auto-hide preference",
+      "refs": [
+        "openpilot/starpilot/ui/onroad_customization.py"
+      ]
+    },
+    {
+      "source": "Invalid map orientation preference",
+      "refs": [
+        "openpilot/starpilot/ui/onroad_customization.py"
+      ]
+    },
+    {
+      "source": "Turning Left",
+      "refs": [
+        "openpilot/starpilot/ui/onroad_lane_alerts.py"
+      ]
+    },
+    {
+      "source": "Turning Right",
+      "refs": [
+        "openpilot/starpilot/ui/onroad_lane_alerts.py"
+      ]
+    },
+    {
+      "source": "No segments available. Choose another route.",
+      "refs": [
+        "openpilot/starpilot/ui/replay_settings.py"
+      ]
+    },
+    {
+      "source": "Wait for replay to load while parked.",
+      "refs": [
+        "openpilot/starpilot/ui/replay_settings.py"
+      ]
+    },
+    {
+      "source": "Ignore vision limits below",
+      "refs": [
+        "openpilot/starpilot/ui/slc_policy_feature.py"
+      ]
+    },
+    {
+      "source": "SLC skips camera limits below this speed, including real signs. Map and dashboard limits are unchanged.",
+      "refs": [
+        "openpilot/starpilot/ui/slc_policy_feature.py"
+      ]
+    },
+    {
+      "source": "Automatically Download Updates",
+      "refs": [
+        "openpilot/starpilot/ui/software.py"
+      ]
+    },
+    {
+      "source": "Soft-disable sounds are muted. Emergency warnings remain audible.",
+      "refs": [
+        "openpilot/starpilot/ui/sounds_owner.py"
+      ]
+    },
+    {
+      "source": "Go Offroad in Park",
+      "refs": [
+        "openpilot/starpilot/ui/tesla_screen_feature.py"
+      ]
+    },
+    {
+      "source": "Switch to Offroad after 3 seconds in Park with driving controls disengaged. Shift to Reverse or Drive to return to Auto.",
+      "refs": [
+        "openpilot/starpilot/ui/tesla_screen_feature.py"
+      ]
+    },
+    {
+      "source": "Safe Mode is managed automatically.",
+      "refs": [
+        "openpilot/starpilot/ui/toggles_state.py"
+      ]
+    },
+    {
+      "source": "Driver monitoring is locked on this device.",
+      "refs": [
+        "openpilot/starpilot/ui/toggles_state.py"
+      ]
+    },
+    {
+      "source": "Annotate at least one window area first",
+      "refs": [
+        "openpilot/starpilot/ui/vasm_owner.py"
+      ]
+    },
+    {
+      "source": "Higher values may reduce false warnings but can miss vehicles",
+      "refs": [
+        "openpilot/starpilot/ui/vasm_owner.py"
+      ]
+    },
+    {
+      "source": "Warning delay",
+      "refs": [
+        "openpilot/starpilot/ui/vasm_owner.py"
+      ]
+    },
+    {
+      "source": "How long a vehicle must be detected before a warning appears",
+      "refs": [
+        "openpilot/starpilot/ui/vasm_owner.py"
+      ]
+    },
+    {
+      "source": "Turn off the car and wait for Offroad to select a vehicle.",
+      "refs": [
+        "openpilot/starpilot/ui/vehicle_compact.py"
+      ]
+    },
+    {
+      "source": "Honda Instrument Cluster",
+      "refs": [
+        "openpilot/starpilot/ui/vehicle_feature_rows.py"
+      ]
+    },
+    {
+      "source": "Show StarPilot’s lane lines and lead car on the instrument cluster. Applies after restarting.",
+      "refs": [
+        "openpilot/starpilot/ui/vehicle_feature_rows.py"
+      ]
     }
   ]
 }

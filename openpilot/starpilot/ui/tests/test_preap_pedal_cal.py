@@ -115,7 +115,7 @@ def test_a_capture_failure_shows_its_reason_and_try_again_rearms(saved):
   saved.put_bool(ARMED, False, block=True)
   screen = s.tick()
   assert (screen.phase, screen.title, screen.buttons) == (cal.FAIL, "Failed", ("Close", "Try again"))
-  assert screen.detail == "The accelerator was pressed too quickly. Try again. Your previous calibration was not changed."
+  assert screen.detail == "The accelerator was pressed too quickly. Try again.\nYour previous calibration was not changed."
   assert screen.steps[1] == ("Press the accelerator fully", cal.FAILED)
   assert s.retry() and saved.get_bool(ARMED) and saved.get(STATUS) is None
   assert s.tick().phase == cal.COAST

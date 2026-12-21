@@ -130,7 +130,7 @@ const PAIR_UI = `
               <ul>
                 <li><strong>Keep this page open while pairing</strong> so the car’s PIN or code doesn’t time out.</li>
                 <li><strong>Cars with built-in wireless Android Auto:</strong> open the car’s phone pairing screen, then tap <strong>Find car</strong> above. Choose your car, then confirm the code on both screens.</li>
-                <li><strong>Wireless adapter</strong> (AAWireless or Motorola MA1): choose Wireless adapter above, put the adapter in pairing mode and pair it here. Adapter names often look like AndroidAuto-XXXX. If the car keeps its own screen, open the car’s Bluetooth pairing screen and tap <strong>Pair car</strong>.</li>
+                <li><strong>Wireless adapter</strong> (AAWireless or Motorola MA1): choose Wireless adapter above, put the adapter in pairing mode and pair it here. Adapter names often look like AndroidAuto-XXXX. If the car keeps its own screen, open the car’s Bluetooth pairing screen and tap Pair car.</li>
               </ul>
               <p><strong>Start fresh:</strong></p>
               <ol>

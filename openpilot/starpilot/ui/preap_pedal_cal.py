@@ -207,8 +207,9 @@ def screen_for(snap: Snapshot, *, phase_hint: str = "", elapsed: float = 0.0, re
                   f"The Comma Pedal is ready for openpilot to control your speed.\nPedal scale: {snap.factor:.3f} (1.000 = no adjustment)",
                   _steps(DONE_STEP, DONE_STEP, DONE_STEP), ("Done",), True, factor=snap.factor)
   if phase_hint == FAIL:
-    why = (snap.message or "The calibration check failed").strip().rstrip(".;, ")
-    return Screen(FAIL, "Failed", "Calibration was not saved", why + ". Your previous calibration was not changed.",
+    # The capture's sentence and this one are separate lines, so each is translated whole.
+    why = (snap.message or "The calibration check failed").strip().rstrip(".;, ") + "."
+    return Screen(FAIL, "Failed", "Calibration was not saved", why + "\nYour previous calibration was not changed.",
                   _steps(DONE_STEP, FAILED, TODO), ("Close", "Try again"), True)
   if not snap.live:
     return Screen(PEDAL_LOST, "Calibrate Comma Pedal", "Waiting for the Comma Pedal",
@@ -312,12 +313,13 @@ class PedalCalSession:
 # ----------------------------------------------------------------------------------------------------------
 def create_intro_dialog(callback):
   """Scrollable intro with the full text and Start / Cancel. Callback gets DialogResult.CONFIRM for Start."""
-  from openpilot.system.ui.lib.multilang import tr
+  from openpilot.system.ui.lib.multilang import tr, tr_display
   from openpilot.system.ui.widgets.confirm_dialog import ConfirmDialog
   from openpilot.system.ui.widgets.html_render import ElementType, HtmlRenderer
   from openpilot.system.ui.widgets.scroller_tici import Scroller
 
-  html = intro_html(tr)
+  # tr_display also matches the paragraph that carries the time limit ("{} seconds").
+  html = intro_html(tr_display)
 
   class PedalCalIntro(ConfirmDialog):
     def __init__(self):
@@ -332,7 +334,7 @@ def create_intro_dialog(callback):
 def create_calibration_screen(session: PedalCalSession, on_done=None):
   from openpilot.starpilot.ui.raylib import rl
   from openpilot.system.ui.lib.application import FontWeight, TextAlignment, TextAlignmentVertical, gui_app
-  from openpilot.system.ui.lib.multilang import tr
+  from openpilot.system.ui.lib.multilang import tr, tr_display
   from openpilot.system.ui.lib.wrap_text import wrap_text
   from openpilot.system.ui.widgets import Widget
   from openpilot.system.ui.widgets.button import Button, ButtonStyle
@@ -419,7 +421,8 @@ def create_calibration_screen(session: PedalCalSession, on_done=None):
       rl.draw_rectangle_rec(rl.Rectangle(0, 0, gui_app.width, gui_app.height), BG)
       x, w = MARGIN, gui_app.width - 2 * MARGIN
       y = 70
-      self._text(rl.Rectangle(x, y, w, 80), tr(scr.title), 64, GREY, FontWeight.BOLD)
+      # Instructions and details carry numbers (seconds left, the pedal scale): tr_display matches them as templates.
+      self._text(rl.Rectangle(x, y, w, 80), tr_display(scr.title), 64, GREY, FontWeight.BOLD)
       y += 110
       for i, (label, state) in enumerate(scr.steps):
         cy = y + 40 + i * 100
@@ -429,10 +432,10 @@ def create_calibration_screen(session: PedalCalSession, on_done=None):
                    FontWeight.BOLD if state == ACTIVE else FontWeight.NORMAL)
       y += 3 * 100 + 40
       head_color = {SAVED: GREEN, FAIL: RED, TIMED_OUT: RED, MOVED: RED, BLOCKED: RED, PEDAL_LOST: AMBER}.get(scr.phase, WHITE)
-      self._text(rl.Rectangle(x, y, w, 90), tr(scr.instruction), 72, head_color, FontWeight.BOLD)
+      self._text(rl.Rectangle(x, y, w, 90), tr_display(scr.instruction), 72, head_color, FontWeight.BOLD)
       y += 100
       bottom = gui_app.height - BUTTON_H - 2 * 50
-      size, lines = self._fit(tr(scr.detail), w, bottom - y)
+      size, lines = self._fit(tr_display(scr.detail), w, bottom - y)
       for i, line in enumerate(lines):
         self._text(rl.Rectangle(x, y + i * int(size * 1.25), w, size * 1.3), line, size, WHITE)
       by = gui_app.height - BUTTON_H - 50

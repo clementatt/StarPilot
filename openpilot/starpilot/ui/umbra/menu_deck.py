@@ -10,11 +10,12 @@ from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.selfdrive.ui.mici.widgets.info import InfoLayoutMici
 from openpilot.selfdrive.ui.mici.widgets.button import BigButton
 from .menu_theme import page_lines, INK, MUTED, ICON_PURPLE, SECONDARY, card
-from .menu_rows import lines
+from .menu_rows import display, lines, source_text
 
 
 def label(text, size, bold, cx, y, ink):
   font = gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM)
+  text = display(text)
   w = measure_text_cached(font, text, size, 0).x
   rl.draw_text_ex(font, text, rl.Vector2(round(cx - w / 2), round(y)), size, 0, ink)
 
@@ -57,10 +58,11 @@ class Details(NavWidget):
   def _render(self, rect):
     self.info._update_state()
     for i, (t, v) in enumerate(((self.info.title1, self.info.subtext1), (self.info.title2, self.info.subtext2))):
-      name = {'device ID': 'Device ID'}.get(t.text, t.text.capitalize())
+      source = source_text(t)
+      name = {'device ID': 'Device ID'}.get(source, source.capitalize())
       tile = rl.Rectangle(rect.x + 8 + i * 264, rect.y + 8, 256, 216)
       card(tile, secondary=bool(i))
-      available = bool(v.text and v.text != 'N/A')
+      available = bool(v.text and source_text(v) != 'N/A')
       value = v.text if available else 'Unavailable'
       size = 32 if available else 25
       parts = lines(value, size, True, 232)

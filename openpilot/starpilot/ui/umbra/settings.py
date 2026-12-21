@@ -5,6 +5,7 @@ from time import monotonic
 from openpilot.starpilot.ui.raylib import rl
 from openpilot.starpilot.ui.presentation import FontRole
 from openpilot.starpilot.ui.settings_state import COMPACT_MENU, SettingsAction, SettingsActionKind
+from openpilot.system.ui.lib.multilang import multilang
 from openpilot.system.ui.widgets.nav_widget import NavWidget
 
 GROUPS = {
@@ -139,7 +140,7 @@ def install():
     return position
 
   @lru_cache(128)
-  def metrics(fonts, text):
+  def metrics(fonts, text, _language):  # fonts.measure translates the text
     size = 33
     while size > 22 and fonts.measure(text, FontRole.BOLD, size).width > 230:
       size -= 1
@@ -217,7 +218,7 @@ def install():
         from .menu_icons import draw_label
 
         draw_label(n, center - 28, y + 59, 56, glyph)
-      size, w = metrics(fonts, title)
+      size, w = metrics(fonts, title, multilang.language)
       fonts.draw(title, FontRole.BOLD, size, round(center - w / 2), y + 132, INK)
       if disabled:
         note = 'Unavailable'

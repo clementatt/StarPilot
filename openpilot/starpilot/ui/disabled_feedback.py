@@ -4,6 +4,7 @@ from time import monotonic
 
 from openpilot.starpilot.ui.raylib import rl
 from openpilot.system.ui.lib.application import FontWeight, gui_app
+from openpilot.system.ui.lib.multilang import tr_display
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 
 OFFROAD = "Turn off the car and wait for Offroad before changing this setting."
@@ -62,7 +63,16 @@ def _wrap(font, text, size, width):
   lines = [""]
   for word in text.split():
     if measure_text_cached(font, word, size).x > width:
-      return []
+      if word.isascii():
+        return []
+      # Text without spaces, such as Chinese, wraps between characters.
+      for index, char in enumerate(word):
+        piece = (" " if index == 0 and lines[-1] else "") + char
+        if lines[-1] and measure_text_cached(font, lines[-1] + piece, size).x > width:
+          lines.append("")
+          piece = char
+        lines[-1] += piece
+      continue
     candidate = (lines[-1] + " " + word).strip()
     if measure_text_cached(font, candidate, size).x > width:
       lines.append(word)
@@ -84,12 +94,13 @@ def draw(app):
   width = min(1516 if big else 516, app.width - 20)
   x = app.width - width - (72 if big else 10)
   font = app.font(FontWeight.MEDIUM)
+  reason = tr_display(reason)
   for size in (23*k, 21*k, 19*k):
     lines = _wrap(font, reason, size, width - 80*k)
     if lines and len(lines) <= (2 if status and big else 5):
       break
   else:
-    lines = _wrap(font, UNAVAILABLE, size, width - 80*k)
+    lines = _wrap(font, tr_display(UNAVAILABLE), size, width - 80*k)
   height = 148 if status and big else (16 + 29 * len(lines)) * k
   y = (269 if status else app.height - height - 58) if big else 8
   def tint(r, g, b):

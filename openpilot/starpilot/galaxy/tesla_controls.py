@@ -30,6 +30,8 @@ STALK_SECTION = ("These only work while cruise control is already on. With cruis
                  "instead. Holding the stalk down sets the Tesla's cruise speed to the limit the Tesla detects. With Speed " +
                  "Limit Controller and Sync dashboard set speed on, StarPilot's limit plus offset replaces it.")
 SET_SPEED_NEEDS = 'Turn on Sync dashboard set speed in Vehicle Settings to use this action.'
+# A row's notes are separated by a line break so each is translated whole; browsers show it as a space.
+NOTE_BREAK = ' \n'
 
 # The other saved settings a control can switch, under their names on their own pages. A two-way setting turns on and
 # off; one with more choices steps to the next.
@@ -91,7 +93,7 @@ class GalaxyTeslaControls(TeslaControlsFeature):
       if speed and not missing and not owned:
         notes.append(SET_SPEED_NEEDS)
       rows.append(replace(row, label=label, value=value, choices=choices, available=row.available and valid,
-                          reason=' '.join(notes), related_source=tap, default_value=default,
+                          reason=NOTE_BREAK.join(notes), related_source=tap, default_value=default,
                           repair_value='Unassigned' if valid and value not in choices else ''))
       if speed:
         rows.append(replace(speed, label=label + ': set speed', default_value='30', related_source=tap, reason=' '.join(missing)))
