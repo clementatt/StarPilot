@@ -1047,12 +1047,6 @@
       ]
     },
     {
-      "source": "Assists lead departure and standstill hold with factory ACC. Applies after the next startup.",
-      "refs": [
-        "openpilot/starpilot/ui/feature_settings_owner.py"
-      ]
-    },
-    {
       "source": "At least",
       "refs": [
         "openpilot/starpilot/galaxy/web/js/logs.js",
@@ -2986,6 +2980,12 @@
       "source": "Commit",
       "refs": [
         "openpilot/starpilot/galaxy/web/js/software-status.js"
+      ]
+    },
+    {
+      "source": "Helps factory ACC hold at a standstill. Factory ACC handles resuming. Applies after the next startup.",
+      "refs": [
+        "openpilot/starpilot/ui/vehicle_feature_rows.py"
       ]
     },
     {
@@ -44321,6 +44321,106 @@
       "source": "≈ {} tiles · {} to download · {} on the comma",
       "refs": [
         "openpilot/starpilot/galaxy/web/js/offline-road-maps.js"
+      ]
+    },
+    {
+      "source": "Enable Go Offroad in Park?",
+      "refs": [
+        "openpilot/starpilot/ui/vehicle_bool.py"
+      ]
+    },
+    {
+      "source": "Disable Go Offroad in Park?",
+      "refs": [
+        "openpilot/starpilot/ui/vehicle_bool.py"
+      ]
+    },
+    {
+      "source": "Replace the invalid saved stop settings with defaults?",
+      "refs": [
+        "openpilot/starpilot/ui/conditional_feature.py"
+      ]
+    },
+    {
+      "source": "Restore stop settings defaults",
+      "refs": [
+        "openpilot/starpilot/ui/conditional_feature.py"
+      ]
+    },
+    {
+      "source": "Already at the limit.",
+      "refs": [
+        "openpilot/starpilot/ui/display_compact.py",
+        "openpilot/starpilot/ui/feature_settings_state.py",
+        "openpilot/starpilot/ui/sounds_compact.py"
+      ]
+    },
+    {
+      "source": "Applies after the next comma restart.",
+      "refs": [
+        "openpilot/starpilot/galaxy/setting_descriptions.py"
+      ]
+    },
+    {
+      "source": "AOL steering only · Not measured",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/home.js"
+      ]
+    },
+    {
+      "source": "Use {name} on the Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Turn on Jetlink to use this on a Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Waiting for Jetson",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Picked; it becomes active once the Jetson has built it",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/models.js"
+      ]
+    },
+    {
+      "source": "Could not queue this segment.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/route-workspace.js"
+      ]
+    },
+    {
+      "source": "Review a recording segment",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/flm.js"
+      ]
+    },
+    {
+      "source": "{} routes could not be deleted. Stop any recordings or replay and try again.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/recording-actions.js",
+        "openpilot/starpilot/galaxy/web/js/route-cleanup.js"
+      ]
+    },
+    {
+      "source": "Automatic updates",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js",
+        "openpilot/starpilot/ui/umbra/menu_update.py"
+      ]
+    },
+    {
+      "source": "Download and install while parked. Restarts automatically.",
+      "refs": [
+        "openpilot/starpilot/galaxy/web/js/software-status.js"
       ]
     }
   ]

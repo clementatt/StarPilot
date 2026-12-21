@@ -8,6 +8,15 @@ from openpilot.starpilot.galaxy.settings import PAGES, TTL, SettingsChanged, _se
 from openpilot.starpilot.ui.feature_settings_state import row_default
 
 
+def _reset_order(item):
+  _, row = item
+  # Resetting a Tesla assignment removes its Set Speed To slider. Handle the slider first
+  # so both requests still go through the normal source and availability checks.
+  if row.key.startswith('tesla_input:') and row.key.endswith(':speed'):
+    return -1
+  return 1 if row.default_value == 'Off' else 0
+
+
 def equivalent(current, default):
   if current == default:
     return True
@@ -71,7 +80,7 @@ class DefaultsRecovery:
           saved.generation != generation or not isinstance(selected, list) or not selected or
           any(type(i) is not int or not 0 <= i < len(saved.rows) for i in selected) or len(selected) != len(set(selected))):
         raise SettingsChanged('Settings recovery selection expired')
-      rows = tuple(sorted((saved.rows[i] for i in selected), key=lambda item: item[1].default_value == "Off"))
+      rows = tuple(sorted((saved.rows[i] for i in selected), key=_reset_order))
       if any(row_default(row, allow_inactive=True) is None for _, row in rows):
         raise SettingsChanged('Selected settings cannot be reset for this vehicle')
       intent = secrets.token_urlsafe(24)
@@ -79,7 +88,7 @@ class DefaultsRecovery:
       if len(self.intents) > 16:
         self.intents.pop(next(iter(self.intents)))
     question = ('Reset the selected setting to its current StarPilot default?' if len(rows) == 1 else
-                'Reset {} selected settings to their current StarPilot defaults?'.format(len(rows)))
+                f'Reset {len(rows)} selected settings to their current StarPilot defaults?')
     return {'intent': intent, 'question': question,
             'labels': [row.label for _, row in rows], 'count': len(rows)}
 

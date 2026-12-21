@@ -5,7 +5,7 @@ from openpilot.starpilot.car.volkswagen.preferences import MUTE_CLUSTER_TAKEOVER
 VEHICLE_BOOL_KEYS = frozenset((MUTE_CLUSTER_TAKEOVER, "KonaRadarTesting", "AlphaLongitudinalEnabled", "SubaruAvhStartup", "SubaruStopStartOff", "SubaruSNG",
                               "SubaruRedneckCruise", "RedneckCruise", "SLCCruiseAdjustments", "ToyotaEnhancedBsm", "ToyotaDashDistanceSync",
                               "GMPedalLongitudinal", "DisableOpenpilotLongitudinal", "LongPitch", "VoltSNG", "SNGHack", "GMAutoHold", "VoltOnePedalMode",
-                              "TeslaCoopSteering", "TeslaAOLDisengageOnBrake", "TeslaSpeedSync",
+                              "TeslaCoopSteering", "TeslaAOLDisengageOnBrake", "TeslaSpeedSync", "TeslaParkOffroad",
                               "RemoteStartBootsComma", "HKGRemoteStartBootsComma", "IgnoreIgnitionLine", "TeslaWakeOnCAN"))
 
 # (question for On, question for Off). Each is a whole sentence so it can be translated without splicing in a verb.
@@ -66,6 +66,9 @@ QUESTIONS = {
   "TeslaAOLDisengageOnBrake": (
     "Enable disarming Always On Lateral with the brake after the next startup? This applies with either Tesla harness.",
     "Disable disarming Always On Lateral with the brake after the next startup? This applies with either Tesla harness."),
+  "TeslaParkOffroad": (
+    "Enable Go Offroad in Park?",
+    "Disable Go Offroad in Park?"),
   "TeslaSpeedSync": (
     "Enable Comma can set speed on Tesla dashboard? While it is on, StarPilot keeps its own set speed and scrolls the Tesla's set speed to match it.",
     "Disable Comma can set speed on Tesla dashboard? While it is on, StarPilot keeps its own set speed and scrolls the Tesla's set speed to match it."),

@@ -5,7 +5,7 @@ import { requestJson } from './startup.js'
 // Whole-sentence messages with "{}" for the count, so each sentence is one catalog message.
 const counted = (count, one, many) => (count === 1 ? one : many).replace('{}', count)
 
-// Restore previews name settings by coordinate ("ff_gain_left") or, for manual tunes, as a capitalised phrase ("Ff gain left").
+// Restore previews name settings by coordinate ("ff_gain_left") or, for manual tunes, as a capitalized phrase ("Ff gain left").
 const PARAMETER_LABELS = {
   friction_threshold_crawl: 'Crawl friction threshold', friction_threshold_low: 'Low-speed friction threshold',
   friction_threshold_mid: 'Mid-speed friction threshold', friction_threshold_fast: 'Fast friction threshold', friction_threshold_highway: 'Highway friction threshold',
@@ -102,7 +102,7 @@ export const FlmBackup = {
       finally { this.busy = false }
     },
   },
-  template: `<details class="gx-card gx-tuner__section gx-tuner__disclosure" data-role="flm-backup"><summary>Back up or restore your tune</summary>
+  template: `<details class="gx-card gx-tuner__section gx-tuner__disclosure gx-disclosure" data-role="flm-backup"><summary>Back up or restore your tune</summary>
     <p>Download manual sliders and saved Auto Learn setups as a backup file. Import reviews compatibility before anything changes.</p>
     <p v-if="bluetooth">Connect over Wi-Fi to transfer tune files.</p><div v-else class="gx-actions">
       <button type="button" class="gx-btn gx-btn--tonal" :disabled="busy" @click="downloadTune()">Download tune</button>

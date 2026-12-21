@@ -31,7 +31,7 @@ ROOT = TRANSLATIONS_DIR.parents[3]
 if str(ROOT) not in sys.path:
   sys.path.insert(0, str(ROOT))
 
-from openpilot.selfdrive.ui.translations.potools import POEntry, extract_strings, parse_po  # noqa: E402
+from openpilot.selfdrive.ui.translations.potools import POEntry, extract_strings, parse_po
 
 REGISTRY = ROOT / "openpilot/starpilot/ui/translation_messages.json"
 SCOPES = {
