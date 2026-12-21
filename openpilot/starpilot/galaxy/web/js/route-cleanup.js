@@ -21,6 +21,7 @@ export const RouteCleanup = {
         this.confirmOpen = false
         const count = Number.isSafeInteger(result?.deleted) ? result.deleted : 0
         this.notice = count === 1 ? `${count} driving route deleted.` : `${count} driving routes deleted.`
+        if (result?.skipped > 0) this.error = `${result.skipped} routes could not be deleted. Stop any recordings or replay and try again.`
       } catch (error) {
         if (error.status === 401) this.unauthorized()
         else this.error = error.message || "Driving routes could not be deleted."
