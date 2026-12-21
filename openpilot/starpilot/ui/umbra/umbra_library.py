@@ -2,14 +2,14 @@
 
 from .menu_theme import rl, card, ICON_PURPLE, SECONDARY, MUTED, INK
 from .menu_icons import draw_label
-from .menu_rows import lines, CardPage
+from .menu_rows import display, lines, CardPage
 from .menu_theme import page_lines
 from .model_family import configure
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 
 
 def write(text, x, y, size, weight, ink):
-  rl.draw_text_ex(gui_app.font(weight), text, rl.Vector2(x, y), size, 0, ink)
+  rl.draw_text_ex(gui_app.font(weight), display(text), rl.Vector2(x, y), size, 0, ink)
 
 
 def install():

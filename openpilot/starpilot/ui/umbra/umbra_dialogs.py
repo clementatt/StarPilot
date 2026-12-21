@@ -8,7 +8,7 @@ from openpilot.system.ui.lib.text_measure import measure_text_cached
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.widgets.scroller import Scroller
 from .menu_icons import texture
-from .menu_rows import lines
+from .menu_rows import display, lines
 from .menu_theme import page_lines, card, ICON_PURPLE, INK, LOW, MUTED, SECONDARY, SURFACE
 
 
@@ -81,9 +81,11 @@ def render_form(self, _):
 
 
 def title_layout(title, max_width, max_height):
+  title = display(title)
   for size in (35, 32, 29, 26, 23, 20, 18):
     chunks = lines(title, size, True, max_width)
-    if all(width(word, size, True) <= max_width for word in title.split()) and len(chunks) * (size + 2) <= max_height:
+    # Text without spaces, such as Chinese, wraps between characters instead of words.
+    if all(width(word, size, True) <= max_width or not word.isascii() for word in title.split()) and len(chunks) * (size + 2) <= max_height:
       return size, chunks
   return size, chunks
 
@@ -115,7 +117,7 @@ def draw_slide(slider, rect, danger):
   start_x = track.x + track.width - slider._circle_bg_txt.width
   x = start_x + slider._scroll_x_circle_filter.x
   thumb = rl.Rectangle(x + 4, track.y + 5, slider._circle_bg_txt.width - 8, track.height - 10)
-  label = 'Slide left to confirm'
+  label = display('Slide left to confirm')
   alpha = max(0, round(255 * (1 - min(1, fraction * 2))))
   if alpha:
     text(label, track.x + 23, track.y + track.height / 2 - 14, 24, rl.Color(MUTED.r, MUTED.g, MUTED.b, alpha))

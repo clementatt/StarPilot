@@ -54,11 +54,16 @@ export class SentryEventsFeed extends SnapshotFeed {
   }
 }
 
-const KINDS = { alarm: { label: "Alarm", icon: "bi-bell" }, warning: { label: "Motion", icon: "bi-exclamation-triangle" },
-  selfie: { label: "Selfie", icon: "bi-camera" }, battery: { label: "Low battery", icon: "bi-battery-half" } }
+// Each phrase that names the kind is a whole sentence, so the display catalog can translate it.
+const KINDS = {
+  alarm: { label: "Alarm", icon: "bi-bell", at: time => `Alarm at ${time}` },
+  warning: { label: "Motion", icon: "bi-exclamation-triangle", at: time => `Motion at ${time}` },
+  selfie: { label: "Selfie", icon: "bi-camera", at: time => `Selfie at ${time}` },
+  battery: { label: "Low battery", icon: "bi-battery-half", at: time => `Low battery at ${time}` },
+}
 const pad = (n) => String(n).padStart(2, "0")
 const isoDate = (date) => `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`
-const dayLabel = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }) }
+const dayLabel = (iso) => { const [y, m, d] = iso.split("-").map(Number); return new Date(y, m - 1, d).toLocaleDateString(displayLocale(), { weekday: "short", month: "short", day: "numeric", year: "numeric" }) }
 
 export function ago(milliseconds, now = Date.now()) {
   const minutes = Math.floor((now - milliseconds) / 60000)
@@ -73,7 +78,7 @@ export function timeline(events) {
   return [...events].sort((a, b) => b.systemTimeMs - a.systemTimeMs).map((event) => {
     const date = new Date(event.systemTimeMs)
     return { ...event, date: isoDate(date), hour: date.getHours() + date.getMinutes() / 60,
-      time: date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }) }
+      time: date.toLocaleTimeString(displayLocale(), { hour: "numeric", minute: "2-digit" }) }
   })
 }
 
@@ -115,7 +120,15 @@ export const SentryEventsPage = {
     older() { return this.dates.find((date) => date < this.stripDate) || "" },
     newer() { return this.dates.findLast((date) => date > this.stripDate) || "" },
     calendarMonth() { const [y, m] = (this.month || this.stripDate).split("-").map(Number); return { year: y, month: m - 1 } },
-    calendarTitle() { return new Date(this.calendarMonth.year, this.calendarMonth.month, 1).toLocaleDateString(undefined, { month: "long", year: "numeric" }) },
+    calendarTitle() { return new Date(this.calendarMonth.year, this.calendarMonth.month, 1).toLocaleDateString(displayLocale(), { month: "long", year: "numeric" }) },
+    // Sunday first; 1 January 2023 was a Sunday.
+    weekdays() { return Array.from({ length: 7 }, (_, i) => new Date(2023, 0, 1 + i).toLocaleDateString(displayLocale(), { weekday: "narrow" })) },
+    stripCount() {
+      const count = this.strip.length
+      if (this.selected) return count === 1 ? `${count} event` : `${count} events`
+      const date = dayLabel(this.stripDate)
+      return count === 1 ? `${count} event on ${date}` : `${count} events on ${date}`
+    },
     calendarCells() {
       const { year, month } = this.calendarMonth
       const blanks = Array.from({ length: new Date(year, month, 1).getDay() }, (_, i) => ({ key: "b" + i }))
@@ -132,6 +145,10 @@ export const SentryEventsPage = {
     camera(event) { return event.images.includes(this.cameras[event.eventId]) ? this.cameras[event.eventId] : event.images[0] },
     other(event) { return event.images.find((camera) => camera !== this.camera(event)) },
     cameraName: (camera) => camera === "cabin" ? "Cabin" : "Road",
+    cameraAlt(event) {
+      const kind = KINDS[event.kind].label.toLowerCase()
+      return this.camera(event) === "cabin" ? `Cabin camera at ${kind} event` : `Road camera at ${kind} event`
+    },
     dayKind(iso) {
       const kinds = this.events.filter((event) => event.date === iso).map((event) => event.kind)
       return kinds.includes("alarm") ? "alarm" : kinds.includes("warning") ? "warning" : kinds.includes("battery") ? "battery" : kinds.length ? "selfie" : ""
@@ -181,12 +198,12 @@ export const SentryEventsPage = {
                     <i class="bi bi-calendar3" aria-hidden="true"></i>{{ selected ? dayLabel(selected) : 'All dates' }}<i class="bi" :class="calendar ? 'bi-chevron-up' : 'bi-chevron-down'" aria-hidden="true"></i></button>
                   <button type="button" class="gx-icon-btn" aria-label="Newer event date" :disabled="!newer" @click="pick(newer)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
                 </div>
-                <span class="gx-note">{{ strip.length }} {{ strip.length === 1 ? 'event' : 'events' }}{{ selected ? '' : ' on ' + dayLabel(stripDate) }}</span>
+                <span class="gx-note">{{ stripCount }}</span>
               </div>
               <div v-if="calendar" id="sentry-calendar" class="gx-sentry-calendar">
                 <div class="gx-sentry-calendar__head"><button type="button" class="gx-icon-btn" aria-label="Previous month" @click="shiftMonth(-1)"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
                   <strong>{{ calendarTitle }}</strong><button type="button" class="gx-icon-btn" aria-label="Next month" @click="shiftMonth(1)"><i class="bi bi-chevron-right" aria-hidden="true"></i></button></div>
-                <div class="gx-sentry-calendar__grid" aria-hidden="true"><span v-for="(name, index) in ['S', 'M', 'T', 'W', 'T', 'F', 'S']" :key="index">{{ name }}</span></div>
+                <div class="gx-sentry-calendar__grid" aria-hidden="true"><span v-for="(name, index) in weekdays" :key="index">{{ name }}</span></div>
                 <div class="gx-sentry-calendar__grid">
                   <template v-for="cell in calendarCells" :key="cell.key">
                     <span v-if="!cell.iso"></span>
@@ -200,7 +217,7 @@ export const SentryEventsPage = {
               <div class="gx-sentry-strip" role="group" :aria-label="'Events on ' + dayLabel(stripDate) + ' by time of day'">
                 <button v-for="event in strip" :key="event.eventId" type="button" class="gx-sentry-strip__mark" :class="'gx-sentry-dot--' + event.kind"
                   :style="{ left: Math.min(97, Math.max(3, event.hour / 24 * 100)) + '%' }" :title="event.time + ' · ' + kinds[event.kind].label"
-                  :aria-label="kinds[event.kind].label + ' at ' + event.time" @click="jump(event)"></button>
+                  :aria-label="kinds[event.kind].at(event.time)" @click="jump(event)"></button>
                 <span v-if="!strip.length" class="gx-note">No events on this date</span>
               </div>
               <div class="gx-sentry-strip__scale" aria-hidden="true"><span>12a</span><span>6a</span><span>12p</span><span>6p</span><span>12a</span></div>
@@ -214,7 +231,7 @@ export const SentryEventsPage = {
               <button v-if="data.events.length" type="button" class="gx-btn gx-btn--tonal" :disabled="deleting" @click="feed.remove(null)">Delete All ({{ data.events.length }})</button></div>
             <GxNotice v-if="data.scanIncomplete" tone="warn">This scan was incomplete. More local motion events may exist.</GxNotice>
             <GxState v-if="!data.events.length">No motion events yet. Events appear here when Sentry detects motion while parked.</GxState>
-            <div v-else-if="!shown.length" class="gx-card gx-panel gx-stack gx-sentry-empty"><p class="gx-note">No matching events{{ selected ? ' on ' + dayLabel(selected) : '' }}.</p>
+            <div v-else-if="!shown.length" class="gx-card gx-panel gx-stack gx-sentry-empty"><p class="gx-note">{{ selected ? 'No matching events on ' + dayLabel(selected) + '.' : 'No matching events.' }}</p>
               <button type="button" class="gx-btn" @click="pick(latest); filter = 'all'">Show {{ dayLabel(latest) }}</button></div>
             <BluetoothNotice v-if="bluetooth && data.events.some(event => event.images?.length)" feature="Motion event images" />
 
@@ -230,7 +247,7 @@ export const SentryEventsPage = {
                   <article class="gx-card gx-sentry-event" :class="{ 'gx-sentry-event--highlighted': highlighted === event.eventId }">
                     <div v-if="!bluetooth && event.images?.length" class="gx-sentry-event__frame">
                       <button type="button" class="gx-sentry-event__open" :aria-label="'Expand ' + cameraName(camera(event)) + ' photo'" @click="expanded = { event, camera: camera(event) }">
-                        <BalancedImage :key="camera(event)" :balance="camera(event) === 'cabin'" :src="imageUrl(event, camera(event))" :alt="cameraName(camera(event)) + ' camera at ' + kinds[event.kind].label.toLowerCase() + ' event'" class="gx-media" />
+                        <BalancedImage :key="camera(event)" :balance="camera(event) === 'cabin'" :src="imageUrl(event, camera(event))" :alt="cameraAlt(event)" class="gx-media" />
                         <span class="gx-sentry-event__expand"><i class="bi bi-arrows-angle-expand" aria-hidden="true"></i>Expand</span></button>
                       <button v-if="other(event)" type="button" class="gx-sentry-event__pip" :aria-label="'Show ' + cameraName(other(event)) + ' camera'" @click="cameras[event.eventId] = other(event)">
                         <BalancedImage :key="other(event)" :balance="other(event) === 'cabin'" :src="imageUrl(event, other(event))" alt="" class="gx-media" /></button>

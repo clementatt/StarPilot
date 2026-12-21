@@ -78,7 +78,7 @@ def sync_icon(button):
   button._umbra_glyph = (key, glyph)
 
 
-from functools import lru_cache
+from .menu_rows import language_cache
 
 RADIO_TEXT = frozenset(
   (
@@ -115,7 +115,7 @@ RADIO_TEXT = frozenset(
 )
 
 
-@lru_cache(128)
+@language_cache(128)
 def _radio_lines(title, value, width, height):
   from .menu_rows import lines
 

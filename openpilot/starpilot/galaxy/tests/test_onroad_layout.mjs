@@ -658,7 +658,7 @@ assert.equal(vm.sceneGroups.flatMap(group => group.scenes).length, vm.scenes.len
 const layoutName = (projection, profile) => OnroadLayoutPage.computed.layoutName.call({ projection, state: { profile } })
 assert.deepEqual([layoutName(false, "large"), layoutName(false, "compact"), layoutName(true, "large")], ["Big layout", "Small layout", "StarPort layout"])
 assert.match(OnroadLayoutPage.template, /:data-collapsed-label="scene\.shortLabel \|\| scene\.label"/)
-assert.match(OnroadLayoutPage.template, /<template #note>Scenarios only preview your one <strong>\{\{ layoutName \}\}<\/strong>/)
+assert.match(OnroadLayoutPage.template, /<template #note>\{\{ "Scenarios only preview your one " \+ layoutName \+ "\. They aren't separate layouts\." \}\}<\/template>/)
 assert.match(OnroadLayoutPage.template, /<p v-else class="gx-note gx-layout__scenario-note">One scenario · Edits your whole layout<\/p>/)
 assert.match(OnroadLayoutPage.template, /<GalaxySelect class="gx-field gx-field--full" aria-label="Preview scene"/)
 // The widget open in Edit glows; the sources panel is a layout setting, not an on-screen toggle.

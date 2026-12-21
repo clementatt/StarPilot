@@ -16,6 +16,7 @@ import { GalaxySettingRow, switchRow } from "./galaxy-setting-row.js"
 import { showDraftChange } from "./save-feedback.js"
 import { snapTargets, snapMove, snapResize, snapThreshold } from "./layout-snap.js"
 import { downloadText } from "./download.js"
+import { displayLocale } from "./localization.js"
 import { LAYOUT_SCREENS, MAX_LAYOUT_BACKUP_BYTES, decodeLayoutBackup, encodeLayoutBackup, exportLayout, importLayout, importWarning, layoutFileName } from "./layout-backup.js"
 
 import { PROFILES, ROAD_COLORS, PATH_MODES, HEX, PROJECTION_DISPLAY_SWITCHES, layoutDocument, previewDocument, withDisplay, orderedWidgetIds, widgetPalette, withAlpha, widgetSize, placementLimits, clampBox, clampPlacement, overlapsReserved, previewPoint, speedDisplay, speedDisplayRect, validDocument, validSnapshot, wheelRotationAvailable, withSpeedDisplay } from "./onroad-layout-document.js"
@@ -215,7 +216,9 @@ export const LayoutWidgetPreview = {
     withAlpha,
     modeLines(scene, profile) {
       const { mode } = previewScene(scene)
-      return profile === "compact" && mode === "Speed Control Only" ? ["Speed Control", "Only"] : [mode]
+      // The two-line split suits English only; other languages translate the whole phrase.
+      const english = !displayLocale() || displayLocale().startsWith("en")
+      return english && profile === "compact" && mode === "Speed Control Only" ? ["Speed Control", "Only"] : [mode]
     },
     pending(scene) { return scene === "general" || scene === "slc_pending" },
   },
@@ -957,7 +960,7 @@ export const OnroadLayoutPage = {
     },
     visibilityTitle(id, label) {
       return this.sceneHidden(id) ? label + ' is hidden in this scenario. Choose General preview to arrange it.' :
-        (this.previewHidden(id) ? 'Show ' : 'Hide ') + label + ' in this preview only'
+        this.previewHidden(id) ? 'Show ' + label + ' in this preview only' : 'Hide ' + label + ' in this preview only'
     },
     togglePreviewVisibility(id) {
       if (this.state.drag || this.state.layerDrag || (this.projection && id === "car_exit") || this.sceneHidden(id)) return

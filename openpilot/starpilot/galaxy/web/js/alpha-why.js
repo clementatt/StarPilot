@@ -7,15 +7,16 @@ import { route } from "./route-state.js"
 const KINDS = {
   alpha: {
     title: "Alpha Long Required",
-    text: page => (page ? "These settings require" : "This setting requires") +
-      " Alpha Longitudinal. If you’ve already turned it on, it takes effect at the next car start. If " + (page ? "they stay" : "it stays") +
-      " locked after that, StarPilot can’t control speed on this car with its current setup.",
+    text: page => page
+      ? "These settings require Alpha Longitudinal. If you’ve already turned it on, it takes effect at the next car start. If they stay locked after that, StarPilot can’t control speed on this car with its current setup."
+      : "This setting requires Alpha Longitudinal. If you’ve already turned it on, it takes effect at the next car start. If it stays locked after that, StarPilot can’t control speed on this car with its current setup.",
     go: "Go to Alpha Longitudinal", target: "AlphaLongitudinalEnabled", advanced: true,
   },
   cable: {
     title: "CAN Cable Required",
-    text: page => "The Tesla CAN add-on cable was not detected when the car last started, so " + (page ? "settings with a lock have" : "this has") +
-      " no effect. The Vehicle page says what the cable does and how to fit it.",
+    text: page => page
+      ? "The Tesla CAN add-on cable was not detected when the car last started, so settings with a lock have no effect. The Vehicle page says what the cable does and how to fit it."
+      : "The Tesla CAN add-on cable was not detected when the car last started, so this has no effect. The Vehicle page says what the cable does and how to fit it.",
     go: "Go to the cable", target: "tesla-cable-status", advanced: false,
   },
 }
@@ -60,9 +61,10 @@ export function showAlphaWhy(anchor, page = false, kind = "alpha") {
   const text = document.createElement("p")
   text.id = "gx-alpha-why-text"
   text.textContent = about.text(page)
-  // In Simple, the switch is hidden: say that the button shows Advanced settings.
+  // In Simple, the switch is hidden: say that the button shows Advanced settings. Its own text node keeps each sentence
+  // whole for the display catalog.
   if (about.advanced) import("./settings.js").then(settings => {
-    if (!settings.advancedSettingsShown() && text.isConnected) text.textContent += " This will switch Galaxy to Advanced view."
+    if (!settings.advancedSettingsShown() && text.isConnected) text.append(" This will switch Galaxy to Advanced view.")
   }).catch(() => {})
   const error = document.createElement("p")
   error.className = "gx-alpha-why__error"

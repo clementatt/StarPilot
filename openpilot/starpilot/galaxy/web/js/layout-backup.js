@@ -199,8 +199,9 @@ export function importLayout(draft, defaults, screen, metadata, file) {
   return { document: result, missing, unknown, misfit }
 }
 
+// One sentence per line, so the display catalog can match each one whole.
 export function importWarning({ missing, unknown, misfit }) {
   return [missing.length ? "Not in this file, left off: " + missing.join(", ") + "." : "",
     unknown.length ? "Not in this StarPilot version, skipped: " + unknown.join(", ") + "." : "",
-    misfit.length ? "Position or size no longer fits, left off: " + misfit.join(", ") + "." : ""].filter(Boolean).join(" ")
+    misfit.length ? "Position or size no longer fits, left off: " + misfit.join(", ") + "." : ""].filter(Boolean).join("\n")
 }

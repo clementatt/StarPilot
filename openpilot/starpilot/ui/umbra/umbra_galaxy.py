@@ -2,7 +2,7 @@
 
 from .menu_theme import rl, card, ICON_PURPLE, SECONDARY, INK, MUTED
 from .menu_icons import draw_label
-from .menu_rows import lines
+from .menu_rows import display, lines
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 
 
@@ -17,7 +17,7 @@ def paint(page, rect, local):
   draw_label(label, x + 22, y + 24, 40, SECONDARY if local else ICON_PURPLE)
 
   def text(value, left, top, size, bold=False, ink=INK):
-    rl.draw_text_ex(gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM), value, rl.Vector2(left, top), size, 0, ink)
+    rl.draw_text_ex(gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM), display(value), rl.Vector2(left, top), size, 0, ink)
 
   text(label, x + 23, y + 75, 29, True)
   contents = [str(info.value)]

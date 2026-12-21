@@ -3,19 +3,20 @@
 from openpilot.starpilot.ui.raylib import rl
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 from openpilot.selfdrive.ui.mici.layouts.settings.network.wifi_ui import WifiUIMici, WifiButton, ScanningButton
-from .menu_rows import lines
+from openpilot.system.ui.lib.display_translation import DisplayText
+from .menu_rows import display, language_cache, lines
 from .menu_theme import card, page_lines, INK, MUTED, LOW, SECONDARY, ICON_PURPLE
-from functools import lru_cache
 
 
 def text(label, x, y, size, color, weight):
-  rl.draw_text_ex(gui_app.font(weight), label, rl.Vector2(round(x), round(y)), size, 0, color)
+  rl.draw_text_ex(gui_app.font(weight), display(label), rl.Vector2(round(x), round(y)), size, 0, color)
 
 
-@lru_cache(128)
+@language_cache(128)
 def network_title(ssid):
   for size in (25, 23, 21, 19, 17, 15, 13):
-    wrapped = lines(ssid, size, True, 174)
+    # A network name is shown as broadcast, never translated.
+    wrapped = lines(DisplayText(ssid), size, True, 174)
     if len(wrapped) * (size + 1) <= 56:
       return size, wrapped
   return size, wrapped
@@ -47,8 +48,14 @@ def paint_scan(self, _):
   rl.draw_rectangle_rounded(r, 0.2, 8, LOW)
   self._loading_animation.set_position(r.x + 13, r.y + 32)
   self._loading_animation.render()
-  text('Searching', r.x + 92, r.y + 21, 25, INK, FontWeight.BOLD)
-  text('for networks', r.x + 92, r.y + 57, 18, MUTED, FontWeight.MEDIUM)
+  # One phrase across two lines in English. A translation is a whole phrase on one line.
+  phrase = display('Searching for networks')
+  if phrase == 'Searching for networks':
+    text('Searching', r.x + 92, r.y + 21, 25, INK, FontWeight.BOLD)
+    text(DisplayText('for networks'), r.x + 92, r.y + 57, 18, MUTED, FontWeight.MEDIUM)
+  else:
+    for i, line in enumerate(lines(phrase, 25, True, r.width - 100)[:2]):
+      text(line, r.x + 92, r.y + 21 + i * 30, 25, INK, FontWeight.BOLD)
 
 
 def horizontal_touch(page):
@@ -140,7 +147,7 @@ def esim_pages():
     card(r, secondary=b.profile.enabled, pressed=b.is_pressed)
     draw_label('eSIM', r.x + 18, r.y + 17, 32, shade)
     text('eSIM', r.x + 62, r.y + 20, 22, shade, FontWeight.MEDIUM)
-    parts = lines(b.text, 28, True, 476)
+    parts = lines(DisplayText(b.text), 28, True, 476)
     start = 3 * (int(rl.get_time() / 3) % ((len(parts) + 2) // 3)) if len(parts) > 3 else 0
     for i, line in enumerate(parts[start : start + 3]):
       text(line, r.x + 18, r.y + 62 + 30 * i, 28, INK if not b._locked else MUTED, FontWeight.BOLD)
@@ -234,9 +241,9 @@ def network_settings():
           draw_state(state, r.x + r.width - 49, r.y + 4, c.enabled)
         heading = name
         if c is page._wifi_button:
-          detail = c.text if c._wifi_manager.wifi_state.ssid else c.value
+          detail = DisplayText(c.text) if c._wifi_manager.wifi_state.ssid else c.value
         elif c is page._esim_button:
-          detail = c.text if c.text.lower() not in ('esim', 'sim') else c.value
+          detail = DisplayText(c.text) if c.text.lower() not in ('esim', 'sim') else c.value
         else:
           detail = ('On' if state else 'Off') if state is not None else c.value
         if not detail and c is page._tethering_password_btn:
@@ -246,9 +253,9 @@ def network_settings():
           point -= 1
         text(heading, r.x + 50, r.y + 14, point, INK if c.enabled else MUTED, FontWeight.BOLD)
         # A full 32-byte SSID or provider nickname can use the second line.
-        parts = lines(str(detail), 19, False, 230)
+        parts = lines(detail, 19, False, 230)
         if len(parts) > 2:
-          parts = lines(str(detail), 17, False, 230)
+          parts = lines(detail, 17, False, 230)
           size = 17
         else:
           size = 19

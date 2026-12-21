@@ -1,30 +1,36 @@
 """Umbra recorded-drive browser. Transport and replay ownership remain native."""
 
 from functools import lru_cache
-from openpilot.starpilot.ui.replay_settings import ReplayPage, route_date, FeatureUiAction
+from openpilot.starpilot.ui.replay_settings import ReplayPage, route_date, segment_count_text, FeatureUiAction
 from openpilot.starpilot.ui.presentation import Profile
 from openpilot.selfdrive.ui.mici.widgets.button import BigButton, GreyBigButton
 from openpilot.system.ui.widgets import Widget
 from openpilot.system.ui.lib.application import gui_app, FontWeight
 from openpilot.system.ui.lib.text_measure import measure_text_cached
 from .menu_theme import rl, card, LOW, SURFACE, MUTED, INK, SECONDARY, ICON_PURPLE
-from .menu_rows import lines
+from openpilot.system.ui.lib.display_translation import DisplayText
+from .menu_rows import display, lines
 
 
 def text(s, x, y, size, ink, bold=False):
-  rl.draw_text_ex(gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM), s, rl.Vector2(round(x), round(y)), size, 0, ink)
+  rl.draw_text_ex(gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM), display(s), rl.Vector2(round(x), round(y)), size, 0, ink)
+
+
+def fit(s, size, width, bold=False):
+  # Elide the translated text, not the English that the catalog would no longer match.
+  return _fit(display(s), size, width, bold)
 
 
 @lru_cache(512)
-def fit(s, size, width, bold=False):
+def _fit(s, size, width, bold=False):
   font = gui_app.font(FontWeight.BOLD if bold else FontWeight.MEDIUM)
   if measure_text_cached(font, s, size, 0).x <= width:
     return s
   for i in range(len(s) - 1, -1, -1):
     clipped = s[:i].rstrip() + '…'
     if measure_text_cached(font, clipped, size, 0).x <= width:
-      return clipped
-  return ''
+      return DisplayText(clipped)
+  return DisplayText('')
 
 
 def sign(kind, x, y, size, ink):
@@ -113,7 +119,7 @@ def route_list(self, rect):
   x, y = rect.x, rect.y
   text('Recorded routes', x + 13, y + 10, 27, INK, True)
   if self.controller.routes:
-    sub = f'{len(self.controller.routes)} · Newest first'
+    sub = display(f'{len(self.controller.routes)} · Newest first')
     width = measure_text_cached(gui_app.font(FontWeight.MEDIUM), sub, 18, 0).x
     text(sub, x + 522 - width, y + 17, 18, MUTED)
   self.cards.render(rl.Rectangle(x, y + 48, 536, 184))
@@ -141,7 +147,7 @@ def detail(self):
   heading = name if named else calendar if clock else 'Recorded route'
   date = ' · '.join(x for x in (source, calendar if named or not clock else '', f'{clock} {zone}'.strip()) if x)
   count = route.get('segmentCount', 0)
-  count_label = f"{count} segment" + ('' if count == 1 else 's')
+  count_label = segment_count_text(count)
   reason = c.error or ('Loading route details...' if c.busy else route.get('reason'))
   if reason and not c.error and not c.busy and not route.get('playable') and 'Choose another route' not in reason:
     reason = reason.rstrip('. ') + '. Choose another route.'
@@ -159,7 +165,7 @@ def detail(self):
     text(fit(date + ' · ' + count_label, 18, 484), 22, 72, 18, MUTED)
     wrapped = lines(reason, 21, False, 490)
     for i, line in enumerate(wrapped[:2]):
-      text(fit(line + ('…' if i == 1 and len(wrapped) > 2 else ''), 21, 490), 22, 98 + i * 22, 21, INK)
+      text(fit(DisplayText(line + ('…' if i == 1 and len(wrapped) > 2 else '')), 21, 490), 22, 98 + i * 22, 21, INK)
   else:
     text(fit(date + ' · ' + count_label, 22, 488), 22, 76, 22, INK)
     text(fit(identifier, 18, 488), 22, 113, 18, MUTED)

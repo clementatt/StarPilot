@@ -82,4 +82,6 @@ def paint(item, x, y):
   badge = rl.Rectangle(x + 15, y + 66, 154 if kind == 'polaris' else 152, 26)
   rl.draw_rectangle_rounded(badge, 0.65, 8, rl.Color(139, 92, 246, 24) if kind == 'polaris' else rl.Color(247, 130, 24, 28))
   rl.draw_rectangle_rounded_lines_ex(badge, 0.65, 8, 1, rl.Color(167, 139, 250, 112) if kind == 'polaris' else rl.Color(255, 174, 91, 119))
-  rl.draw_text_ex(gui_app.font(FontWeight.MEDIUM), text, rl.Vector2(x + 23, y + 69), 18, 0, color)
+  from .menu_rows import display
+
+  rl.draw_text_ex(gui_app.font(FontWeight.MEDIUM), display(text), rl.Vector2(x + 23, y + 69), 18, 0, color)

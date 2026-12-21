@@ -67,7 +67,7 @@ export const ONROAD_LAYOUT_TEMPLATE = `
                   <optgroup v-for="group in sceneGroups" :key="group.label" :label="group.label">
                     <option v-for="scene in group.scenes" :key="scene.id" :value="scene.id" :data-collapsed-label="scene.shortLabel || scene.label">{{ scene.label }}</option>
                   </optgroup>
-                  <template #note>Scenarios only preview your one <strong>{{ layoutName }}</strong>. They aren't separate layouts.</template>
+                  <template #note>{{ "Scenarios only preview your one " + layoutName + ". They aren't separate layouts." }}</template>
                 </GalaxySelect>
                 <button class="gx-icon-btn gx-layout__bar-toggle" type="button" :aria-pressed="state.snapEnabled" :disabled="!!state.drag || !!state.layerDrag" aria-label="Snap to edges and centers" title="Snap to edges and centers" @click="toggleSnap"><i class="bi bi-magnet" aria-hidden="true"></i></button>
                 <button class="gx-icon-btn gx-layout__bar-toggle" type="button" :aria-pressed="state.showEditingAids" aria-label="Show editing aids" title="Show editing aids" @click="toggleEditingAids"><i class="bi bi-bounding-box" aria-hidden="true"></i></button>

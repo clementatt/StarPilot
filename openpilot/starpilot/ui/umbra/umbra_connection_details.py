@@ -2,6 +2,7 @@
 
 from .menu_theme import rl, card, ICON_PURPLE, SECONDARY, INK, MUTED
 from .umbra_bluetooth import txt, title
+from .menu_rows import display
 from .menu_icons import draw_label, EXACT
 from openpilot.system.ui.lib.application import FontWeight
 from openpilot.system.ui.widgets import Widget
@@ -32,8 +33,9 @@ class PairCode(Widget):
   def _render(self, r):
     card(rl.Rectangle(r.x, r.y, 285, 214))
     draw_label('pair to connect', r.x + 17, r.y + 18, 35, ICON_PURPLE)
-    y = title(self.help_card.text.replace('\n', ' ').capitalize(), r.x + 17, r.y + 64, 250, 74, 32, INK)
-    value = self.help_card.value.replace('\n', ' ')
+    # Translate the owner's whole text before joining its lines; a translated instruction keeps its link inside.
+    y = title(display(self.help_card.text).replace('\n', ' ').capitalize(), r.x + 17, r.y + 64, 250, 74, 32, INK)
+    value = display(self.help_card.value).replace('\n', ' ')
     if ' or visit https://' in value:
       instruction, url = value.split(' or visit https://', 1)
       txt(instruction.capitalize() + ' or visit', r.x + 17, y + 13, 22, MUTED, FontWeight.MEDIUM)

@@ -17,7 +17,10 @@ from openpilot.starpilot.saved_source import read_saved
 from openpilot.starpilot.ui.feature_settings_state import FeatureRow
 from openpilot.starpilot.ui import tesla_set_speed_feature as speed
 
-ALPHA_LONG_GAINS = ('Driving Modes', 'Driving Personalities', 'Speed Limit Controller', 'Curve Speed Controller')
+# Whole sentences, one per car, so each is translated as a whole (Sync dashboard set speed is Model 3/Y only).
+ALPHA_LONG_GAINS = 'This enables Driving Modes, Driving Personalities, Speed Limit Controller and Curve Speed Controller.'
+ALPHA_LONG_GAINS_SYNC = ('This enables Driving Modes, Driving Personalities, Speed Limit Controller, Curve Speed Controller and ' +
+                         'Sync dashboard set speed (with the CAN add-on cable).')
 WAKE_DESCRIPTION = 'Starts the comma when the Tesla powers up, including for climate control or accessory power.'
 ALPHA_LONG_PURPOSE = ('With Alpha Longitudinal enabled, StarPilot takes over acceleration and braking from Traffic-Aware Cruise Control. ' +
                       'In End to End, it can also slow for bends and try to stop at red lights and stop signs.')
@@ -32,11 +35,8 @@ def is_tesla(fingerprint) -> bool:
 
 def alpha_long_description(fingerprint) -> str:
   from opendbc.car.tesla.values import CAR
-  gains = list(ALPHA_LONG_GAINS)
-  if str(fingerprint) in (CAR.TESLA_MODEL_3, CAR.TESLA_MODEL_Y):
-    gains.append('Sync dashboard set speed (with the CAN add-on cable)')
-  features = ', '.join(gains[:-1]) + ' and ' + gains[-1]
-  return f'{ALPHA_LONG_PURPOSE}\n\nThis enables {features}.\n\n{ALPHA_LONG_WARNING}'
+  gains = ALPHA_LONG_GAINS_SYNC if str(fingerprint) in (CAR.TESLA_MODEL_3, CAR.TESLA_MODEL_Y) else ALPHA_LONG_GAINS
+  return f'{ALPHA_LONG_PURPOSE}\n\n{gains}\n\n{ALPHA_LONG_WARNING}'
 
 
 def alpha_long_question(value, fingerprint) -> str:
@@ -101,8 +101,8 @@ def question(request):
   if request.key == 'AlphaLongitudinalEnabled' and is_tesla(request.vehicle_fingerprint):
     return alpha_long_question(request.value, request.vehicle_fingerprint)
   if request.key == 'TeslaCoopSteering':
-    verb = 'Enable' if request.value == 'On' else 'Disable'
-    return f'{verb} Tesla Co-op Steering the next time the car starts?'
+    return ('Enable Tesla Co-op Steering the next time the car starts?' if request.value == 'On' else
+            'Disable Tesla Co-op Steering the next time the car starts?')
   if request.key == 'TeslaAOLDisengageOnBrake':
     return ('Stop Always On Lateral when braking from the next car start?' if request.value == 'On' else
             'Allow Always On Lateral to keep steering during braking from the next car start?')

@@ -68,7 +68,8 @@ def install():
           elif v[key]:
             body = str(v[key])
           elif waiting:
-            body = 'Tap Pair in the StarPilot app.' if key == 'app' else 'Select ' + (v['adapter'] or 'this comma') + ' in Bluetooth settings.'
+            # One sentence with the adapter name in its own field, so it translates whole.
+            body = 'Tap Pair in the StarPilot app.' if key == 'app' else f"Select {v['adapter'] or 'this comma'} in Bluetooth settings."
           elif state == 'opening':
             body = 'Opening pairing…'
           else:
