@@ -899,7 +899,7 @@ class TestOnroadAxes(unittest.TestCase):
       return NS(width=14 * sum(2 if ord(c) >= 0x2E80 else 1 for c in text), height=size)
 
     view = onroad.OnroadView.__new__(onroad.OnroadView)
-    view.fonts = NS(profile=Profile.COMPACT, draw=Mock(), measure=measure, vertical_ink=lambda text, role, size: (0, size))
+    view.fonts = Mock(profile=Profile.COMPACT, draw=Mock(), measure=measure, vertical_ink=lambda text, role, size: (0, size))
     self.enterContext(patch.object(onroad, 'tr_display', lambda text: translations.get(text, text)))
     # The CJK case runs first: pytest 8 does not support subtests, so the first failing subTest ends the test.
     for changes, label, lines in [({'longitudinal_overridden': True}, 'ACC - Override', ['ACC -', '驾驶员超控']),

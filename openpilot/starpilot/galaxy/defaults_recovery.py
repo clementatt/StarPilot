@@ -88,7 +88,7 @@ class DefaultsRecovery:
       if len(self.intents) > 16:
         self.intents.pop(next(iter(self.intents)))
     question = ('Reset the selected setting to its current StarPilot default?' if len(rows) == 1 else
-                'Reset {} selected settings to their current StarPilot defaults?'.format(len(rows)))
+                f'Reset {len(rows)} selected settings to their current StarPilot defaults?')
     return {'intent': intent, 'question': question,
             'labels': [row.label for _, row in rows], 'count': len(rows)}
 

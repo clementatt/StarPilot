@@ -68,7 +68,8 @@ def test_separated_parts_translate_one_by_one_unless_the_template_has_its_own_se
               '{} AOL steering only · {}/{} drives measured': '{} solo dirección AOL · {}/{} trayectos medidos',
               '{} AOL steering only': '{} solo AOL'}
   templates = display_templates(messages)
-  assert translate_display('Updating drive history · 3 remaining', messages, templates) == 'Actualizando el historial · Quedan 3'
+  assert translate_display('Updating drive history · 3 remaining', messages, templates) == \
+    'Actualizando el historial · Quedan 3'  # codespell:ignore historial
   assert translate_display('3 remaining', messages, templates) == 'Quedan 3'
   assert translate_display('12% AOL steering only · 3/5 drives measured', messages, templates) == \
     '12% solo dirección AOL · 3/5 trayectos medidos'

@@ -169,7 +169,7 @@ def translate_display(text, messages, templates):
   if translated := _lookup(text, messages, templates):
     return DisplayText(translated)
   if len(text) <= 1024:
-    # A template without its own "·" must not swallow neighbouring " · " parts; those are translated one by one below.
+    # A template without its own "·" must not swallow adjacent " · " parts; those are translated one by one below.
     separated = SEPARATOR.search(text) is not None
     lowered = getattr(templates, 'lowered_templates', None) if text == text.lower() else None
     for group in (templates, lowered) if lowered else (templates,):
@@ -183,7 +183,9 @@ def translate_display(text, messages, templates):
       return DisplayText(''.join(translated))
   if EDGE_SEPARATOR.search(text):
     # Try again without the separator at either edge, then put it back.
-    before, inner, after = EDGE_PARTS.fullmatch(text).groups()
+    edges = EDGE_PARTS.fullmatch(text)
+    assert edges is not None  # the lazy middle group matches any text
+    before, inner, after = edges.groups()
     if (translated := translate_display(inner, messages, templates)) != inner:
       return DisplayText((before or '') + translated + (after or ''))
   return text

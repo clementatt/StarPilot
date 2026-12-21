@@ -132,5 +132,5 @@ class ToggleBackup:
                   'error': 'Toggles restored, but these layout options did not change: {}'.format(', '.join(result['failed']))}
       except (LayoutChanged, OSError, RuntimeError) as error:
         return {'complete': False, 'restored': restored, 'unchanged': unchanged, 'skipped': skipped,
-                'error': 'Toggles restored, but the layout could not be restored: {}'.format(error)}
+                'error': f'Toggles restored, but the layout could not be restored: {error}'}
     return {'complete': True, 'restored': restored, 'unchanged': unchanged, 'skipped': skipped}
