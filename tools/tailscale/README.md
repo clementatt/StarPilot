@@ -56,7 +56,9 @@ Afterwards: `ssh comma@<tailnet IP>` or open `http://<tailnet IP>:8082`.
   is kept at `/data/tailscale/continue.sh.bak`. If the start fails, openpilot still boots.
 - Login state is kept in `/data/tailscale/state/`, so it survives reboots and updates.
 
-Running the script again is safe: it updates Tailscale and refreshes the boot line.
+Running the script again is safe: it keeps the installed Tailscale version (no download;
+`TS_UPGRADE=1` upgrades to the latest release) and refreshes the boot line. Only one run
+goes at a time: a second run started meanwhile stops with a message instead of fighting the first.
 
 ## Options
 
@@ -64,7 +66,8 @@ Running the script again is safe: it updates Tailscale and refreshes the boot li
 |---------------|--------------------------|--------------------------------------------|
 | `TS_AUTHKEY`  | (none)                   | Log in with an auth key                    |
 | `TS_HOSTNAME` | `comma-<dongle id>`      | Name shown on your tailnet                 |
-| `TS_VERSION`  | latest stable            | Pin a Tailscale version, e.g. `1.76.1`     |
+| `TS_VERSION`  | installed version (latest stable on a first install) | Pin a Tailscale version, e.g. `1.76.1` |
+| `TS_UPGRADE`  | (none)                   | `1` downloads the latest stable release (about 37 MB) |
 | `TS_TUN`      | `userspace`              | `kernel` uses `/dev/net/tun` via sudo; the choice is saved |
 
 ## Status and uninstall
@@ -90,9 +93,14 @@ In the default userspace mode, connections from the tailnet reach Galaxy from
   TS_TUN=kernel nohup bash /tmp/ts.sh > /data/tailscale/switch.log 2>&1 &
   ```
 
+  On this branch the device already has the script, so this works too:
+  `TS_TUN=kernel nohup bash /data/openpilot/tools/tailscale/install.sh > /data/tailscale/switch.log 2>&1 &`.
+  Start it once and let it finish (`pgrep -af install.sh` shows a run still going).
+
   Reconnect after about 30 seconds. The login and tailnet IP stay the same. Galaxy then opens at
   `http://<tailnet IP>:8082` and asks for the Galaxy password. If kernel mode does not come up, the
-  script falls back to userspace mode by itself (see `/data/tailscale/switch.log`).
+  script falls back to userspace mode by itself and copies the last lines of
+  `/data/tailscale/tailscaled.log` into `/data/tailscale/switch.log`, which show why.
 - or use an SSH tunnel: `ssh -L 8082:127.0.0.1:8082 comma@<tailnet IP>`, then open `http://localhost:8082`.
 
 ## Notes
